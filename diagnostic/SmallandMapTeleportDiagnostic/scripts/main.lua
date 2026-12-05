@@ -439,8 +439,8 @@ RegisterKeyBind(Key.F5, function()
     snapshot("F5", true)
 end)
 
-RegisterKeyBind(Key.F9, function()
-    snapshot("F9", false)
+RegisterKeyBind(Key.F10, function()
+    snapshot("F10", false)
 end)
 
-log("załadowano diagnostykę; F5=snapshot i uzbrojenie hooków, F9=snapshot po postawieniu pinezki")
+log("załadowano diagnostykę; F5=snapshot i uzbrojenie hooków, F10=snapshot po postawieniu pinezki")

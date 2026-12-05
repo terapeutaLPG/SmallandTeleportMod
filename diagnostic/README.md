@@ -17,12 +17,12 @@ zbierania pierwszego logu.
    `[SmallandMapTeleport][DIAG] ===== END F5 =====`.
 2. Otwórz mapę, usuń starą własną pinezkę (jeśli gra na to pozwala), postaw
    jedną nową własną pinezkę w łatwo rozpoznawalnym miejscu i zamknij mapę.
-3. Odczekaj 2–3 sekundy i naciśnij **F9**. Poczekaj na wpis
-   `[SmallandMapTeleport][DIAG] ===== END F9 =====`.
+3. Odczekaj 2–3 sekundy i naciśnij **F10**. Poczekaj na wpis
+   `[SmallandMapTeleport][DIAG] ===== END F10 =====`.
 4. Zamknij grę.
 
 Wklej do Codexa fragment `UE4SS.log` od `===== BEGIN F5 =====` do
-`===== END F9 =====`, łącznie ze wszystkimi wierszami `HOOK`. Jeżeli log jest
+`===== END F10 =====`, łącznie ze wszystkimi wierszami `HOOK`. Jeżeli log jest
 zbyt duży, wklej: nagłówek `ENV`, wiersze `CONTEXT`, `POSITION`, wszystkie
 wiersze `CANDIDATE`, `PROPERTY`, `VALUE`, `HOOK` oraz oba znaczniki końcowe.
 

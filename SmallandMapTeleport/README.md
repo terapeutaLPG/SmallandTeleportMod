@@ -1,71 +1,83 @@
 # SmallandMapTeleport
 
-Mod Lua dla UE4SS przeznaczony do **Smalland: Survive the Wilds** na Windows.
-Obecna, bezpieczna wersja realizuje etap 1 (F6/F7). Etap 2 (F8) jest celowo
-wyłączony, dopóki diagnostyka działającej gry nie potwierdzi klas, pól,
-współrzędnych i rodzaju własnej pinezki Smalland.
+Mod Lua/UE4SS dla **Smalland: Survive the Wilds** na Windows, przeznaczony
+wyłącznie do świata solo.
 
-## Zweryfikowane środowisko
+## Stan funkcji
 
-- Steam AppID: `768200`
-- lokalna instalacja znaleziona podczas przygotowania:
-  `E:\SteamLibrary\steamapps\common\SMALLAND`
-- plik gry:
-  `SMALLAND\Binaries\Win64\SMALLAND-Win64-Shipping.exe`
-- manifest Steam: build `26795477`
-- UE4SS nie był zainstalowany w katalogu gry, więc nie dało się odczytać jego
-  lokalnej wersji ani uruchomić testu w grze
-- kod jest przygotowany pod stabilne UE4SS `4.0.0`; wersja zostanie wypisana
-  w `UE4SS.log` przy starcie moda
+- F6 zapisuje tymczasową dokładną pozycję XYZ.
+- F7 wraca do pozycji F6 w tym samym świecie.
+- Backend panelu zapisuje nazwane punkty do własnego pliku
+  `Saved/points.tsv`, niezależnie od zapisów gry.
+- Punkty mają nazwę, XYZ i identyfikator świata; lista jest filtrowana do
+  bieżącego świata.
+- F9 wywołuje prawdziwy panel UMG, jeśli zainstalowano LogicMod opisany w
+  [kontrakcie Blueprintu](../logicmod/BLUEPRINT_CONTRACT.md).
+- Przycisk pinezki pozostaje nieaktywny z tekstem
+  `Pinezki z mapy jeszcze niedostępne` do czasu diagnostyki runtime.
 
-## Instalacja
+Sam UE4SS Lua nie udostępnia API do rysowania własnego klikalnego ImGui w
+viewport gry. Zainstalowany `BPModLoaderMod` obsługuje LogicMody, dlatego UI
+jest osobnym Widget Blueprintem, a Lua przechowuje dane i wykonuje teleport.
 
-1. Zainstaluj stabilne UE4SS 4.0.0 zgodnie z oficjalną instrukcją. Dla tej gry
-   katalog docelowy to:
-   `E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64`.
-   W układzie UE4SS 4 plik `dwmapi.dll` leży obok pliku EXE, a pozostałe pliki
-   znajdują się w podkatalogu `ue4ss`.
-2. Skopiuj cały folder `SmallandMapTeleport` do:
-   `...\Win64\ue4ss\Mods\SmallandMapTeleport`.
-3. W `...\Win64\ue4ss\Mods\mods.txt`, przed wpisem `Keybinds`, dodaj:
+## Instalacja backendu Lua
+
+1. Skopiuj folder `SmallandMapTeleport` do:
+   `...\SMALLAND\Binaries\Win64\ue4ss\Mods\SmallandMapTeleport`.
+2. W `ue4ss\Mods\mods.txt`, przed `Keybinds`, dodaj:
    `SmallandMapTeleport : 1`.
-4. Uruchom grę i wczytaj zapis w trybie solo. W `UE4SS.log` powinien pojawić
-   się wiersz zaczynający się od `[SmallandMapTeleport] załadowano`.
+3. Dodaj analogiczny wpis do `mods.json`, jeśli używany eksperymentalny build
+   UE4SS odczytuje oba pliki.
+4. `BPModLoaderMod : 1` musi pozostać aktywny.
 
-Nie dodano `enabled.txt`, aby zachować jawną kolejność ładowania z `mods.txt`.
+## Instalacja panelu UMG
 
-## Klawisze
+Gotowy panel wymaga ugotowanego `SmallandMapTeleport.pak`. Na komputerze
+projektowym nie ma zgodnego Unreal Editora ani UnrealPak, więc repozytorium
+zawiera dokładny kontrakt budowy zamiast fałszywego lub niezgodnego `.uasset`.
+Po zbudowaniu umieść pak oraz [config.lua](../logicmod/config.lua) w:
 
-- **F6** — zapisuje dokładne XYZ lokalnej postaci oraz bieżący świat.
-- **F7** — wraca do zapisanego XYZ. Operacja jest anulowana, jeśli obiekt
-  gracza/świata jest nieważny, zmieniono świat albo nie można potwierdzić trybu
-  solo. Wywołanie Unreal odbywa się w game thread.
-- **F8** — obecnie nie teleportuje; wypisuje przyczynę wyłączenia do logu.
+`SMALLAND\Content\Paks\LogicMods\SmallandMapTeleport\`
 
-F6/F7 nie zapisują niczego do plików zapisu gry. Punkt istnieje tylko w pamięci
-procesu i znika po zamknięciu gry lub przeładowaniu moda.
+Bez tego assetu F9 bezpiecznie zapisze w logu, że panel nie jest zainstalowany.
 
-## Test etapu F6/F7
+## Obsługa
 
-1. Wczytaj świat solo i stań w bezpiecznym miejscu.
-2. Naciśnij F6 i sprawdź wpis `F6: zapisano pozycję` w `UE4SS.log`.
-3. Przejdź kilka metrów bez zmiany świata.
-4. Naciśnij F7. Sprawdź wpis `F7: teleport potwierdzony` i pozycję postaci.
-5. Powtórz próbę po przejściu do innego świata/instancji — teleport powinien
-   zostać anulowany.
-6. Nie testuj F7 w sesji wieloosobowej. Mod ma dodatkowo blokadę opartą na
-   standardowych wskaźnikach `UWorld.NetDriver` i `GameState.PlayerArray`.
+- **F9** — otwiera/zamyka panel `Teleportacja`.
+- Wpisz nazwę i kliknij `Zapisz obecną pozycję`.
+- Kliknij wiersz, aby zaznaczyć punkt.
+- `Teleportuj` wykonuje walidację gruntu i miejsca dla kapsuły, potem używa
+  tego samego rdzenia `K2_TeleportTo` co F7.
+- `Usuń` usuwa wybrany punkt z pliku moda.
 
-## Odinstalowanie
+Panel ustawia UI-only input i kursor podczas edycji nazwy. Po zamknięciu wraca
+do game-only input i przywraca poprzedni stan widoczności kursora.
 
-Zamknij grę, usuń wpis `SmallandMapTeleport : 1` z `mods.txt` (albo ustaw `0`),
-a następnie usuń folder `...\ue4ss\Mods\SmallandMapTeleport`. Mod nie zmienia
-zapisów gry, więc nie ma danych do migracji ani czyszczenia.
+Teleport jest anulowany, gdy nie można potwierdzić trybu solo, świat jest
+inny, walidator nie widzi wczytanego gruntu, kapsuła się nie mieści albo
+`K2_TeleportTo` odrzuci cel. Operacje na UObject odbywają się w game thread.
 
-## Stan testów
+## Diagnostyka pinezki
 
-Sprawdzono statycznie kontrolę poprawności obiektów, zgodność świata,
-blokadę multiplayer, kolejkę game thread, obsługę błędów i składnię/strukturę
-pakietu w zakresie dostępnym bez uruchomionego UE4SS. Nie wykonano testu w
-Smalland, ponieważ UE4SS nie był zainstalowany i gra nie była uruchomiona w
-środowisku przygotowania. F8 pozostaje wyłączone zgodnie z zasadą „nie zgaduj”.
+Diagnostyk używa F5 i F10, więc nie koliduje z F9 panelu. Instrukcja znajduje
+się w `diagnostic/README.md`.
+Po zebraniu logu trzeba potwierdzić klasę własnej pinezki, jej właściciela,
+kolejność/czas utworzenia, układ współrzędnych oraz sposób rozpoznania wody.
+
+## Wyłączenie
+
+Zamknij grę, ustaw `SmallandMapTeleport : 0` w `mods.txt` i `mods.json`, a
+następnie usuń folder moda. Usuń również katalog LogicModu z
+`Content\Paks\LogicMods`. `Saved/points.tsv` można zachować lub usunąć; nie
+jest częścią zapisu gry.
+
+## Co przetestowano
+
+Statycznie sprawdzono istniejący kod F6/F7, wspólny rdzeń teleportacji,
+walidację obiektów/świata/solo, format trwałego pliku, filtrowanie świata i
+kontrakt Lua↔Blueprint. Potwierdzono lokalnie obecność `BPModLoaderMod`.
+
+Nie uruchomiono gry: `UE4SS.log` nadal nie istnieje. Nie przetestowano więc
+ładowania Lua, panelu UMG, kliknięć, wpisywania tekstu, teleportu ani pinezki
+w działającym Smalland. Panelu nie można uznać za gotowy do gry, dopóki nie
+zostanie zbudowany LogicMod i wykonany test runtime.
