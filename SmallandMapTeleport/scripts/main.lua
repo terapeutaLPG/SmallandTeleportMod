@@ -2,6 +2,18 @@ local PREFIX = "[SmallandMapTeleport]"
 local SAVE_PATH = "Mods/SmallandMapTeleport/Saved/points.tsv"
 local UI_ACTOR_CLASS = "BP_SMT_ModActor_C"
 local FORMAT_VERSION = "SMT1"
+local MAP_ANNOTATIONS_CLASS = "BP_SG_MapAnnotations_C"
+local MARKED_POSITION_NAMES = {
+    "Position",
+    "Position_4_6C69C0594D37355B7CD64FA5E6518127",
+}
+local MARKED_LABEL_NAMES = {
+    "String",
+    "String_5_93B2D7AB406244468B34F8B6C31234F7",
+}
+
+local UEHelpers = nil
+pcall(function() UEHelpers = require("UEHelpers") end)
 
 local quick_position = nil
 local operation_pending = false
@@ -276,7 +288,423 @@ local function teleport_destination(context, destination, require_preflight)
             actual.X, actual.Y, actual.Z
         )
     end
-    return true, string.format("Teleportowano: %.2f, %.2f, %.2f.", actual.X, actual.Y, actual.Z)
+    return true, string.format("Teleportowano: %.2f, %.2f, %.2f.", actual.X, actual.Y, actual.Z), actual, target
+end
+
+local function notify_player(context, message)
+    log(message)
+    if context == nil or not is_valid(context.controller) then return end
+    pcall(function()
+        context.controller:ClientMessage(message)
+    end)
+    if UEHelpers == nil then return end
+    local ksl = nil
+    pcall(function() ksl = UEHelpers.GetKismetSystemLibrary() end)
+    if not is_valid(ksl) then return end
+    pcall(function()
+        ksl:PrintString(
+            context.world,
+            tostring(message),
+            true,
+            true,
+            { R = 1.0, G = 0.85, B = 0.2, A = 1.0 },
+            6.0
+        )
+    end)
+end
+
+local function read_xyz_value(value)
+    if value == nil then return nil end
+    local ok, x, y, z = pcall(function() return value.X, value.Y, value.Z end)
+    if ok and type(x) == "number" and type(y) == "number" and type(z) == "number" then
+        return { X = x, Y = y, Z = z }
+    end
+    return nil
+end
+
+local function property_value(object, name)
+    if not is_valid(object) then return nil end
+    local ok, value = pcall(function() return object:GetPropertyValue(name) end)
+    if ok then return value end
+    ok, value = pcall(function() return object[name] end)
+    if ok then return value end
+    return nil
+end
+
+local function struct_field(object, names)
+    for _, name in ipairs(names) do
+        local value = property_value(object, name)
+        if value ~= nil then return value, name end
+    end
+    return nil, nil
+end
+
+local function tarray_items(array)
+    local items = {}
+    if array == nil then return items end
+    local count = tarray_count(array)
+    if count == nil then
+        local ok, length = pcall(function() return #array end)
+        if ok and type(length) == "number" then count = length end
+    end
+    if type(count) ~= "number" or count <= 0 then return items end
+    for index = 1, count do
+        local item = nil
+        local ok = pcall(function() item = array[index] end)
+        if (not ok or item == nil) and index - 1 >= 0 then
+            ok = pcall(function() item = array[index - 1] end)
+        end
+        if (not ok or item == nil) then
+            pcall(function() item = array:Get(index - 1) end)
+        end
+        if item ~= nil then table.insert(items, item) end
+    end
+    return items
+end
+
+local function marked_location_from_entry(entry)
+    local position_value = struct_field(entry, MARKED_POSITION_NAMES)
+    local position = read_xyz_value(position_value)
+    if position == nil then return nil end
+    local label_value = struct_field(entry, MARKED_LABEL_NAMES)
+    local label = ""
+    if label_value ~= nil then
+        local ok, text = pcall(function()
+            if type(label_value) == "string" then return label_value end
+            if label_value.ToString then return label_value:ToString() end
+            return tostring(label_value)
+        end)
+        if ok and text ~= nil then label = tostring(text) end
+    end
+    return {
+        X = position.X,
+        Y = position.Y,
+        Z = position.Z,
+        label = label,
+        source = "runtime",
+    }
+end
+
+local function annotations_candidates()
+    local found = {}
+    local seen = {}
+    local function add(object)
+        if not is_valid(object) then return end
+        local name = object_name(object)
+        if seen[name] then return end
+        seen[name] = true
+        table.insert(found, object)
+    end
+    local by_class = FindAllOf(MAP_ANNOTATIONS_CLASS) or {}
+    for _, object in ipairs(by_class) do add(object) end
+    local first = FindFirstOf(MAP_ANNOTATIONS_CLASS)
+    add(first)
+    return found
+end
+
+local function last_pin_from_annotations(object)
+    local locations = property_value(object, "MarkedLocations")
+    local items = tarray_items(locations)
+    if #items == 0 then return nil end
+    for index = #items, 1, -1 do
+        local pin = marked_location_from_entry(items[index])
+        if pin ~= nil then
+            pin.source = object_name(object)
+            pin.index = index
+            pin.count = #items
+            return pin
+        end
+    end
+    return nil
+end
+
+local function parse_marked_locations_from_save(binary)
+    local pins = {}
+    local needle = "Position_4_6C69C0594D37355B7CD64FA5E6518127"
+    local start = 1
+    while true do
+        local at = string.find(binary, needle, start, true)
+        if at == nil then break end
+        local vector_at = string.find(binary, "Vector\0", at, true)
+        if vector_at ~= nil and vector_at < at + 160 then
+            local data_at = vector_at + 7 + 17
+            if data_at + 11 <= #binary then
+                local x, y, z = string.unpack("<fff", binary, data_at)
+                if type(x) == "number" and type(y) == "number" and type(z) == "number"
+                    and x == x and y == y and z == z then
+                    table.insert(pins, {
+                        X = x, Y = y, Z = z,
+                        label = "",
+                        source = "save",
+                        index = #pins + 1,
+                    })
+                end
+            end
+        end
+        start = at + #needle
+    end
+    return pins
+end
+
+local function save_annotation_paths()
+    local paths = {}
+    local roots = {
+        os.getenv("LOCALAPPDATA"),
+        os.getenv("USERPROFILE"),
+    }
+    for _, root in ipairs(roots) do
+        if root ~= nil and root ~= "" then
+            table.insert(paths, root .. "\\SMALLAND\\Saved\\SaveGames")
+        end
+    end
+    return paths
+end
+
+local function list_ma_save_files()
+    local files = {}
+    for _, directory in ipairs(save_annotation_paths()) do
+        local command = string.format('cmd /c dir /b /a-d /o-d "%s\\*_MA.sav" 2>nul', directory)
+        local handle = io.popen(command)
+        if handle ~= nil then
+            for line in handle:lines() do
+                local name = trim(line)
+                if name ~= "" and not string.find(name, "_L%d+%.sav$") then
+                    table.insert(files, directory .. "\\" .. name)
+                end
+            end
+            handle:close()
+        end
+    end
+    return files
+end
+
+local function last_pin_from_save_files()
+    for _, path in ipairs(list_ma_save_files()) do
+        local handle = io.open(path, "rb")
+        if handle ~= nil then
+            local binary = handle:read("*a")
+            handle:close()
+            if binary ~= nil and #binary > 0 then
+                local pins = parse_marked_locations_from_save(binary)
+                if #pins > 0 then
+                    local pin = pins[#pins]
+                    pin.source = path
+                    pin.count = #pins
+                    pin.index = #pins
+                    return pin
+                end
+            end
+        end
+    end
+    return nil
+end
+
+local function find_last_own_pin()
+    local runtime_best = nil
+    for _, object in ipairs(annotations_candidates()) do
+        local pin = last_pin_from_annotations(object)
+        if pin ~= nil then
+            if runtime_best == nil or (pin.index or 0) >= (runtime_best.index or 0) then
+                runtime_best = pin
+            end
+        end
+    end
+    if runtime_best ~= nil then return runtime_best end
+    return last_pin_from_save_files()
+end
+
+local function try_map_to_world(context, map_x, map_y)
+    local names = {
+        "WBP_WorldMap_C",
+        "BP_WorldMap_C",
+        "WorldMap_C",
+        "WBP_Map_C",
+    }
+    for _, class_name in ipairs(names) do
+        local objects = FindAllOf(class_name) or {}
+        for _, object in ipairs(objects) do
+            if is_valid(object) then
+                for _, method in ipairs({ "GetWorldLocation", "GetWorldLocationRaw", "MapToWorld", "ConvertMapToWorld" }) do
+                    local ok, result = pcall(function()
+                        return object[method](object, map_x, map_y)
+                    end)
+                    local xyz = read_xyz_value(result)
+                    if ok and xyz ~= nil then
+                        return xyz, method .. "@" .. object_name(object)
+                    end
+                    ok, result = pcall(function()
+                        return object[method](object, { X = map_x, Y = map_y })
+                    end)
+                    xyz = read_xyz_value(result)
+                    if ok and xyz ~= nil then
+                        return xyz, method .. "@" .. object_name(object)
+                    end
+                end
+            end
+        end
+    end
+    if is_valid(context.controller) then
+        for _, method in ipairs({ "GetWorldLocation", "MapToWorld" }) do
+            local ok, result = pcall(function()
+                return context.controller[method](context.controller, map_x, map_y)
+            end)
+            local xyz = read_xyz_value(result)
+            if ok and xyz ~= nil then
+                return xyz, method .. "@controller"
+            end
+        end
+    end
+    return nil, nil
+end
+
+local function pin_to_world_xy(context, pin)
+    local scale = math.max(math.abs(pin.X), math.abs(pin.Y))
+    if scale > 100.0 then
+        return { X = pin.X, Y = pin.Y, Z = pin.Z }, "world"
+    end
+    local converted, how = try_map_to_world(context, pin.X, pin.Y)
+    if converted ~= nil then
+        return converted, "map->" .. tostring(how)
+    end
+    return nil, "układ mapy bez znanej konwersji"
+end
+
+local function capsule_half_height(pawn)
+    local half = 88.0
+    pcall(function()
+        local capsule = pawn.CapsuleComponent
+        if capsule ~= nil then
+            local value = capsule.CapsuleHalfHeight
+            if type(value) == "number" then half = value end
+        end
+    end)
+    pcall(function()
+        local capsule = pawn:GetComponentByClass(StaticFindObject("/Script/Engine.CapsuleComponent"))
+        if is_valid(capsule) and type(capsule.CapsuleHalfHeight) == "number" then
+            half = capsule.CapsuleHalfHeight
+        end
+    end)
+    return half
+end
+
+local function line_trace_ground(context, x, y, reference_z)
+    if UEHelpers == nil then return nil, "Brak UEHelpers do śledzenia gruntu." end
+    local ksl = nil
+    pcall(function() ksl = UEHelpers.GetKismetSystemLibrary() end)
+    if not is_valid(ksl) then return nil, "KismetSystemLibrary niedostępne." end
+    local start_z = reference_z + 5000.0
+    local end_z = reference_z - 20000.0
+    if math.abs(reference_z) < 1.0 then
+        local player = read_location(context.pawn)
+        if player ~= nil then
+            start_z = player.Z + 5000.0
+            end_z = player.Z - 20000.0
+        else
+            start_z = 100000.0
+            end_z = -100000.0
+        end
+    end
+    local hit_result = {}
+    local actors_to_ignore = { context.pawn }
+    local was_hit = false
+    local ok, err = pcall(function()
+        was_hit = ksl:LineTraceSingle(
+            context.pawn,
+            { X = x, Y = y, Z = start_z },
+            { X = x, Y = y, Z = end_z },
+            0,
+            true,
+            actors_to_ignore,
+            0,
+            hit_result,
+            true,
+            { R = 0, G = 0, B = 0, A = 0 },
+            { R = 0, G = 0, B = 0, A = 0 },
+            0.0
+        )
+    end)
+    if not ok then return nil, "LineTraceSingle: " .. tostring(err) end
+    if was_hit ~= true then return nil, "Brak wczytanego gruntu pod pinezką." end
+    local impact = read_xyz_value(hit_result.ImpactPoint)
+    if impact == nil then
+        pcall(function() impact = read_xyz_value(hit_result.Location) end)
+    end
+    if impact == nil then return nil, "Ślad gruntu bez ImpactPoint." end
+    local normal_z = nil
+    pcall(function() normal_z = hit_result.ImpactNormal.Z end)
+    if type(normal_z) == "number" and normal_z < 0.65 then
+        return nil, "Podłoże pod pinezką jest zbyt strome."
+    end
+    local half = capsule_half_height(context.pawn)
+    return {
+        X = x,
+        Y = y,
+        Z = impact.Z + half + 5.0,
+        ground_z = impact.Z,
+        normal_z = normal_z,
+    }
+end
+
+local function resolve_safe_pin_destination(context, world_xy)
+    local seed = {
+        X = world_xy.X,
+        Y = world_xy.Y,
+        Z = world_xy.Z or 0.0,
+    }
+    local validated = preflight_landing(context, seed)
+    if validated ~= nil then return validated, "logicmod" end
+    local traced, trace_error = line_trace_ground(context, seed.X, seed.Y, seed.Z)
+    if traced == nil then return nil, trace_error end
+    return {
+        X = traced.X,
+        Y = traced.Y,
+        Z = traced.Z,
+    }, "linetrace"
+end
+
+local function teleport_to_last_pin()
+    local context, context_error = local_player_context()
+    if context == nil then return false, context_error end
+    local pin = find_last_own_pin()
+    if pin == nil then
+        return false, "Brak własnej pinezki do teleportu."
+    end
+    log(string.format(
+        "F8 pinezka: X=%.6f Y=%.6f Z=%.6f źródło=%s index=%s/%s label=%s",
+        pin.X, pin.Y, pin.Z,
+        tostring(pin.source),
+        tostring(pin.index),
+        tostring(pin.count),
+        tostring(pin.label)
+    ))
+    local world_xy, conversion = pin_to_world_xy(context, pin)
+    if world_xy == nil then
+        return false, "Nie udało się przeliczyć współrzędnych pinezki na świat (" .. tostring(conversion) .. ")."
+    end
+    log(string.format(
+        "F8 konwersja=%s worldXY=%.6f, %.6f",
+        tostring(conversion),
+        world_xy.X,
+        world_xy.Y
+    ))
+    local destination, resolve_info = resolve_safe_pin_destination(context, world_xy)
+    if destination == nil then
+        return false, "Nie udało się ustalić bezpiecznego celu: " .. tostring(resolve_info)
+    end
+    log(string.format(
+        "F8 cel XYZ=%.6f, %.6f, %.6f metoda=%s",
+        destination.X, destination.Y, destination.Z,
+        tostring(resolve_info)
+    ))
+    local ok, message, actual = teleport_destination(context, destination, false)
+    if not ok then return false, message end
+    if actual ~= nil then
+        log(string.format(
+            "F8 pozycja po teleporcie: X=%.6f Y=%.6f Z=%.6f",
+            actual.X, actual.Y, actual.Z
+        ))
+    end
+    return true, message
 end
 
 local function capture_current_position(name)
@@ -376,9 +804,22 @@ end
 
 RegisterCustomEvent("SMT_BackendGetState", function(_, out_payload, out_pin_available, out_message)
     local payload, payload_error = points_payload_for_current_world()
+    local pin = find_last_own_pin()
+    local pin_available = pin ~= nil
+    local message = payload_error
+    if message == "" then
+        if pin_available then
+            message = string.format(
+                "Ostatnia pinezka: %.1f, %.1f, %.1f",
+                pin.X, pin.Y, pin.Z
+            )
+        else
+            message = "Brak własnej pinezki"
+        end
+    end
     set_out(out_payload, payload)
-    set_out(out_pin_available, false)
-    set_out(out_message, payload_error ~= "" and payload_error or "Pinezki z mapy jeszcze niedostępne")
+    set_out(out_pin_available, pin_available)
+    set_out(out_message, message)
 end)
 
 RegisterCustomEvent("SMT_BackendSavePoint", function(_, name, out_success, out_message, out_payload)
@@ -397,9 +838,15 @@ RegisterCustomEvent("SMT_BackendDeletePoint", function(_, id, out_success, out_m
 end)
 
 RegisterCustomEvent("SMT_BackendTeleportPin", function(_, out_success, out_message)
-    set_out(out_success, false)
-    set_out(out_message, "Pinezki z mapy jeszcze niedostępne")
-    log("przycisk pinezki pozostaje wyłączony do weryfikacji klas Smalland")
+    local context = select(1, local_player_context())
+    local success, message = teleport_to_last_pin()
+    set_out(out_success, success)
+    set_out(out_message, message)
+    if context ~= nil then
+        notify_player(context, message)
+    else
+        log(message)
+    end
 end)
 
 local function queue_game_thread(label, callback)
@@ -440,6 +887,19 @@ local function restore_quick_position()
     end)
 end
 
+local function teleport_pin_hotkey()
+    queue_game_thread("F8", function()
+        local context = select(1, local_player_context())
+        local _, message = teleport_to_last_pin()
+        local text = "F8: " .. tostring(message)
+        if context ~= nil then
+            notify_player(context, text)
+        else
+            log(text)
+        end
+    end)
+end
+
 local function toggle_panel()
     queue_game_thread("F9", function()
         local context, context_error = local_player_context()
@@ -456,6 +916,7 @@ end
 
 RegisterKeyBind(Key.F6, save_quick_position)
 RegisterKeyBind(Key.F7, restore_quick_position)
+RegisterKeyBind(Key.F8, teleport_pin_hotkey)
 RegisterKeyBind(Key.F9, toggle_panel)
 
 load_points()
@@ -465,4 +926,4 @@ if UE4SS ~= nil and UE4SS.GetVersion ~= nil then
     local ok, major, minor, hotfix = pcall(function() return UE4SS.GetVersion() end)
     if ok then version = string.format("%d.%d.%d", major, minor, hotfix) end
 end
-log("załadowano; UE4SS=" .. version .. "; F6=zapis szybki, F7=powrót, F9=panel UMG")
+log("załadowano; UE4SS=" .. version .. "; F6=zapis szybki, F7=powrót, F8=pinezka, F9=panel UMG")
