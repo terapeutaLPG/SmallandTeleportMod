@@ -911,23 +911,31 @@ local function teleport_pin_hotkey()
 end
 
 local function toggle_panel()
-    queue_game_thread("F9", function()
+    queue_game_thread("Insert", function()
         local context, context_error = local_player_context()
-        if context == nil then log("F9: " .. context_error) return end
+        if context == nil then
+            log("Insert: " .. context_error)
+            return
+        end
+        local standalone, standalone_error = confirm_standalone(context)
+        if not standalone then
+            log("Insert: " .. standalone_error)
+            return
+        end
         local actor = ui_actor_for_world(context.world)
         if not is_valid(actor) then
-            log("F9: panel UMG nie jest zainstalowany; wymagany LogicMod BP_SMT_ModActor_C")
+            log("Insert: panel UMG nie jest zainstalowany; wymagany LogicMod BP_SMT_ModActor_C")
             return
         end
         local ok, err = pcall(function() actor:SMT_TogglePanel() end)
-        if not ok then log("F9: SMT_TogglePanel nie powiodło się: " .. tostring(err)) end
+        if not ok then log("Insert: SMT_TogglePanel nie powiodło się: " .. tostring(err)) end
     end)
 end
 
 RegisterKeyBind(Key.F6, save_quick_position)
 RegisterKeyBind(Key.F7, restore_quick_position)
 RegisterKeyBind(Key.F8, teleport_pin_hotkey)
-RegisterKeyBind(Key.F9, toggle_panel)
+RegisterKeyBind(Key.INS, toggle_panel)
 
 load_points()
 
@@ -936,4 +944,4 @@ if UE4SS ~= nil and UE4SS.GetVersion ~= nil then
     local ok, major, minor, hotfix = pcall(function() return UE4SS.GetVersion() end)
     if ok then version = string.format("%d.%d.%d", major, minor, hotfix) end
 end
-log("załadowano; UE4SS=" .. version .. "; F6=zapis szybki, F7=powrót, F8=pinezka, F9=panel UMG")
+log("załadowano; UE4SS=" .. version .. "; F6=zapis szybki, F7=powrót, F8=pinezka, Insert=panel UMG")

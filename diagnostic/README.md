@@ -28,6 +28,6 @@ wiersze `CANDIDATE`, `PROPERTY`, `VALUE`, `HOOK` oraz oba znaczniki końcowe.
 
 Jeżeli diagnostyk wypisze `zero kandydatów`, w UE4SS naciśnij dodatkowo
 **Ctrl+J** (Object Dumper), zakończ grę i przekaż plik
-`UE4SS_ObjectDump.txt`; to jest dopiero drugi krok, nie zamiennik logu F5/F9.
+`UE4SS_ObjectDump.txt`; to jest dopiero drugi krok, nie zamiennik logu F5/F10.
 
 Po zebraniu danych ustaw wpis diagnostyka na `0` i usuń jego folder.
