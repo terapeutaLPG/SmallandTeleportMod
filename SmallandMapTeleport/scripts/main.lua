@@ -31,9 +31,19 @@ local function is_valid(object)
 end
 
 local function same_object(left, right)
-    if not is_valid(left) or not is_valid(right) then return false end
-    local ok, equal = pcall(function() return left == right end)
-    return ok and equal == true
+    if not is_valid(left) or not is_valid(right) then
+        return false
+    end
+
+    local ok, left_address, right_address = pcall(function()
+        return left:GetAddress(), right:GetAddress()
+    end)
+
+    return ok
+        and type(left_address) == "number"
+        and type(right_address) == "number"
+        and left_address ~= 0
+        and left_address == right_address
 end
 
 local function object_name(object)
