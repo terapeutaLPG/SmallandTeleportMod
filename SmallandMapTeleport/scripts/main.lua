@@ -79,13 +79,13 @@ local pin_schema_logged = false
 local array_get_method_logged = false
 local map_annotations_schema_logged = false
 local live_pin_count = 0
+local live_pin_known = false
 local click_by_button = {}
 local click_by_name = {}
 local click_debounce = {}
 local poll_diag_elapsed_ms = 0
+local last_ma_save_content = nil
 local mouse_click_pending = false
-local mouse_click_count = 0
-
 local MAP_ANNOTATION_CLASSES = {
     "BP_SG_MapAnnotations_C",
     "BP_SG_MapAnnotations",
@@ -667,6 +667,7 @@ local function collect_from_annotations_object(object, found, seen)
     end
     local n = array_len(arr)
     log(string.format("MAP_ANNOTATIONS %s MarkedLocations=%d", full_name(object), n))
+    live_pin_known = true
     if n > live_pin_count then live_pin_count = n end
     if n <= 0 then return end
     if not array_get_method_logged then
@@ -781,50 +782,50 @@ local function parse_pins_from_ma_save(binary)
     return found
 end
 
-local function collect_pins_from_disk()
+local ma_save_path = nil
+
+local function newest_ma_save_path()
+    if ma_save_path ~= nil then return ma_save_path end
     local local_app = os.getenv("LOCALAPPDATA") or ""
-    if local_app == "" then return {} end
+    if local_app == "" then return nil end
     local dir = local_app:gsub("\\", "/") .. "/SMALLAND/Saved/SaveGames"
-    local list = {}
-    local pipe = io.popen('dir /b "' .. dir:gsub("/", "\\") .. '\\*_MA.sav" 2>nul')
-    if pipe ~= nil then
-        for name in pipe:lines() do
-            if type(name) == "string" and name:find("_MA") then
-                table.insert(list, dir .. "/" .. name)
-            end
-        end
-        pipe:close()
-    end
-    table.sort(list, function(a, b)
-        local fa = io.open(a, "rb")
-        local fb = io.open(b, "rb")
-        local sa = fa and fa:seek("end") or 0
-        local sb = fb and fb:seek("end") or 0
-        if fa then fa:close() end
-        if fb then fb:close() end
-        return sa > sb
-    end)
-    for _, path in ipairs(list) do
-        local file = io.open(path, "rb")
-        if file ~= nil then
-            local binary = file:read("*a")
-            file:close()
-            if type(binary) == "string" and binary:find("MarkedLocations", 1, true) then
-                local pins = parse_pins_from_ma_save(binary)
-                if #pins > 0 then
-                    log(string.format("MAP_ANNOTATIONS disk fallback %s -> %d", path, #pins))
-                    return pins
-                end
-            end
+    local pipe = io.popen('dir /b /o-d "' .. dir:gsub("/", "\\") .. '\\*_MA.sav" 2>nul')
+    if pipe == nil then return nil end
+    for name in pipe:lines() do
+        if type(name) == "string" and name:find("_MA.sav", 1, true) then
+            ma_save_path = dir .. "/" .. name
+            break
         end
     end
-    return {}
+    pipe:close()
+    if ma_save_path ~= nil then log("MAP_ANNOTATIONS plik zapisu: " .. ma_save_path) end
+    return ma_save_path
+end
+
+local function read_ma_save()
+    local path = newest_ma_save_path()
+    if path == nil then return nil, nil end
+    local file = io.open(path, "rb")
+    if file == nil then return nil, path end
+    local binary = file:read("*a")
+    file:close()
+    return binary, path
+end
+
+local function collect_pins_from_disk()
+    local binary, path = read_ma_save()
+    if type(binary) ~= "string" then return {} end
+    last_ma_save_content = binary
+    local pins = parse_pins_from_ma_save(binary)
+    log(string.format("MAP_ANNOTATIONS disk %s -> %d", tostring(path), #pins))
+    return pins
 end
 
 local function collect_map_pins()
     local found = {}
     local seen = {}
     live_pin_count = 0
+    live_pin_known = false
 
     for _, class_name in ipairs(MAP_ANNOTATION_CLASSES) do
         local ok, list = pcall(function() return FindAllOf(class_name) end)
@@ -843,6 +844,10 @@ local function collect_map_pins()
                 table.insert(found, pin)
             end
         end
+    end
+
+    if live_pin_known and live_pin_count == 0 then
+        found = {}
     end
 
     table.sort(found, function(a, b)
@@ -1303,8 +1308,8 @@ end
 local function panel_refresh_pins()
     queue_panel_action("Panel/pinezki", function()
         local pins = collect_map_pins()
-        if live_pin_count > #pins then
-            return string.format("Wykryto %d z %d pinezek — zapisz grę, żeby wczytać nowe", #pins, live_pin_count)
+        if live_pin_known and live_pin_count ~= #pins then
+            return string.format("Na mapie %d, w zapisie %d — zapisz grę i odśwież", live_pin_count, #pins)
         end
         if #pins == 0 then
             return "Brak potwierdzonych pinezek — postaw na mapie, zapisz grę i odśwież"
@@ -1470,9 +1475,6 @@ end
 local function poll_control_list(list, mouse_click)
     for _, ctrl in ipairs(list) do
         local down, pressed, capture, hovered = widget_is_down(ctrl.widget)
-        ctrl._diag_pressed = pressed
-        ctrl._diag_capture = capture
-        ctrl._diag_hovered = hovered
         if down and not ctrl.was then
             ctrl.was = true
             fire_registered_click(ctrl, "poll_IsPressed")
@@ -1499,20 +1501,13 @@ local function poll_clicks()
         poll_control_list(row_controls, mouse_click)
     end
     poll_diag_elapsed_ms = poll_diag_elapsed_ms + POLL_MS
-    if poll_diag_elapsed_ms >= 1000 then
+    if poll_diag_elapsed_ms >= 2000 then
         poll_diag_elapsed_ms = 0
-        local sample = base_controls[1]
-        if sample ~= nil and is_valid(sample.widget) then
-            log(string.format(
-                "CLICK poll_diag widget=%s IsPressed=%s HasMouseCapture=%s IsHovered=%s LMB_count=%d",
-                full_name(sample.widget),
-                tostring(sample._diag_pressed),
-                tostring(sample._diag_capture),
-                tostring(sample._diag_hovered),
-                mouse_click_count
-            ))
-        else
-            log("CLICK poll_diag: brak sample button")
+        local binary = read_ma_save()
+        if type(binary) == "string" and binary ~= last_ma_save_content then
+            local pins = collect_map_pins()
+            rebuild_row_controls()
+            set_panel_status(string.format("Gra zapisała mapę — pinezek: %d", #pins), "ok")
         end
     end
     return true
@@ -1633,8 +1628,17 @@ local function build_panel()
         end)
     end
 
-    local root = construct("/Script/UMG.VerticalBox", border, next_uid("Root"))
-    pcall(function() border:SetContent(root) end)
+    local width_box = construct("/Script/UMG.SizeBox", border, next_uid("Width"))
+    local root = construct("/Script/UMG.VerticalBox", width_box or border, next_uid("Root"))
+    if is_valid(width_box) then
+        pcall(function()
+            width_box:SetWidthOverride(PANEL_W - PANEL_PAD * 2)
+            width_box:SetContent(root)
+            border:SetContent(width_box)
+        end)
+    else
+        pcall(function() border:SetContent(root) end)
+    end
 
     add_vbox(root, make_label(root, next_uid("title"), "Teleportacja", 21, COL_TITLE), SECTION_GAP)
 
@@ -1688,7 +1692,7 @@ local function build_panel()
 
     status_label = make_label(root, next_uid("Status"),
         panel_status ~= "" and panel_status or "Status: F9 zamyka panel · F4 max staty", 11, COL_NEUTRAL)
-    add_vbox(root, status_label, 0)
+    add_vbox(root, wrap_height(root, status_label, 32), 0)
 
     pcall(function() widget:AddToViewport(10000) end)
     panel_widget = widget
@@ -1726,7 +1730,6 @@ if Key.LEFT_MOUSE_BUTTON ~= nil then
     RegisterKeyBind(Key.LEFT_MOUSE_BUTTON, function()
         if panel_open then
             mouse_click_pending = true
-            mouse_click_count = mouse_click_count + 1
         end
     end)
 end
