@@ -77,6 +77,14 @@ local row_controls = {}
 local map_pins = {}
 local pin_schema_logged = false
 local stats_schema_logged = false
+local array_get_method_logged = false
+local click_by_button = {}
+local click_by_name = {}
+local click_debounce = {}
+local slate_click_hook_ok = false
+local slate_click_hook_tried = false
+local poll_diag_elapsed_ms = 0
+local mouse_click_bind_ok = false
 
 local MAP_ANNOTATION_CLASSES = {
     "BP_SG_MapAnnotations_C",
@@ -608,12 +616,45 @@ local function array_len(arr)
     return 0
 end
 
-local function array_get(arr, index0)
-    local ok, value = pcall(function()
-        if arr.Get ~= nil then return arr:Get(index0) end
-        return arr[index0 + 1] or arr[index0]
+local function unwrap_array_elem(value)
+    if value == nil then return nil end
+    local ok, unwrapped = pcall(function()
+        if type(value) ~= "userdata" and type(value) ~= "table" then return value end
+        if value.get ~= nil then return value:get() end
+        return value
     end)
-    if ok then return value end
+    if ok and unwrapped ~= nil then return unwrapped end
+    return value
+end
+
+local function note_array_get_method(method, index_label, value)
+    if array_get_method_logged then return end
+    array_get_method_logged = true
+    local preview = tostring(value)
+    if #preview > 80 then preview = preview:sub(1, 80) .. "…" end
+    log(string.format("ARRAY_GET method=%s index=%s type=%s value=%s",
+        method, tostring(index_label), type(value), preview))
+end
+
+local function array_get(arr, index0)
+    if arr == nil then return nil end
+    local index1 = index0 + 1
+    local attempts = {
+        { "index1", index1, function() return arr[index1] end },
+        { "index0", index0, function() return arr[index0] end },
+        { "Get_1", index1, function() return arr:Get(index1) end },
+        { "Get_0", index0, function() return arr:Get(index0) end },
+    }
+    for _, attempt in ipairs(attempts) do
+        local ok, value = pcall(attempt[3])
+        if ok and value ~= nil then
+            value = unwrap_array_elem(value)
+            if value ~= nil then
+                note_array_get_method(attempt[1], attempt[2], value)
+                return value
+            end
+        end
+    end
     return nil
 end
 
@@ -621,7 +662,11 @@ local function consider_marked_entry(entry, found, seen)
     if entry == nil then return end
     if not pin_schema_logged then
         pin_schema_logged = true
-        dump_schema(entry, "PIN_ENTRY")
+        if is_valid(entry) then
+            dump_schema(entry, "PIN_ENTRY")
+        else
+            log(string.format("SCHEMA PIN_ENTRY note=struct_or_non_uobject type=%s", type(entry)))
+        end
         local class = nil
         pcall(function() class = entry:GetClass() end)
         if not is_valid(class) then
@@ -663,8 +708,41 @@ local function collect_from_annotations_object(object, found, seen)
     end
     local n = array_len(arr)
     log(string.format("MAP_ANNOTATIONS %s MarkedLocations=%d", full_name(object), n))
+    if n <= 0 then return end
+
+    local foreach_count = 0
+    local foreach_ok, foreach_err = pcall(function()
+        arr:ForEach(function(index, elem)
+            local value = nil
+            pcall(function()
+                if elem ~= nil and elem.get ~= nil then
+                    value = elem:get()
+                else
+                    value = elem
+                end
+            end)
+            value = unwrap_array_elem(value)
+            if value ~= nil then
+                foreach_count = foreach_count + 1
+                note_array_get_method("ForEach", index, value)
+                consider_marked_entry(value, found, seen)
+            else
+                log(string.format("ARRAY_GET ForEach index=%s returned nil", tostring(index)))
+            end
+        end)
+    end)
+    if not foreach_ok then
+        log("ARRAY_GET ForEach error: " .. tostring(foreach_err))
+    elseif foreach_count > 0 then
+        return
+    end
+
     for i = 0, n - 1 do
-        consider_marked_entry(array_get(arr, i), found, seen)
+        local entry = array_get(arr, i)
+        if entry == nil then
+            log(string.format("ARRAY_GET fail index0=%d index1=%d len=%d", i, i + 1, n))
+        end
+        consider_marked_entry(entry, found, seen)
     end
 end
 
@@ -1228,8 +1306,11 @@ local function make_button(outer, name, caption, bg)
     pcall(function()
         button:SetContent(label)
         button:SetBackgroundColor(bg or COL_ACCENT)
-        if button.SetClickMethod ~= nil then button:SetClickMethod(1) end
-        if button.SetTouchMethod ~= nil then button:SetTouchMethod(1) end
+        if button.SetClickMethod ~= nil then button:SetClickMethod(0) end
+        if button.SetTouchMethod ~= nil then button:SetTouchMethod(0) end
+        if button.SetIsFocusable ~= nil then button:SetIsFocusable(true) end
+        if button.SetVisibility ~= nil then button:SetVisibility(0) end
+        if button.SetIsEnabled ~= nil then button:SetIsEnabled(true) end
     end)
     return wrap_height(outer, button, BTN_H), button, label
 end
@@ -1267,19 +1348,203 @@ local function clear_children(panel)
 end
 
 local function widget_is_down(widget)
-    if not is_valid(widget) then return false end
-    local ok, pressed = pcall(function() return widget:IsPressed() end)
-    if ok and (pressed == true or pressed == 1) then return true end
-    ok, pressed = pcall(function() return widget:HasMouseCapture() end)
-    return ok and (pressed == true or pressed == 1)
+    if not is_valid(widget) then return false, false, false, false end
+    local pressed, capture, hovered = false, false, false
+    local ok, value = pcall(function() return widget:IsPressed() end)
+    if ok and (value == true or value == 1) then pressed = true end
+    ok, value = pcall(function() return widget:HasMouseCapture() end)
+    if ok and (value == true or value == 1) then capture = true end
+    ok, value = pcall(function() return widget:IsHovered() end)
+    if ok and (value == true or value == 1) then hovered = true end
+    return pressed or capture, pressed, capture, hovered
+end
+
+local function fire_registered_click(ctrl, source)
+    if ctrl == nil or type(ctrl.on_click) ~= "function" then return end
+    local now = os.clock()
+    local key = ctrl
+    if click_debounce[key] ~= nil and (now - click_debounce[key]) < 0.25 then return end
+    click_debounce[key] = now
+    log(string.format("CLICK fire source=%s widget=%s", tostring(source), full_name(ctrl.widget)))
+    local ok, err = xpcall(ctrl.on_click, debug.traceback)
+    if not ok then set_panel_status("Błąd UI: " .. tostring(err), "error") end
+end
+
+local function find_ctrl_for_button(button)
+    if not is_valid(button) then return nil end
+    local name = full_name(button)
+    for _, list in ipairs({ base_controls, row_controls }) do
+        for _, ctrl in ipairs(list) do
+            if ctrl.widget == button then return ctrl end
+            if name ~= "" and full_name(ctrl.widget) == name then return ctrl end
+        end
+    end
+    return nil
+end
+
+local function ensure_slate_click_hook()
+    if slate_click_hook_tried then return slate_click_hook_ok end
+    slate_click_hook_tried = true
+    if RegisterHook == nil then
+        log("CLICK hook: RegisterHook niedostępny")
+        return false
+    end
+    local ok, err = pcall(function()
+        RegisterHook("/Script/UMG.Button:SlateHandleClicked", function(Context)
+            local button = nil
+            pcall(function()
+                if Context ~= nil and Context.get ~= nil then
+                    button = Context:get()
+                else
+                    button = Context
+                end
+            end)
+            if not is_valid(button) then return end
+            local handler = click_by_button[button]
+            if handler == nil then
+                handler = click_by_name[full_name(button)]
+            end
+            if handler == nil then
+                local ctrl = find_ctrl_for_button(button)
+                if ctrl ~= nil then handler = ctrl.on_click end
+            end
+            if handler == nil then return end
+            log("CLICK SlateHandleClicked: " .. full_name(button))
+            ExecuteInGameThread(function()
+                local ctrl = find_ctrl_for_button(button)
+                if ctrl ~= nil then
+                    fire_registered_click(ctrl, "SlateHandleClicked")
+                else
+                    local ok2, err2 = xpcall(handler, debug.traceback)
+                    if not ok2 then set_panel_status("Błąd UI: " .. tostring(err2), "error") end
+                end
+            end)
+        end)
+    end)
+    slate_click_hook_ok = ok == true
+    if ok then
+        log("CLICK hook: zarejestrowano /Script/UMG.Button:SlateHandleClicked")
+    else
+        log("CLICK hook: RegisterHook failed: " .. tostring(err))
+    end
+    return slate_click_hook_ok
+end
+
+local function try_bind_on_clicked(button, on_click)
+    if not is_valid(button) or button.OnClicked == nil then
+        return false, "OnClicked=nil"
+    end
+    local delegate = button.OnClicked
+    local errors = {}
+
+    local ok, err = pcall(function()
+        delegate:Add(function()
+            ExecuteInGameThread(function()
+                local ctrl = find_ctrl_for_button(button)
+                if ctrl ~= nil then fire_registered_click(ctrl, "OnClicked:Add(fn)") end
+            end)
+        end)
+    end)
+    if ok then
+        log("CLICK bind: OnClicked:Add(fn) OK widget=" .. full_name(button))
+        return true, "Add(fn)"
+    end
+    table.insert(errors, "Add(fn)=" .. tostring(err))
+
+    ok, err = pcall(function()
+        delegate:Add(on_click)
+    end)
+    if ok then
+        log("CLICK bind: OnClicked:Add(on_click) OK widget=" .. full_name(button))
+        return true, "Add(on_click)"
+    end
+    table.insert(errors, "Add(on_click)=" .. tostring(err))
+
+    if panel_widget ~= nil and is_valid(panel_widget) then
+        ok, err = pcall(function()
+            delegate:Add(panel_widget, FName("SMT_OnButtonClicked"))
+        end)
+        if ok then
+            log("CLICK bind: OnClicked:Add(panel, name) OK widget=" .. full_name(button))
+            return true, "Add(panel,name)"
+        end
+        table.insert(errors, "Add(panel,name)=" .. tostring(err))
+    end
+
+    return false, table.concat(errors, " | ")
+end
+
+local function ensure_mouse_click_bind()
+    if mouse_click_bind_ok then return end
+    if Key == nil or Key.LEFT_MOUSE_BUTTON == nil or RegisterKeyBind == nil then
+        log("CLICK mousebind: Key.LEFT_MOUSE_BUTTON niedostępny")
+        return
+    end
+    local ok, err = pcall(function()
+        RegisterKeyBind(Key.LEFT_MOUSE_BUTTON, function()
+            if not panel_open then return end
+            ExecuteInGameThread(function()
+                local function scan(list)
+                    for _, ctrl in ipairs(list) do
+                        if is_valid(ctrl.widget) then
+                            local _, _, _, hovered = widget_is_down(ctrl.widget)
+                            if hovered then
+                                fire_registered_click(ctrl, "LEFT_MOUSE+IsHovered")
+                                return true
+                            end
+                        end
+                    end
+                    return false
+                end
+                if scan(base_controls) then return end
+                scan(row_controls)
+            end)
+        end)
+    end)
+    mouse_click_bind_ok = ok == true
+    if ok then
+        log("CLICK mousebind: LEFT_MOUSE_BUTTON zarejestrowany (IsHovered fallback)")
+    else
+        log("CLICK mousebind: failed: " .. tostring(err))
+    end
 end
 
 local function register_click(button, on_click, into)
     if not is_valid(button) or type(on_click) ~= "function" then return end
-    table.insert(into or base_controls, { widget = button, was = false, on_click = on_click })
+    local ctrl = {
+        widget = button,
+        was = false,
+        on_click = on_click,
+        delegate_bound = false,
+        use_poll = true,
+    }
+    table.insert(into or base_controls, ctrl)
+    click_by_button[button] = on_click
+    local name = full_name(button)
+    if name ~= "" then click_by_name[name] = on_click end
+
+    ensure_slate_click_hook()
+    ensure_mouse_click_bind()
+
+    local bound, detail = try_bind_on_clicked(button, on_click)
+    ctrl.delegate_bound = bound == true
+    ctrl.use_poll = true
+    if bound then
+        log(string.format("CLICK register delegate=%s widget=%s (poll leftover as fallback)", tostring(detail), name))
+    else
+        log(string.format("CLICK register delegate_fail widget=%s detail=%s; fallback=poll+hook+mouse",
+            name, tostring(detail)))
+    end
 end
 
 rebuild_row_controls = function()
+    for _, ctrl in ipairs(row_controls) do
+        if is_valid(ctrl.widget) then
+            click_by_button[ctrl.widget] = nil
+            local name = full_name(ctrl.widget)
+            if name ~= "" then click_by_name[name] = nil end
+        end
+    end
     row_controls = {}
     refresh_point_rows()
     refresh_pin_rows()
@@ -1395,19 +1660,48 @@ end
 
 local function set_input_mode(ui_only, widget)
     local ctx = select(1, get_context())
-    if ctx == nil or not is_valid(ctx.controller) then return end
+    if ctx == nil or not is_valid(ctx.controller) then
+        log("INPUT set_input_mode: brak PlayerController")
+        return
+    end
     local pc = ctx.controller
     local wbl = find_class("/Script/UMG.Default__WidgetBlueprintLibrary")
     if ui_only then
         pcall(function() previous_show_cursor = pc.bShowMouseCursor == true end)
         pcall(function() pc.bShowMouseCursor = true end)
+        local mode_ok = false
+        local mode_name = "none"
         if is_valid(wbl) then
-            local ok = pcall(function() wbl:SetInputMode_UIOnlyEx(pc, widget, 0, true) end)
-            if not ok then pcall(function() wbl:SetInputMode_GameAndUIEx(pc, widget, 0, false, true) end) end
+            local ok, err = pcall(function() wbl:SetInputMode_UIOnlyEx(pc, widget, 0, true) end)
+            log(string.format("INPUT SetInputMode_UIOnlyEx ok=%s err=%s", tostring(ok), tostring(err)))
+            if ok then
+                mode_ok = true
+                mode_name = "UIOnlyEx"
+            else
+                ok, err = pcall(function() wbl:SetInputMode_GameAndUIEx(pc, widget, 0, false, true) end)
+                log(string.format("INPUT SetInputMode_GameAndUIEx ok=%s err=%s", tostring(ok), tostring(err)))
+                if ok then
+                    mode_ok = true
+                    mode_name = "GameAndUIEx"
+                end
+            end
+        else
+            log("INPUT brak Default__WidgetBlueprintLibrary")
         end
+        local cursor = false
+        pcall(function() cursor = pc.bShowMouseCursor == true end)
+        log(string.format("INPUT mode=%s mode_ok=%s bShowMouseCursor=%s",
+            mode_name, tostring(mode_ok), tostring(cursor)))
+        pcall(function()
+            if is_valid(widget) then
+                if widget.SetIsFocusable ~= nil then widget:SetIsFocusable(true) end
+                if widget.SetVisibility ~= nil then widget:SetVisibility(0) end
+            end
+        end)
     else
         if is_valid(wbl) then
-            pcall(function() wbl:SetInputMode_GameOnly(pc, true) end)
+            local ok, err = pcall(function() wbl:SetInputMode_GameOnly(pc, true) end)
+            log(string.format("INPUT SetInputMode_GameOnly ok=%s err=%s", tostring(ok), tostring(err)))
         end
         pcall(function() pc.bShowMouseCursor = previous_show_cursor end)
     end
@@ -1417,6 +1711,10 @@ local function destroy_panel()
     panel_open = false
     base_controls = {}
     row_controls = {}
+    click_by_button = {}
+    click_by_name = {}
+    click_debounce = {}
+    poll_diag_elapsed_ms = 0
     if is_valid(panel_widget) then
         pcall(function() panel_widget:RemoveFromParent() end)
     end
@@ -1425,13 +1723,19 @@ local function destroy_panel()
     set_input_mode(false, nil)
 end
 
-local function poll_control_list(list)
+local function poll_control_list(list, allow_fire)
     for _, ctrl in ipairs(list) do
-        local down = widget_is_down(ctrl.widget)
-        if down and not ctrl.was then
-            ctrl.was = true
-            local ok, err = xpcall(ctrl.on_click, debug.traceback)
-            if not ok then set_panel_status("Błąd UI: " .. tostring(err), "error") end
+        local down, pressed, capture, hovered = widget_is_down(ctrl.widget)
+        ctrl._diag_pressed = pressed
+        ctrl._diag_capture = capture
+        ctrl._diag_hovered = hovered
+        if allow_fire and ctrl.use_poll ~= false then
+            if down and not ctrl.was then
+                ctrl.was = true
+                fire_registered_click(ctrl, "poll_IsPressed")
+            elseif not down then
+                ctrl.was = false
+            end
         elseif not down then
             ctrl.was = false
         end
@@ -1443,8 +1747,26 @@ local function poll_clicks()
         poll_running = false
         return false
     end
-    poll_control_list(base_controls)
-    poll_control_list(row_controls)
+    poll_control_list(base_controls, true)
+    poll_control_list(row_controls, true)
+    poll_diag_elapsed_ms = poll_diag_elapsed_ms + POLL_MS
+    if poll_diag_elapsed_ms >= 1000 then
+        poll_diag_elapsed_ms = 0
+        local sample = base_controls[1]
+        if sample ~= nil and is_valid(sample.widget) then
+            log(string.format(
+                "CLICK poll_diag widget=%s IsPressed=%s HasMouseCapture=%s IsHovered=%s delegate_bound=%s hook_ok=%s",
+                full_name(sample.widget),
+                tostring(sample._diag_pressed),
+                tostring(sample._diag_capture),
+                tostring(sample._diag_hovered),
+                tostring(sample.delegate_bound),
+                tostring(slate_click_hook_ok)
+            ))
+        else
+            log("CLICK poll_diag: brak sample button")
+        end
+    end
     return true
 end
 
@@ -1453,17 +1775,27 @@ local function ensure_poll()
     poll_running = true
     if LoopAsync ~= nil then
         LoopAsync(POLL_MS, function()
-            local ok, cont = pcall(poll_clicks)
-            if not ok then
+            if not panel_open then
                 poll_running = false
                 return false
             end
-            if not cont then poll_running = false end
-            return cont == true
+            ExecuteInGameThread(function()
+                local ok, cont = pcall(poll_clicks)
+                if not ok or not cont then poll_running = false end
+            end)
+            return panel_open == true
         end)
     else
         local function tick()
-            if not poll_clicks() then return end
+            if not panel_open then
+                poll_running = false
+                return
+            end
+            local ok, cont = pcall(poll_clicks)
+            if not ok or not cont then
+                poll_running = false
+                return
+            end
             ExecuteWithDelay(POLL_MS, function()
                 ExecuteInGameThread(tick)
             end)
