@@ -1,35 +1,27 @@
 -- SmallandMapTeleport v2 (UE4SS Lua) - tylko świat solo.
--- Uproszczony rdzeń teleportu + "panel" w konsoli gry + skróty klawiszowe.
+-- Rdzeń teleportu + konsola + skróty + pływający panel UMG (bez ImGui / bez .pak).
 --
 -- Skróty:
 --   F6  - szybki zapis pozycji
 --   F7  - powrót do szybkiego zapisu
---   F8  - cofnij ostatni teleport (wróć tam, gdzie stałeś przed nim)
---   F9  - otwórz/zamknij pływający panel ImGui (jeśli API dostępne)
+--   F8  - cofnij ostatni teleport
+--   F9  - otwórz/zamknij panel Teleportacja
 --
 -- Konsola gry (~), wymaga ConsoleEnablerMod w UE4SS:
---   tphelp                 - pomoc
---   tplist                 - lista punktów
---   tpsave <nazwa>         - zapisz obecną pozycję
---   tp <nazwa|nr>          - teleport do punktu
---   tpdel <nazwa|nr>       - usuń punkt
---   tpxyz <X> <Y> <Z>      - teleport na współrzędne
---   tpback                 - cofnij ostatni teleport
---   tppos                  - pokaż obecną pozycję
+--   tphelp | tplist | tpsave <nazwa> | tp <nazwa|nr> | tpdel <nazwa|nr>
+--   tpxyz X Y Z | tpback | tppos | tppins | tppin [nr]
 
 local PREFIX = "[SmallandMapTeleport]"
 local FORMAT_VERSION = "SMT1"
-local Z_OFFSET = 15.0 -- lekko nad punktem, żeby kapsuła nie utknęła w ziemi
-local PANEL_W, PANEL_H = 360, 420
+local Z_OFFSET = 15.0
+local PANEL_W, PANEL_H = 360, 460
 local PANEL_OFFSET = 24
+local MAX_LIST_ROWS = 8
+local POLL_MS = 33
 
 local UEHelpers = nil
 pcall(function() UEHelpers = require("UEHelpers") end)
 
----------------------------------------------------------------------------
--- Ścieżka zapisu: liczona od położenia tego skryptu, a nie od katalogu
--- roboczego gry (stara ścieżka "Mods/..." nie istniała przy ue4ss/Mods).
----------------------------------------------------------------------------
 local MOD_DIR = (function()
     local source = ""
     pcall(function() source = debug.getinfo(1, "S").source or "" end)
@@ -42,15 +34,24 @@ local SAVE_PATH = MOD_DIR .. "/Saved/points.tsv"
 local points = {}
 local next_point_id = 1
 local quick_position = nil
-local last_origin = nil      -- pozycja sprzed ostatniego teleportu (dla F8/tpback)
-local cycle_index = 0
+local last_origin = nil
 local operation_pending = false
 
 local panel_open = false
 local selected_index = 0
-local name_input = ""
+local selected_pin_index = 0
 local panel_status = ""
-local imgui_available = false
+local panel_widget = nil
+local name_edit = nil
+local status_label = nil
+local list_host = nil
+local pin_list_host = nil
+local uid_counter = 0
+local poll_running = false
+local previous_show_cursor = false
+local base_controls = {}
+local row_controls = {}
+local map_pins = {}
 
 local function log(message)
     print(string.format("%s %s\n", PREFIX, tostring(message)))
@@ -66,8 +67,44 @@ local function trim(value)
     return (tostring(value or ""):gsub("^%s+", ""):gsub("%s+$", ""))
 end
 
+local function next_uid(prefix)
+    uid_counter = uid_counter + 1
+    return string.format("%s_%d", prefix, uid_counter)
+end
+
+local function ftext(value)
+    local ok, text = pcall(function() return FText(tostring(value or "")) end)
+    if ok then return text end
+    return tostring(value or "")
+end
+
+local function set_text(widget, value)
+    if widget == nil then return end
+    pcall(function() widget:SetText(ftext(value)) end)
+end
+
+local function read_edit_text(edit)
+    if not is_valid(edit) then return "" end
+    local ok, text = pcall(function()
+        local t = edit:GetText()
+        if type(t) == "string" then return t end
+        if t ~= nil and t.ToString ~= nil then return t:ToString() end
+        return tostring(t)
+    end)
+    if ok and text ~= nil then return tostring(text) end
+    return ""
+end
+
+local function color(r, g, b, a)
+    return { R = r, G = g, B = b, A = a or 1.0 }
+end
+
+local function slate_color(r, g, b, a)
+    return { SpecifiedColor = color(r, g, b, a), ColorUseRule = 0 }
+end
+
 ---------------------------------------------------------------------------
--- Zapis / odczyt punktów (format zgodny ze starą wersją: SMT1 + 6 pól)
+-- Zapis / odczyt punktów (SMT1 + TSV)
 ---------------------------------------------------------------------------
 local function percent_encode(value)
     return (tostring(value):gsub("([^%w%-%._ ])", function(c)
@@ -155,11 +192,12 @@ local function get_context()
     if not is_valid(pawn) then return nil, "Kontroler nie ma postaci (Pawn)." end
 
     local world_id = ""
+    local world = nil
     pcall(function()
-        local world = pawn:GetWorld()
+        world = pawn:GetWorld()
         if is_valid(world) then world_id = world:GetFullName() end
     end)
-    return { controller = controller, pawn = pawn, world_id = world_id }
+    return { controller = controller, pawn = pawn, world_id = world_id, world = world }
 end
 
 local function read_location(pawn)
@@ -180,16 +218,12 @@ local function read_rotation(pawn)
     return rotation
 end
 
----------------------------------------------------------------------------
--- Rdzeń teleportu: K2_TeleportTo, a gdy silnik odmówi -> K2_SetActorLocation
----------------------------------------------------------------------------
 local function teleport(ctx, destination)
     local pawn = ctx.pawn
     local origin = read_location(pawn)
     local target = { X = destination.X, Y = destination.Y, Z = destination.Z + Z_OFFSET }
     local rotation = read_rotation(pawn)
 
-    -- wyzeruj prędkość, żeby po teleporcie postać nie "poleciała" dalej
     pcall(function() pawn.CharacterMovement:StopMovementImmediately() end)
 
     local method = "K2_TeleportTo"
@@ -313,15 +347,163 @@ local function cmd_pos()
     return string.format("Pozycja: %.0f, %.0f, %.0f", loc.X, loc.Y, loc.Z)
 end
 
+---------------------------------------------------------------------------
+-- Pinezki z mapy (heurystyka klas/właściwości — bez wymaganego .pak)
+---------------------------------------------------------------------------
+local PIN_CLASS_HINTS = {
+    "MapPin", "MapMarker", "CustomPin", "UserPin", "Waypoint", "WorldMapPin",
+    "PlayerMapPin", "MapIcon", "POIMarker", "PointOfInterest", "WorldMarker",
+    "MarkerActor", "MapPoint", "CustomMarker", "UserMarker",
+}
+
+local PIN_NAME_TERMS = {
+    "mappin", "map_pin", "mapmarker", "map_marker", "custompin", "userpin",
+    "waypoint", "worldmarker", "playermarker", "markeronmap", "poimarker",
+}
+
+local function full_name(object)
+    if not is_valid(object) then return "" end
+    local ok, name = pcall(function() return object:GetFullName() end)
+    return ok and tostring(name) or ""
+end
+
+local function name_looks_like_pin(name)
+    local lower = tostring(name or ""):lower()
+    for _, term in ipairs(PIN_NAME_TERMS) do
+        if lower:find(term, 1, true) then return true end
+    end
+    if lower:find("pin", 1, true)
+        and not lower:find("spin", 1, true)
+        and not lower:find("pink", 1, true)
+        and not lower:find("spine", 1, true)
+        and not lower:find("painting", 1, true) then
+        return true
+    end
+    return lower:find("marker", 1, true) ~= nil
+end
+
+local function as_xyz(value)
+    if value == nil then return nil end
+    local ok, x, y, z = pcall(function()
+        if type(value) == "table" then
+            return value.X or value.x, value.Y or value.y, value.Z or value.z
+        end
+        return value.X, value.Y, value.Z
+    end)
+    if ok and type(x) == "number" and type(y) == "number" and type(z) == "number" then
+        return { X = x, Y = y, Z = z }
+    end
+    return nil
+end
+
+local function read_object_xyz(object)
+    if not is_valid(object) then return nil end
+
+    local ok, loc = pcall(function() return object:K2_GetActorLocation() end)
+    local xyz = ok and as_xyz(loc) or nil
+    if xyz ~= nil then return xyz end
+
+    for _, field in ipairs({
+        "Location", "WorldLocation", "Coordinates", "Position", "MarkerLocation",
+        "PinLocation", "TargetLocation", "CachedLocation", "WorldPosition",
+    }) do
+        local vok, value = pcall(function() return object[field] end)
+        xyz = vok and as_xyz(value) or nil
+        if xyz ~= nil then return xyz end
+    end
+
+    ok, loc = pcall(function() return object:GetActorLocation() end)
+    return ok and as_xyz(loc) or nil
+end
+
+local function collect_map_pins()
+    local found = {}
+    local seen = {}
+
+    local function consider(object, source)
+        if not is_valid(object) then return end
+        local name = full_name(object)
+        if name == "" or seen[name] then return end
+        if name:find("Default__", 1, true) then return end
+        if not name_looks_like_pin(name) and source ~= "hint" then return end
+        local xyz = read_object_xyz(object)
+        if xyz == nil then return end
+        if xyz.X == 0 and xyz.Y == 0 and xyz.Z == 0 then return end
+        seen[name] = true
+        table.insert(found, {
+            name = name:match("([^%s]+)$") or name,
+            full = name,
+            X = xyz.X, Y = xyz.Y, Z = xyz.Z,
+        })
+    end
+
+    for _, hint in ipairs(PIN_CLASS_HINTS) do
+        local ok, list = pcall(function() return FindAllOf(hint) end)
+        if ok and type(list) == "table" then
+            for _, object in ipairs(list) do
+                consider(object, "hint")
+            end
+        end
+    end
+
+    local ok_actors, actors = pcall(function() return FindAllOf("Actor") end)
+    if ok_actors and type(actors) == "table" then
+        for _, object in ipairs(actors) do
+            consider(object, "scan")
+        end
+    end
+
+    table.sort(found, function(a, b)
+        return tostring(a.name) < tostring(b.name)
+    end)
+    map_pins = found
+    return found
+end
+
+local function cmd_list_pins()
+    local pins = collect_map_pins()
+    if #pins == 0 then
+        return { "Brak wykrytych pinezek mapy. Postaw pinezkę, zamknij mapę i spróbuj ponownie (tppins)." }
+    end
+    local lines = { string.format("Wykryte pinezki (%d):", #pins) }
+    for index, pin in ipairs(pins) do
+        table.insert(lines, string.format("  %d. %s  (%.0f, %.0f, %.0f)", index, pin.name, pin.X, pin.Y, pin.Z))
+    end
+    return lines
+end
+
+local function cmd_tp_pin(query)
+    local pins = collect_map_pins()
+    if #pins == 0 then
+        return "Brak wykrytych pinezek. Postaw pinezkę na mapie, zamknij mapę i użyj tppin / tppins."
+    end
+    local index = tonumber(trim(query))
+    if index == nil then
+        if #pins == 1 then
+            index = 1
+        elseif selected_pin_index >= 1 and selected_pin_index <= #pins then
+            index = selected_pin_index
+        else
+            return "Wiele pinezek — użyj: tppin <nr>  (lista: tppins)"
+        end
+    end
+    local pin = pins[index]
+    if pin == nil then return "Nie ma pinezki nr " .. tostring(index) end
+    local ctx, err = get_context()
+    if ctx == nil then return err end
+    local _, message = teleport(ctx, pin)
+    return string.format("Pinezka #%d %s -> %s", index, pin.name, message)
+end
+
 local HELP = {
     "SmallandMapTeleport - komendy:",
     "  tplist | tpsave <nazwa> | tp <nazwa|nr> | tpdel <nazwa|nr>",
-    "  tpxyz X Y Z | tpback | tppos",
-    "  Skróty: F6 zapis szybki, F7 powrót, F8 cofnij teleport, F9 panel ImGui",
+    "  tpxyz X Y Z | tpback | tppos | tppins | tppin [nr]",
+    "  Skróty: F6 zapis szybki, F7 powrót, F8 cofnij teleport, F9 panel",
 }
 
 ---------------------------------------------------------------------------
--- Konsola gry ("mini panel" bez Unreal Editora)
+-- Konsola gry
 ---------------------------------------------------------------------------
 local function output(ar, result)
     local lines = type(result) == "table" and result or { tostring(result) }
@@ -352,9 +534,11 @@ console("tpdel", cmd_delete)
 console("tpxyz", cmd_xyz)
 console("tpback", function() return cmd_back() end)
 console("tppos", function() return cmd_pos() end)
+console("tppins", function() return cmd_list_pins() end)
+console("tppin", cmd_tp_pin)
 
 ---------------------------------------------------------------------------
--- Skróty klawiszowe (callback klawisza nie jest w game thread)
+-- Skróty klawiszowe (callback nie jest w game thread)
 ---------------------------------------------------------------------------
 local function on_game_thread(label, callback)
     if operation_pending then return end
@@ -394,10 +578,11 @@ RegisterKeyBind(Key.F8, function()
 end)
 
 ---------------------------------------------------------------------------
--- Panel ImGui (opcjonalny — wymaga RegisterDrawImGui + tabeli ImGui w UE4SS)
+-- Panel UMG budowany w Lua (UE4SS 3.0.1 nie ma RegisterDrawImGui)
 ---------------------------------------------------------------------------
 local function set_panel_status(message)
     panel_status = tostring(message or "")
+    set_text(status_label, panel_status)
     log(panel_status)
 end
 
@@ -412,15 +597,123 @@ local function queue_panel_action(label, callback)
     end)
 end
 
+local function find_class(path)
+    local cls = StaticFindObject(path)
+    if not is_valid(cls) then return nil end
+    return cls
+end
+
+local function construct(class_path, outer, name)
+    local cls = find_class(class_path)
+    if cls == nil or not is_valid(outer) then return nil end
+    local ok, obj = pcall(function()
+        return StaticConstructObject(cls, outer, FName(name))
+    end)
+    if ok and is_valid(obj) then return obj end
+    return nil
+end
+
+local function style_text(block, size, col)
+    if block == nil then return end
+    pcall(function()
+        if block.Font ~= nil then block.Font.Size = size or 14 end
+        block:SetColorAndOpacity(slate_color(col.R, col.G, col.B, col.A))
+    end)
+end
+
+local function add_vbox(parent, child, pad_bottom)
+    if parent == nil or child == nil then return nil end
+    local slot = nil
+    pcall(function() slot = parent:AddChildToVerticalBox(child) end)
+    if slot ~= nil then
+        pcall(function()
+            slot:SetPadding({ Left = 0, Top = 0, Right = 0, Bottom = pad_bottom or 6 })
+            slot:SetSize({ SizeRule = 0, Value = 0.0 })
+        end)
+    end
+    return slot
+end
+
+local function add_hbox(parent, child, pad_right)
+    if parent == nil or child == nil then return nil end
+    local slot = nil
+    pcall(function() slot = parent:AddChildToHorizontalBox(child) end)
+    if slot ~= nil then
+        pcall(function()
+            slot:SetPadding({ Left = 0, Top = 0, Right = pad_right or 6, Bottom = 0 })
+            slot:SetVerticalAlignment(2)
+        end)
+    end
+    return slot
+end
+
+local function make_label(outer, name, text, size, col)
+    local block = construct("/Script/UMG.TextBlock", outer, name)
+    style_text(block, size or 14, col or color(0.92, 0.94, 0.96, 1))
+    set_text(block, text)
+    pcall(function() block:SetAutoWrapText(true) end)
+    return block
+end
+
+local function make_button(outer, name, caption, bg)
+    local button = construct("/Script/UMG.Button", outer, name)
+    local label = construct("/Script/UMG.TextBlock", button, name .. "_L")
+    style_text(label, 13, color(1, 1, 1, 1))
+    set_text(label, caption)
+    pcall(function()
+        button:SetContent(label)
+        button:SetBackgroundColor(bg or color(0.18, 0.42, 0.86, 0.95))
+        if button.SetClickMethod ~= nil then button:SetClickMethod(1) end
+        if button.SetTouchMethod ~= nil then button:SetTouchMethod(1) end
+    end)
+    return button, label
+end
+
+local function clear_children(panel)
+    if not is_valid(panel) then return end
+    pcall(function()
+        local n = panel:GetChildrenCount()
+        for i = n - 1, 0, -1 do
+            local child = panel:GetChildAt(i)
+            if is_valid(child) then child:RemoveFromParent() end
+        end
+    end)
+end
+
+local function widget_is_down(widget)
+    if not is_valid(widget) then return false end
+    local ok, pressed = pcall(function() return widget:IsPressed() end)
+    if ok and (pressed == true or pressed == 1) then return true end
+    ok, pressed = pcall(function() return widget:HasMouseCapture() end)
+    return ok and (pressed == true or pressed == 1)
+end
+
+local function register_click(button, on_click, into)
+    if not is_valid(button) or type(on_click) ~= "function" then return end
+    table.insert(into or base_controls, { widget = button, was = false, on_click = on_click })
+end
+
+local refresh_point_rows
+local refresh_pin_rows
+
+local function rebuild_row_controls()
+    row_controls = {}
+    refresh_point_rows()
+    refresh_pin_rows()
+end
+
 local function panel_save()
+    local name = read_edit_text(name_edit)
     queue_panel_action("Panel/zapisz", function()
-        return cmd_save(name_input)
+        local message = cmd_save(name)
+        rebuild_row_controls()
+        return message
     end)
 end
 
 local function panel_teleport()
     if selected_index < 1 or selected_index > #points then
-        set_panel_status("Panel/teleport: najpierw zaznacz punkt na liście")
+        set_panel_status("Panel/teleport: zaznacz punkt na liście")
         return
     end
     local index = selected_index
@@ -431,181 +724,315 @@ end
 
 local function panel_delete()
     if selected_index < 1 or selected_index > #points then
-        set_panel_status("Panel/usuń: najpierw zaznacz punkt na liście")
+        set_panel_status("Panel/usuń: zaznacz punkt na liście")
         return
     end
     local index = selected_index
     queue_panel_action("Panel/usuń", function()
         local message = cmd_delete(tostring(index))
         if selected_index > #points then selected_index = #points end
-        if selected_index < 0 then selected_index = 0 end
+        rebuild_row_controls()
         return message
     end)
 end
 
-local function imgui_call(name, ...)
-    if ImGui == nil or type(ImGui[name]) ~= "function" then return false end
-    local args = { ... }
-    local ok, a, b, c = pcall(function() return ImGui[name](table.unpack(args)) end)
-    if not ok then return false end
-    return true, a, b, c
-end
-
-local function imgui_input_text(label, value)
-    value = tostring(value or "")
-    local ok, a, b = imgui_call("InputText", label, value, 128)
-    if ok then
-        if type(a) == "string" then return a end
-        if type(a) == "boolean" and type(b) == "string" then return b end
-    end
-    ok, a, b = imgui_call("InputText", label, value)
-    if ok then
-        if type(a) == "string" then return a end
-        if type(a) == "boolean" and type(b) == "string" then return b end
-    end
-    return value
-end
-
-local function imgui_selectable(label, selected)
-    local ok, clicked = imgui_call("Selectable", label, selected == true)
-    if ok then return clicked == true end
-    ok, clicked = imgui_call("Selectable", label)
-    return ok and clicked == true
-end
-
-local function imgui_button(label, w, h)
-    if w ~= nil then
-        local ok, clicked = imgui_call("Button", label, w, h or 0)
-        if ok then return clicked == true end
-        ok, clicked = imgui_call("Button", label, { w, h or 0 })
-        if ok then return clicked == true end
-    end
-    local ok, clicked = imgui_call("Button", label)
-    return ok and clicked == true
-end
-
-local function imgui_begin_child(id, height)
-    local ok, opened = imgui_call("BeginChild", id, 0, height, true)
-    if ok then return opened ~= false end
-    ok, opened = imgui_call("BeginChild", id, { 0, height }, true)
-    if ok then return opened ~= false end
-    ok, opened = imgui_call("BeginChild", id)
-    return ok and opened ~= false
-end
-
-local function imgui_status_text(text)
-    local ok = select(1, imgui_call("TextWrapped", text))
-    if ok then return end
-    ok = select(1, imgui_call("TextDisabled", text))
-    if ok then return end
-    imgui_call("Text", text)
-end
-
-local function draw_teleport_panel()
-    if not panel_open or not imgui_available then return end
-
-    imgui_call("SetNextWindowPos", PANEL_OFFSET, PANEL_OFFSET, 1)
-    imgui_call("SetNextWindowPos", { PANEL_OFFSET, PANEL_OFFSET }, 1)
-    imgui_call("SetNextWindowSize", PANEL_W, PANEL_H, 1)
-    imgui_call("SetNextWindowSize", { PANEL_W, PANEL_H }, 1)
-    imgui_call("SetNextWindowBgAlpha", 0.82)
-
-    local began = false
-    local ok, visible = imgui_call("Begin", "Teleportacja")
-    if ok then
-        began = true
-        if visible == false then
-            imgui_call("End")
-            return
+local function panel_refresh_pins()
+    queue_panel_action("Panel/pinezki", function()
+        local pins = collect_map_pins()
+        rebuild_row_controls()
+        if #pins == 0 then
+            return "Brak pinezek — postaw na mapie, zamknij mapę i odśwież"
         end
-    else
+        return string.format("Wykryto %d pinezek", #pins)
+    end)
+end
+
+local function panel_tp_pin()
+    queue_panel_action("Panel/tppin", function()
+        local message = cmd_tp_pin(tostring(selected_pin_index > 0 and selected_pin_index or ""))
+        rebuild_row_controls()
+        return message
+    end)
+end
+
+refresh_point_rows = function()
+    clear_children(list_host)
+    if not is_valid(list_host) then return end
+    if #points == 0 then
+        add_vbox(list_host, make_label(list_host, next_uid("empty"), "Brak punktów. Zapisz pozycję powyżej.", 12, color(0.7, 0.72, 0.75, 1)), 2)
         return
     end
-
-    imgui_call("Text", "Teleportacja")
-    imgui_call("Separator")
-
-    imgui_call("Text", "Nazwa nowego punktu")
-    name_input = imgui_input_text("##smt_name", name_input)
-
-    if imgui_button("Zapisz obecną pozycję", PANEL_W - 32, 0) then
-        panel_save()
+    local start = 1
+    if #points > MAX_LIST_ROWS and selected_index > MAX_LIST_ROWS then
+        start = selected_index - MAX_LIST_ROWS + 1
     end
-
-    imgui_call("Separator")
-    imgui_call("Text", string.format("Punkty (%d)", #points))
-
-    if imgui_begin_child("##smt_points", PANEL_H - 210) then
-        if #points == 0 then
-            imgui_call("Text", "Brak punktów. Zapisz pozycję powyżej.")
-        else
-            for index, p in ipairs(points) do
-                local label = string.format("%d. %s  (%.0f, %.0f, %.0f)", index, p.name, p.X, p.Y, p.Z)
-                if imgui_selectable(label, selected_index == index) then
-                    selected_index = index
-                end
-            end
-        end
-        imgui_call("EndChild")
+    local finish = math.min(#points, start + MAX_LIST_ROWS - 1)
+    for index = start, finish do
+        local p = points[index]
+        local selected = selected_index == index
+        local caption = string.format("%s%d. %s (%.0f, %.0f, %.0f)",
+            selected and "> " or "", index, p.name, p.X, p.Y, p.Z)
+        local bg = selected and color(0.18, 0.42, 0.86, 0.95) or color(0.16, 0.18, 0.22, 0.95)
+        local btn = make_button(list_host, next_uid("row"), caption, bg)
+        add_vbox(list_host, btn, 3)
+        local captured = index
+        register_click(btn, function()
+            selected_index = captured
+            rebuild_row_controls()
+            set_panel_status(string.format("Zaznaczono #%d %s", captured, points[captured].name))
+        end, row_controls)
     end
-
-    local has_selection = selected_index >= 1 and selected_index <= #points
-    if has_selection then
-        if imgui_button("Teleportuj", 160, 0) then
-            panel_teleport()
-        end
-        imgui_call("SameLine")
-        if imgui_button("Usuń", 160, 0) then
-            panel_delete()
-        end
-    else
-        imgui_status_text("Zaznacz punkt, aby teleportować lub usunąć")
-    end
-
-    imgui_call("Separator")
-    if panel_status ~= "" then
-        imgui_status_text(panel_status)
-    else
-        imgui_status_text("Status: brak akcji")
-    end
-
-    if began then imgui_call("End") end
 end
 
-local function try_register_imgui_panel()
-    if type(RegisterDrawImGui) ~= "function" then
-        log("ImGui niedostępne (brak RegisterDrawImGui) — panel F9 wyłączony; konsola i F6–F8 bez zmian")
+refresh_pin_rows = function()
+    clear_children(pin_list_host)
+    if not is_valid(pin_list_host) then return end
+    if #map_pins == 0 then
+        add_vbox(pin_list_host, make_label(pin_list_host, next_uid("nopin"),
+            "Brak pinezek (Odśwież po postawieniu na mapie).", 11, color(0.7, 0.72, 0.75, 1)), 2)
+        return
+    end
+    local finish = math.min(#map_pins, MAX_LIST_ROWS)
+    for index = 1, finish do
+        local pin = map_pins[index]
+        local selected = selected_pin_index == index
+        local caption = string.format("%sP%d. %s (%.0f, %.0f, %.0f)",
+            selected and "> " or "", index, pin.name, pin.X, pin.Y, pin.Z)
+        local bg = selected and color(0.20, 0.55, 0.35, 0.95) or color(0.14, 0.20, 0.16, 0.95)
+        local btn = make_button(pin_list_host, next_uid("pin"), caption, bg)
+        add_vbox(pin_list_host, btn, 3)
+        local captured = index
+        register_click(btn, function()
+            selected_pin_index = captured
+            rebuild_row_controls()
+            set_panel_status(string.format("Zaznaczono pinezkę #%d", captured))
+        end, row_controls)
+    end
+end
+
+local function set_input_mode(ui_only, widget)
+    local ctx = select(1, get_context())
+    if ctx == nil or not is_valid(ctx.controller) then return end
+    local pc = ctx.controller
+    local wbl = find_class("/Script/UMG.Default__WidgetBlueprintLibrary")
+    if ui_only then
+        pcall(function() previous_show_cursor = pc.bShowMouseCursor == true end)
+        pcall(function() pc.bShowMouseCursor = true end)
+        if is_valid(wbl) then
+            local ok = pcall(function() wbl:SetInputMode_UIOnlyEx(pc, widget, 0, true) end)
+            if not ok then pcall(function() wbl:SetInputMode_GameAndUIEx(pc, widget, 0, false, true) end) end
+        end
+    else
+        if is_valid(wbl) then
+            pcall(function() wbl:SetInputMode_GameOnly(pc, true) end)
+        end
+        pcall(function() pc.bShowMouseCursor = previous_show_cursor end)
+    end
+end
+
+local function destroy_panel()
+    panel_open = false
+    base_controls = {}
+    row_controls = {}
+    if is_valid(panel_widget) then
+        pcall(function() panel_widget:RemoveFromParent() end)
+    end
+    panel_widget, name_edit, status_label, list_host, pin_list_host = nil, nil, nil, nil, nil
+    set_input_mode(false, nil)
+end
+
+local function poll_control_list(list)
+    for _, ctrl in ipairs(list) do
+        local down = widget_is_down(ctrl.widget)
+        if down and not ctrl.was then
+            ctrl.was = true
+            local ok, err = xpcall(ctrl.on_click, debug.traceback)
+            if not ok then set_panel_status("Błąd UI: " .. tostring(err)) end
+        elseif not down then
+            ctrl.was = false
+        end
+    end
+end
+
+local function poll_clicks()
+    if not panel_open then
+        poll_running = false
         return false
     end
-    if type(ImGui) ~= "table" then
-        log("ImGui niedostępne (brak tabeli ImGui) — panel F9 wyłączony; konsola i F6–F8 bez zmian")
-        return false
-    end
-    local ok, err = pcall(function()
-        RegisterDrawImGui(draw_teleport_panel)
-    end)
-    if not ok then
-        log("RegisterDrawImGui nieudane (" .. tostring(err) .. ") — panel F9 wyłączony; konsola i F6–F8 bez zmian")
-        return false
-    end
-    imgui_available = true
-    log("RegisterDrawImGui OK — panel ImGui aktywny (F9 przełącza widoczność)")
+    poll_control_list(base_controls)
+    poll_control_list(row_controls)
     return true
 end
 
-RegisterKeyBind(Key.F9, function()
-    if not imgui_available then
-        on_game_thread("F9", function()
-            if #points == 0 then return "brak zapisanych punktów (tpsave <nazwa>); panel ImGui niedostępny" end
-            cycle_index = cycle_index % #points + 1
-            return cmd_tp(tostring(cycle_index))
+local function ensure_poll()
+    if poll_running then return end
+    poll_running = true
+    if LoopAsync ~= nil then
+        LoopAsync(POLL_MS, function()
+            local ok, cont = pcall(poll_clicks)
+            if not ok then
+                poll_running = false
+                return false
+            end
+            if not cont then poll_running = false end
+            return cont == true
         end)
-        return
+    else
+        local function tick()
+            if not poll_clicks() then return end
+            ExecuteWithDelay(POLL_MS, function()
+                ExecuteInGameThread(tick)
+            end)
+        end
+        ExecuteInGameThread(tick)
     end
-    panel_open = not panel_open
-    log(panel_open and "panel ImGui: otwarty" or "panel ImGui: zamknięty")
-end)
+end
+
+local function build_panel()
+    destroy_panel()
+    local ctx, err = get_context()
+    if ctx == nil then
+        log("panel: " .. tostring(err))
+        return false
+    end
+
+    local outer = ctx.world
+    if not is_valid(outer) then
+        pcall(function()
+            if UEHelpers ~= nil and UEHelpers.GetGameInstance ~= nil then
+                outer = UEHelpers.GetGameInstance()
+            end
+        end)
+    end
+    if not is_valid(outer) then
+        log("panel: brak World/GameInstance do budowy UI")
+        return false
+    end
+
+    local widget = nil
+    local wbl = find_class("/Script/UMG.Default__WidgetBlueprintLibrary")
+    local user_widget_class = find_class("/Script/UMG.UserWidget")
+    if is_valid(wbl) and is_valid(user_widget_class) then
+        pcall(function()
+            widget = wbl:Create(ctx.world or outer, user_widget_class, ctx.controller)
+        end)
+    end
+    if not is_valid(widget) then
+        widget = construct("/Script/UMG.UserWidget", outer, next_uid("SMTPanel"))
+    end
+    if not is_valid(widget) then
+        log("panel: nie udało się utworzyć UserWidget")
+        return false
+    end
+
+    local tree = widget.WidgetTree
+    if not is_valid(tree) then
+        tree = construct("/Script/UMG.WidgetTree", widget, next_uid("Tree"))
+        widget.WidgetTree = tree
+    end
+    if not is_valid(tree) then
+        log("panel: brak WidgetTree")
+        return false
+    end
+
+    local canvas = construct("/Script/UMG.CanvasPanel", tree, next_uid("Canvas"))
+    tree.RootWidget = canvas
+
+    local border = construct("/Script/UMG.Border", canvas, next_uid("Border"))
+    pcall(function()
+        border:SetBrushColor(color(0.07, 0.08, 0.11, 0.88))
+        border:SetPadding({ Left = 12, Top = 10, Right = 12, Bottom = 10 })
+    end)
+    local slot = nil
+    pcall(function() slot = canvas:AddChildToCanvas(border) end)
+    if slot ~= nil then
+        pcall(function()
+            slot:SetAnchors({ Minimum = { X = 0, Y = 0 }, Maximum = { X = 0, Y = 0 } })
+            slot:SetAlignment({ X = 0, Y = 0 })
+            slot:SetPosition({ X = PANEL_OFFSET, Y = PANEL_OFFSET })
+            slot:SetSize({ X = PANEL_W, Y = PANEL_H })
+        end)
+    end
+
+    local root = construct("/Script/UMG.VerticalBox", border, next_uid("Root"))
+    pcall(function() border:SetContent(root) end)
+
+    add_vbox(root, make_label(root, next_uid("title"), "Teleportacja", 18, color(0.95, 0.96, 0.98, 1)), 8)
+
+    local name_row = construct("/Script/UMG.VerticalBox", root, next_uid("NameRow"))
+    add_vbox(name_row, make_label(name_row, next_uid("nl"), "Nazwa nowego punktu", 12, color(0.75, 0.78, 0.82, 1)), 2)
+    name_edit = construct("/Script/UMG.EditableTextBox", name_row, next_uid("NameEdit"))
+    pcall(function()
+        name_edit:SetHintText(ftext("Nazwa punktu"))
+        name_edit:SetText(ftext(""))
+    end)
+    add_vbox(name_row, name_edit, 4)
+    add_vbox(root, name_row, 6)
+
+    local save_btn = make_button(root, next_uid("Save"), "Zapisz obecną pozycję", color(0.18, 0.42, 0.86, 0.95))
+    add_vbox(root, save_btn, 8)
+    register_click(save_btn, panel_save)
+
+    add_vbox(root, make_label(root, next_uid("pl"), "Punkty zapisane", 13, color(0.85, 0.88, 0.92, 1)), 4)
+    list_host = construct("/Script/UMG.VerticalBox", root, next_uid("List"))
+    add_vbox(root, list_host, 6)
+
+    local actions = construct("/Script/UMG.HorizontalBox", root, next_uid("Actions"))
+    local tp_btn = make_button(actions, next_uid("TP"), "Teleportuj", color(0.18, 0.55, 0.32, 0.95))
+    local del_btn = make_button(actions, next_uid("Del"), "Usuń", color(0.65, 0.22, 0.22, 0.95))
+    add_hbox(actions, tp_btn, 8)
+    add_hbox(actions, del_btn, 0)
+    add_vbox(root, actions, 8)
+    register_click(tp_btn, panel_teleport)
+    register_click(del_btn, panel_delete)
+
+    add_vbox(root, make_label(root, next_uid("pins"), "Pinezki z mapy", 13, color(0.85, 0.88, 0.92, 1)), 4)
+    pin_list_host = construct("/Script/UMG.VerticalBox", root, next_uid("PinList"))
+    add_vbox(root, pin_list_host, 4)
+
+    local pin_actions = construct("/Script/UMG.HorizontalBox", root, next_uid("PinActions"))
+    local refresh_btn = make_button(pin_actions, next_uid("PinRef"), "Odśwież", color(0.25, 0.35, 0.45, 0.95))
+    local pin_tp_btn = make_button(pin_actions, next_uid("PinTP"), "Teleportuj do pinezki", color(0.20, 0.55, 0.35, 0.95))
+    add_hbox(pin_actions, refresh_btn, 8)
+    add_hbox(pin_actions, pin_tp_btn, 0)
+    add_vbox(root, pin_actions, 8)
+    register_click(refresh_btn, panel_refresh_pins)
+    register_click(pin_tp_btn, panel_tp_pin)
+
+    status_label = make_label(root, next_uid("Status"), panel_status ~= "" and panel_status or "Status: F9 zamyka panel", 11, color(0.78, 0.82, 0.70, 1))
+    add_vbox(root, status_label, 0)
+
+    pcall(function() widget:AddToViewport(10000) end)
+    panel_widget = widget
+    panel_open = true
+    set_input_mode(true, widget)
+    collect_map_pins()
+    rebuild_row_controls()
+    ensure_poll()
+    log("panel UMG: otwarty")
+    return true
+end
+
+local function toggle_panel()
+    ExecuteInGameThread(function()
+        local ok, err = xpcall(function()
+            if panel_open then
+                destroy_panel()
+                log("panel UMG: zamknięty")
+            else
+                if not build_panel() then
+                    set_panel_status("Nie udało się otworzyć panelu UMG")
+                end
+            end
+        end, debug.traceback)
+        if not ok then
+            log("panel błąd: " .. tostring(err))
+            destroy_panel()
+        end
+    end)
+end
+
+RegisterKeyBind(Key.F9, toggle_panel)
 
 load_points()
-try_register_imgui_panel()
-log("załadowano v2; MOD_DIR=" .. MOD_DIR .. "; wpisz tphelp w konsoli gry")
+log("załadowano v2 (panel UMG); MOD_DIR=" .. MOD_DIR .. "; wpisz tphelp; F9 = panel")
