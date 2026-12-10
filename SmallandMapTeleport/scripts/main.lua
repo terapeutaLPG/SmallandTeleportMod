@@ -81,8 +81,6 @@ local array_get_method_logged = false
 local click_by_button = {}
 local click_by_name = {}
 local click_debounce = {}
-local slate_click_hook_ok = false
-local slate_click_hook_tried = false
 local poll_diag_elapsed_ms = 0
 local mouse_click_bind_ok = false
 
@@ -710,6 +708,18 @@ local function collect_from_annotations_object(object, found, seen)
     log(string.format("MAP_ANNOTATIONS %s MarkedLocations=%d", full_name(object), n))
     if n <= 0 then return end
 
+    local got_any = false
+    for i = 0, n - 1 do
+        local entry = array_get(arr, i)
+        if entry ~= nil then
+            got_any = true
+            consider_marked_entry(entry, found, seen)
+        else
+            log(string.format("ARRAY_GET fail index0=%d index1=%d len=%d", i, i + 1, n))
+        end
+    end
+    if got_any then return end
+
     local foreach_count = 0
     local foreach_ok, foreach_err = pcall(function()
         arr:ForEach(function(index, elem)
@@ -733,16 +743,8 @@ local function collect_from_annotations_object(object, found, seen)
     end)
     if not foreach_ok then
         log("ARRAY_GET ForEach error: " .. tostring(foreach_err))
-    elseif foreach_count > 0 then
-        return
-    end
-
-    for i = 0, n - 1 do
-        local entry = array_get(arr, i)
-        if entry == nil then
-            log(string.format("ARRAY_GET fail index0=%d index1=%d len=%d", i, i + 1, n))
-        end
-        consider_marked_entry(entry, found, seen)
+    elseif foreach_count == 0 then
+        log("ARRAY_GET ForEach: zero elements unwrapped")
     end
 end
 
@@ -1370,110 +1372,6 @@ local function fire_registered_click(ctrl, source)
     if not ok then set_panel_status("Błąd UI: " .. tostring(err), "error") end
 end
 
-local function find_ctrl_for_button(button)
-    if not is_valid(button) then return nil end
-    local name = full_name(button)
-    for _, list in ipairs({ base_controls, row_controls }) do
-        for _, ctrl in ipairs(list) do
-            if ctrl.widget == button then return ctrl end
-            if name ~= "" and full_name(ctrl.widget) == name then return ctrl end
-        end
-    end
-    return nil
-end
-
-local function ensure_slate_click_hook()
-    if slate_click_hook_tried then return slate_click_hook_ok end
-    slate_click_hook_tried = true
-    if RegisterHook == nil then
-        log("CLICK hook: RegisterHook niedostępny")
-        return false
-    end
-    local ok, err = pcall(function()
-        RegisterHook("/Script/UMG.Button:SlateHandleClicked", function(Context)
-            local button = nil
-            pcall(function()
-                if Context ~= nil and Context.get ~= nil then
-                    button = Context:get()
-                else
-                    button = Context
-                end
-            end)
-            if not is_valid(button) then return end
-            local handler = click_by_button[button]
-            if handler == nil then
-                handler = click_by_name[full_name(button)]
-            end
-            if handler == nil then
-                local ctrl = find_ctrl_for_button(button)
-                if ctrl ~= nil then handler = ctrl.on_click end
-            end
-            if handler == nil then return end
-            log("CLICK SlateHandleClicked: " .. full_name(button))
-            ExecuteInGameThread(function()
-                local ctrl = find_ctrl_for_button(button)
-                if ctrl ~= nil then
-                    fire_registered_click(ctrl, "SlateHandleClicked")
-                else
-                    local ok2, err2 = xpcall(handler, debug.traceback)
-                    if not ok2 then set_panel_status("Błąd UI: " .. tostring(err2), "error") end
-                end
-            end)
-        end)
-    end)
-    slate_click_hook_ok = ok == true
-    if ok then
-        log("CLICK hook: zarejestrowano /Script/UMG.Button:SlateHandleClicked")
-    else
-        log("CLICK hook: RegisterHook failed: " .. tostring(err))
-    end
-    return slate_click_hook_ok
-end
-
-local function try_bind_on_clicked(button, on_click)
-    if not is_valid(button) or button.OnClicked == nil then
-        return false, "OnClicked=nil"
-    end
-    local delegate = button.OnClicked
-    local errors = {}
-
-    local ok, err = pcall(function()
-        delegate:Add(function()
-            ExecuteInGameThread(function()
-                local ctrl = find_ctrl_for_button(button)
-                if ctrl ~= nil then fire_registered_click(ctrl, "OnClicked:Add(fn)") end
-            end)
-        end)
-    end)
-    if ok then
-        log("CLICK bind: OnClicked:Add(fn) OK widget=" .. full_name(button))
-        return true, "Add(fn)"
-    end
-    table.insert(errors, "Add(fn)=" .. tostring(err))
-
-    ok, err = pcall(function()
-        delegate:Add(on_click)
-    end)
-    if ok then
-        log("CLICK bind: OnClicked:Add(on_click) OK widget=" .. full_name(button))
-        return true, "Add(on_click)"
-    end
-    table.insert(errors, "Add(on_click)=" .. tostring(err))
-
-    if panel_widget ~= nil and is_valid(panel_widget) then
-        ok, err = pcall(function()
-            delegate:Add(panel_widget, FName("SMT_OnButtonClicked"))
-        end)
-        if ok then
-            log("CLICK bind: OnClicked:Add(panel, name) OK widget=" .. full_name(button))
-            return true, "Add(panel,name)"
-        end
-        table.insert(errors, "Add(panel,name)=" .. tostring(err))
-    end
-
-    return false, table.concat(errors, " | ")
-end
-
 local function ensure_mouse_click_bind()
     if mouse_click_bind_ok then return end
     if Key == nil or Key.LEFT_MOUSE_BUTTON == nil or RegisterKeyBind == nil then
@@ -1503,7 +1401,7 @@ local function ensure_mouse_click_bind()
     end)
     mouse_click_bind_ok = ok == true
     if ok then
-        log("CLICK mousebind: LEFT_MOUSE_BUTTON zarejestrowany (IsHovered fallback)")
+        log("CLICK mousebind: LEFT_MOUSE_BUTTON + IsHovered (bez OnClicked/hook — crashuje UE4SS 3.0.1)")
     else
         log("CLICK mousebind: failed: " .. tostring(err))
     end
@@ -1515,26 +1413,14 @@ local function register_click(button, on_click, into)
         widget = button,
         was = false,
         on_click = on_click,
-        delegate_bound = false,
+        was_hovered = false,
         use_poll = true,
     }
     table.insert(into or base_controls, ctrl)
     click_by_button[button] = on_click
     local name = full_name(button)
     if name ~= "" then click_by_name[name] = on_click end
-
-    ensure_slate_click_hook()
     ensure_mouse_click_bind()
-
-    local bound, detail = try_bind_on_clicked(button, on_click)
-    ctrl.delegate_bound = bound == true
-    ctrl.use_poll = true
-    if bound then
-        log(string.format("CLICK register delegate=%s widget=%s (poll leftover as fallback)", tostring(detail), name))
-    else
-        log(string.format("CLICK register delegate_fail widget=%s detail=%s; fallback=poll+hook+mouse",
-            name, tostring(detail)))
-    end
 end
 
 rebuild_row_controls = function()
@@ -1755,13 +1641,12 @@ local function poll_clicks()
         local sample = base_controls[1]
         if sample ~= nil and is_valid(sample.widget) then
             log(string.format(
-                "CLICK poll_diag widget=%s IsPressed=%s HasMouseCapture=%s IsHovered=%s delegate_bound=%s hook_ok=%s",
+                "CLICK poll_diag widget=%s IsPressed=%s HasMouseCapture=%s IsHovered=%s mousebind=%s",
                 full_name(sample.widget),
                 tostring(sample._diag_pressed),
                 tostring(sample._diag_capture),
                 tostring(sample._diag_hovered),
-                tostring(sample.delegate_bound),
-                tostring(slate_click_hook_ok)
+                tostring(mouse_click_bind_ok)
             ))
         else
             log("CLICK poll_diag: brak sample button")
