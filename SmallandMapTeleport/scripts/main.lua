@@ -76,14 +76,15 @@ local base_controls = {}
 local row_controls = {}
 local map_pins = {}
 local pin_schema_logged = false
-local stats_schema_logged = false
 local array_get_method_logged = false
 local map_annotations_schema_logged = false
+local live_pin_count = 0
 local click_by_button = {}
 local click_by_name = {}
 local click_debounce = {}
 local poll_diag_elapsed_ms = 0
-local mouse_was_down = false
+local mouse_click_pending = false
+local mouse_click_count = 0
 
 local MAP_ANNOTATION_CLASSES = {
     "BP_SG_MapAnnotations_C",
@@ -666,6 +667,7 @@ local function collect_from_annotations_object(object, found, seen)
     end
     local n = array_len(arr)
     log(string.format("MAP_ANNOTATIONS %s MarkedLocations=%d", full_name(object), n))
+    if n > live_pin_count then live_pin_count = n end
     if n <= 0 then return end
     if not array_get_method_logged then
         array_get_method_logged = true
@@ -673,52 +675,108 @@ local function collect_from_annotations_object(object, found, seen)
     end
 end
 
-local function parse_pins_from_ma_save(binary)
-    local found = {}
-    local search = "S_MarkedLocation"
+local function read_fstring(binary, pos)
+    if pos < 1 or pos + 3 > #binary then return nil, pos end
+    local len = string.unpack("<i4", binary, pos)
+    if len == 0 then return "", pos + 4 end
+    if len > 0 and len < 4096 then
+        if pos + 3 + len > #binary then return nil, pos end
+        return binary:sub(pos + 4, pos + 2 + len), pos + 4 + len
+    end
+    if len < 0 and len > -4096 then
+        local count = -len
+        if pos + 3 + count * 2 > #binary then return nil, pos end
+        local chars = {}
+        for i = 0, count - 2 do
+            local cp = string.unpack("<I2", binary, pos + 4 + i * 2)
+            if cp >= 0xD800 and cp <= 0xDFFF then cp = 0x3F end
+            chars[#chars + 1] = utf8.char(cp)
+        end
+        return table.concat(chars), pos + 4 + count * 2
+    end
+    return nil, pos
+end
+
+local function find_tag_names(binary, prefix)
+    local tags = {}
     local start = 1
     while true do
-        local at = string.find(binary, search, start, true)
+        local at = string.find(binary, prefix, start, true)
         if at == nil then break end
-        local vector_at = string.find(binary, "Vector", at, true)
-        if vector_at ~= nil and vector_at < at + 500 then
-            local data_at = nil
-            for offset = vector_at + 6, vector_at + 80 do
-                if offset + 12 <= #binary then
-                    local x, y, z = string.unpack("<fff", binary, offset)
-                    if is_confirmed_world_xyz({ X = x, Y = y, Z = z }) then
-                        data_at = offset
-                        break
-                    end
+        start = at + #prefix
+        local name_end = string.find(binary, "\0", at, true)
+        if name_end ~= nil and name_end - at < 128 and at > 4 then
+            local name = binary:sub(at, name_end - 1)
+            local declared = string.unpack("<i4", binary, at - 4)
+            if declared == #name + 1 then
+                table.insert(tags, { at = at, name = name })
+            end
+        end
+    end
+    return tags
+end
+
+local function read_tag_value(binary, tag)
+    local p = tag.at + #tag.name + 1
+    local ptype
+    ptype, p = read_fstring(binary, p)
+    if ptype == nil then return nil end
+    p = p + 8
+    if ptype == "StrProperty" or ptype == "NameProperty" then
+        local value = read_fstring(binary, p + 1)
+        return ptype, value
+    end
+    if ptype == "StructProperty" then
+        local struct_name
+        struct_name, p = read_fstring(binary, p)
+        if struct_name == "Vector" then
+            p = p + 17
+            if p + 11 <= #binary then
+                local x, y, z = string.unpack("<fff", binary, p)
+                return ptype, { X = x, Y = y, Z = z }
+            end
+        end
+        return ptype, nil
+    end
+    return ptype, nil
+end
+
+local function parse_pins_from_ma_save(binary)
+    local found = {}
+    local positions = find_tag_names(binary, "Position_4_6C69C0594D37355B7CD64FA5E6518127")
+    if #positions == 0 then positions = find_tag_names(binary, "Position") end
+    local labels = find_tag_names(binary, "String_5_93B2D7AB406244468B34F8B6C31234F7")
+
+    for index, pos_tag in ipairs(positions) do
+        local _, xyz = read_tag_value(binary, pos_tag)
+        local next_at = positions[index + 1] and positions[index + 1].at or #binary + 1
+        local prev_at = positions[index - 1] and positions[index - 1].at or 1
+        local label = nil
+        local label_type = nil
+        if #labels == #positions then
+            label_type, label = read_tag_value(binary, labels[index])
+        else
+            for _, lt in ipairs(labels) do
+                if lt.at > pos_tag.at and lt.at < next_at then
+                    label_type, label = read_tag_value(binary, lt)
+                    break
                 end
             end
-            if data_at ~= nil then
-                local x, y, z = string.unpack("<fff", binary, data_at)
-                local label = string.format("Pinezka %d", #found + 1)
-                local str_at = string.find(binary, "String_5_93B2D7AB406244468B34F8B6C31234F7", at, true)
-                if str_at ~= nil and str_at < at + 700 then
-                    local after = binary:find("StrProperty", str_at, true)
-                    if after ~= nil then
-                        local probe = after + 11
-                        for _ = 1, 40 do
-                            local len = string.unpack("<i4", binary, probe)
-                            if type(len) == "number" and len > 0 and len < 64 then
-                                local text = binary:sub(probe + 4, probe + 3 + len):gsub("%z", "")
-                                if text ~= "" and text ~= "None" then
-                                    label = text
-                                    break
-                                end
-                            end
-                            probe = probe + 1
-                        end
+            if label == nil then
+                for _, lt in ipairs(labels) do
+                    if lt.at < pos_tag.at and lt.at > prev_at then
+                        label_type, label = read_tag_value(binary, lt)
                     end
-                end
-                if is_confirmed_world_xyz({ X = x, Y = y, Z = z }) then
-                    table.insert(found, { name = label, X = x, Y = y, Z = z, confirmed = true })
                 end
             end
         end
-        start = at + #search
+        label = trim(label or "")
+        if label == "" then label = string.format("Pinezka %d", #found + 1) end
+        log(string.format("PIN_DISK #%d label=%s (%s) xyz=%s", index, label, tostring(label_type),
+            xyz and string.format("%.0f, %.0f, %.0f", xyz.X, xyz.Y, xyz.Z) or "nil"))
+        if xyz ~= nil and is_confirmed_world_xyz(xyz) then
+            table.insert(found, { name = label, X = xyz.X, Y = xyz.Y, Z = xyz.Z, confirmed = true })
+        end
     end
     return found
 end
@@ -766,27 +824,13 @@ end
 local function collect_map_pins()
     local found = {}
     local seen = {}
+    live_pin_count = 0
 
     for _, class_name in ipairs(MAP_ANNOTATION_CLASSES) do
         local ok, list = pcall(function() return FindAllOf(class_name) end)
         if ok and type(list) == "table" then
             for _, object in ipairs(list) do
                 collect_from_annotations_object(object, found, seen)
-            end
-        end
-    end
-
-    if #found == 0 then
-        local ok, list = pcall(function() return FindAllOf("Object") end)
-        if ok and type(list) == "table" then
-            local scanned = 0
-            for _, object in ipairs(list) do
-                if scanned > 4000 then break end
-                scanned = scanned + 1
-                local name = full_name(object)
-                if name:find("MapAnnotations", 1, true) or name:find("BP_SG_MapAnnotations", 1, true) then
-                    collect_from_annotations_object(object, found, seen)
-                end
             end
         end
     end
@@ -851,173 +895,75 @@ end
 ---------------------------------------------------------------------------
 -- Max staty (Health / Food / Energy)
 ---------------------------------------------------------------------------
-local function read_number_field(object, names)
-    if not is_valid(object) then return nil, nil end
-    for _, name in ipairs(names) do
-        local ok, value = pcall(function()
-            local v = object[name]
-            if type(v) == "number" then return v end
-            if v ~= nil and type(v.CurrentValue) == "number" then return v.CurrentValue end
-            if v ~= nil and type(v.BaseValue) == "number" then return v.BaseValue end
-            return nil
+local function attr_current(set, name)
+    local ok, value = pcall(function()
+        local attr = set[name]
+        if attr == nil then return nil end
+        return attr.CurrentValue
+    end)
+    if ok and is_finite_number(value) then return value end
+    return nil
+end
+
+local function fill_attribute(set, cur_name, max_name)
+    local max_value = attr_current(set, max_name)
+    if max_value == nil or max_value <= 0 then
+        return false, string.format("%s: brak %s", cur_name, max_name)
+    end
+    local before = attr_current(set, cur_name)
+    if before == nil then
+        return false, string.format("%s: nie da się odczytać", cur_name)
+    end
+    pcall(function()
+        local attr = set[cur_name]
+        attr.BaseValue = max_value
+        attr.CurrentValue = max_value
+    end)
+    local after = attr_current(set, cur_name)
+    if after == nil or math.abs(after - max_value) > 0.01 then
+        pcall(function()
+            set[cur_name] = { BaseValue = max_value, CurrentValue = max_value }
         end)
-        if ok and is_finite_number(value) then return value, name end
+        after = attr_current(set, cur_name)
     end
-    return nil, nil
+    if after ~= nil and math.abs(after - max_value) <= 0.01 then
+        return true, string.format("%s %.0f->%.0f", cur_name, before, after)
+    end
+    return false, string.format("%s: zapis nie zadziałał (%.0f, max %.0f)", cur_name, before, max_value)
 end
 
-local function call_number(object, names)
-    if not is_valid(object) then return nil, nil end
-    for _, name in ipairs(names) do
-        local ok, value = pcall(function()
-            local fn = object[name]
-            if type(fn) == "function" then return fn(object) end
-            return nil
-        end)
-        if ok and is_finite_number(value) then return value, name end
-    end
-    return nil, nil
-end
-
-local function write_number_field(object, names, value)
-    if not is_valid(object) or not is_finite_number(value) then return false, nil end
-    for _, name in ipairs(names) do
-        local ok = pcall(function()
-            local cur = object[name]
-            if type(cur) == "number" or cur == nil then
-                object[name] = value
-            elseif cur ~= nil then
-                if cur.CurrentValue ~= nil then cur.CurrentValue = value end
-                if cur.BaseValue ~= nil then cur.BaseValue = value end
-            end
-        end)
-        if ok then
-            local now = select(1, read_number_field(object, { name }))
-            if now ~= nil and math.abs(now - value) < 0.5 then
-                return true, name
-            end
-            return true, name
-        end
-    end
-    return false, nil
-end
-
-local function set_stat_pair(targets, current_names, max_names, getter_max_names, setter_names)
-    local max_value, max_src, max_obj = nil, nil, nil
-    for _, object in ipairs(targets) do
-        local value, src = call_number(object, getter_max_names or {})
-        if value == nil then
-            value, src = read_number_field(object, max_names)
-        end
-        if value == nil then
-            value, src = call_number(object, max_names)
-        end
-        if is_finite_number(value) and value > 0 then
-            max_value, max_src, max_obj = value, src, object
-            break
-        end
-    end
-    if max_value == nil then
-        return false, "brak Max"
-    end
-
-    for _, object in ipairs(targets) do
-        for _, setter in ipairs(setter_names or {}) do
-            local ok = pcall(function()
-                local fn = object[setter]
-                if type(fn) == "function" then fn(object, max_value) end
-            end)
-            if ok then
-                return true, string.format("%s=%.1f via %s/%s", current_names[1], max_value, setter, tostring(max_src))
-            end
-        end
-        local written, src = write_number_field(object, current_names, max_value)
-        if written then
-            return true, string.format("%s=%.1f via %s (max %s)",
-                current_names[1], max_value, tostring(src), tostring(max_src))
-        end
-    end
-    return false, "nie ustawiono " .. tostring(current_names[1])
-end
-
-local function gather_stat_targets(pawn)
-    local targets = { pawn }
-    for _, field in ipairs({
-        "AttributeSet", "SurvivalAttributeSet", "StatusEffectAttributeSet",
-        "MovementAttributeSet", "CharacterData",
-    }) do
-        local ok, comp = pcall(function() return pawn[field] end)
-        if ok and is_valid(comp) then
-            table.insert(targets, comp)
-        end
-    end
-    return targets
-end
+local STAT_PAIRS = {
+    { set = "AttributeSet", cur = "Health", max = "MaxHealth" },
+    { set = "AttributeSet", cur = "Energy", max = "MaxEnergy" },
+    { set = "AttributeSet", cur = "Resilience", max = "MaxResilience" },
+    { set = "SurvivalAttributeSet", cur = "Food", max = "MaxFood" },
+    { set = "SurvivalAttributeSet", cur = "Water", max = "MaxWater" },
+}
 
 local function cmd_max_stats()
     local ctx, err = get_context()
     if ctx == nil then return err end
     local pawn = ctx.pawn
-    local targets = gather_stat_targets(pawn)
-
-    if not stats_schema_logged then
-        stats_schema_logged = true
-        dump_schema(pawn, "PAWN_STATS")
-        for _, object in ipairs(targets) do
-            if object ~= pawn then
-                dump_schema(object, "STAT_COMP")
-            end
-        end
-    end
 
     local parts = {}
-    local ok_h, msg_h = set_stat_pair(
-        targets,
-        { "Health" },
-        { "MaxHealth" },
-        { "GetMaxHealth" },
-        { "SetHealth" }
-    )
-    if not ok_h then
-        local max_v = select(1, call_number(pawn, { "GetMaxHealth" }))
-        if max_v == nil then max_v = select(1, read_number_field(pawn, { "MaxHealth" })) end
-        if is_finite_number(max_v) then
-            local sok = pcall(function() pawn:SetHealth(max_v) end)
-            if not sok then
-                local cur = select(1, call_number(pawn, { "GetHealth" })) or select(1, read_number_field(pawn, { "Health" })) or 0
-                sok = pcall(function() pawn:ChangeHealth(max_v - cur) end)
-            end
-            ok_h = sok
-            msg_h = sok and string.format("Health=%.1f via SetHealth/GetMaxHealth", max_v) or "Health fail"
+    local ok_count, fail_count = 0, 0
+    for _, pair in ipairs(STAT_PAIRS) do
+        local set = nil
+        pcall(function() set = pawn[pair.set] end)
+        if is_valid(set) then
+            local ok, msg = fill_attribute(set, pair.cur, pair.max)
+            if ok then ok_count = ok_count + 1 else fail_count = fail_count + 1 end
+            table.insert(parts, msg)
+        else
+            fail_count = fail_count + 1
+            table.insert(parts, pair.cur .. ": brak " .. pair.set)
         end
     end
-    table.insert(parts, ok_h and msg_h or ("Health ERR: " .. tostring(msg_h)))
 
-    local ok_f, msg_f = set_stat_pair(
-        targets,
-        { "Food" },
-        { "MaxFood" },
-        {},
-        {}
-    )
-    table.insert(parts, ok_f and msg_f or ("Food ERR: " .. tostring(msg_f)))
-
-    local ok_e, msg_e = set_stat_pair(
-        targets,
-        { "Energy", "Stamina" },
-        { "MaxEnergy", "MaxStamina" },
-        {},
-        {}
-    )
-    table.insert(parts, ok_e and msg_e or ("Energy/Stamina ERR: " .. tostring(msg_e)))
-
-    if ok_h and ok_f and ok_e then
-        return "Max staty OK: " .. table.concat(parts, " | ")
-    end
-    if ok_h or ok_f or ok_e then
-        return "Max staty częściowo: " .. table.concat(parts, " | ")
-    end
-    return "Max staty nieudane: " .. table.concat(parts, " | ")
+    local summary = table.concat(parts, " | ")
+    if fail_count == 0 then return "Max staty OK: " .. summary end
+    if ok_count > 0 then return "Max staty częściowo: " .. summary end
+    return "Max staty nieudane: " .. summary
 end
 
 local HELP = {
@@ -1297,26 +1243,6 @@ local function fire_registered_click(ctrl, source)
     if not ok then set_panel_status("Błąd UI: " .. tostring(err), "error") end
 end
 
-local function read_left_mouse_down()
-    local ctx = select(1, get_context())
-    if ctx == nil or not is_valid(ctx.controller) then return false end
-    local pc = ctx.controller
-    local key = nil
-    if Key ~= nil then
-        key = Key.LeftMouseButton or Key.LEFT_MOUSE_BUTTON or Key.LeftMouseButton
-    end
-    local ok, down = pcall(function()
-        if key ~= nil and pc.IsInputKeyDown ~= nil then
-            return pc:IsInputKeyDown(key) == true
-        end
-        if key ~= nil and pc.WasInputKeyJustPressed ~= nil then
-            return pc:WasInputKeyJustPressed(key) == true
-        end
-        return false
-    end)
-    return ok and down == true
-end
-
 local function register_click(button, on_click, into)
     if not is_valid(button) or type(on_click) ~= "function" then return end
     local ctrl = {
@@ -1377,8 +1303,11 @@ end
 local function panel_refresh_pins()
     queue_panel_action("Panel/pinezki", function()
         local pins = collect_map_pins()
+        if live_pin_count > #pins then
+            return string.format("Wykryto %d z %d pinezek — zapisz grę, żeby wczytać nowe", #pins, live_pin_count)
+        end
         if #pins == 0 then
-            return "Brak potwierdzonych pinezek — postaw na mapie, zamknij mapę i odśwież"
+            return "Brak potwierdzonych pinezek — postaw na mapie, zapisz grę i odśwież"
         end
         return string.format("Wykryto %d potwierdzonych pinezek", #pins)
     end)
@@ -1538,25 +1467,22 @@ local function destroy_panel()
     set_input_mode(false, nil)
 end
 
-local function poll_control_list(list, allow_fire, mouse_edge)
+local function poll_control_list(list, mouse_click)
     for _, ctrl in ipairs(list) do
         local down, pressed, capture, hovered = widget_is_down(ctrl.widget)
         ctrl._diag_pressed = pressed
         ctrl._diag_capture = capture
         ctrl._diag_hovered = hovered
-        if allow_fire and ctrl.use_poll ~= false then
-            if down and not ctrl.was then
-                ctrl.was = true
-                fire_registered_click(ctrl, "poll_IsPressed")
-            elseif not down then
-                ctrl.was = false
-            end
-            if mouse_edge and hovered then
-                fire_registered_click(ctrl, "poll_IsHovered+LMB")
-                return true
-            end
+        if down and not ctrl.was then
+            ctrl.was = true
+            fire_registered_click(ctrl, "poll_IsPressed")
+            return true
         elseif not down then
             ctrl.was = false
+        end
+        if mouse_click and hovered then
+            fire_registered_click(ctrl, "LMB+IsHovered")
+            return true
         end
     end
     return false
@@ -1564,17 +1490,13 @@ end
 
 local function poll_clicks()
     if not panel_open then
-        poll_running = false
-        mouse_was_down = false
+        mouse_click_pending = false
         return false
     end
-    local mouse_down = read_left_mouse_down()
-    local mouse_edge = mouse_down and not mouse_was_down
-    mouse_was_down = mouse_down
-    if not poll_control_list(base_controls, true, mouse_edge) then
-        poll_control_list(row_controls, true, mouse_edge)
-    elseif mouse_edge then
-        poll_control_list(row_controls, true, false)
+    local mouse_click = mouse_click_pending
+    mouse_click_pending = false
+    if not poll_control_list(base_controls, mouse_click) then
+        poll_control_list(row_controls, mouse_click)
     end
     poll_diag_elapsed_ms = poll_diag_elapsed_ms + POLL_MS
     if poll_diag_elapsed_ms >= 1000 then
@@ -1582,12 +1504,12 @@ local function poll_clicks()
         local sample = base_controls[1]
         if sample ~= nil and is_valid(sample.widget) then
             log(string.format(
-                "CLICK poll_diag widget=%s IsPressed=%s HasMouseCapture=%s IsHovered=%s LMB=%s",
+                "CLICK poll_diag widget=%s IsPressed=%s HasMouseCapture=%s IsHovered=%s LMB_count=%d",
                 full_name(sample.widget),
                 tostring(sample._diag_pressed),
                 tostring(sample._diag_capture),
                 tostring(sample._diag_hovered),
-                tostring(mouse_down)
+                mouse_click_count
             ))
         else
             log("CLICK poll_diag: brak sample button")
@@ -1599,17 +1521,19 @@ end
 local function ensure_poll()
     if poll_running then return end
     poll_running = true
+    log("CLICK poll: start")
     if LoopAsync ~= nil then
         LoopAsync(POLL_MS, function()
             if not panel_open then
                 poll_running = false
-                return false
+                log("CLICK poll: stop")
+                return true
             end
             ExecuteInGameThread(function()
-                local ok, cont = pcall(poll_clicks)
-                if not ok or not cont then poll_running = false end
+                local ok, err = pcall(poll_clicks)
+                if not ok then log("CLICK poll error: " .. tostring(err)) end
             end)
-            return panel_open == true
+            return false
         end)
     else
         local function tick()
@@ -1797,6 +1721,15 @@ local function toggle_panel()
 end
 
 RegisterKeyBind(Key.F9, toggle_panel)
+
+if Key.LEFT_MOUSE_BUTTON ~= nil then
+    RegisterKeyBind(Key.LEFT_MOUSE_BUTTON, function()
+        if panel_open then
+            mouse_click_pending = true
+            mouse_click_count = mouse_click_count + 1
+        end
+    end)
+end
 
 load_points()
 log("załadowano v2 (panel UMG); MOD_DIR=" .. MOD_DIR .. "; wpisz tphelp; F9 = panel; F4 = max staty")

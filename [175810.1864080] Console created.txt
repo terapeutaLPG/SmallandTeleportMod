@@ -1,921 +1,732 @@
-[18:21:01.6140298] Console created
-[18:21:01.6143657] UE4SS - v3.0.1 Beta #0 - Git SHA #f58e8f84
-[18:21:01.6145817] Timezone: Europe/Warsaw
-[18:21:01.6147115] UE4SS Build Configuration: Game__Shipping__Win64 (MSVC)
-[18:21:01.6166005] Setting up mods...
-[18:21:01.6167683] Loading mods from: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\Mods
-[18:21:01.6173845] Starting mods (from mods.txt (E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\Mods\mods.txt) load order)...
-[18:21:01.6181298] Starting mods (from enabled.txt (E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\Mods), no defined load order)...
-[18:21:01.6184669] No specific game configuration found, using default configuration file
-[18:21:01.6186074] Config: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\UE4SS-settings.ini
-[18:21:01.6187791] root directory: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss
-[18:21:01.6189041] working directory: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss
-[18:21:01.6190353] game executable directory: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64
-[18:21:01.6192209] game executable: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\SMALLAND-Win64-Shipping.exe (124151368 bytes)
+[18:26:11.4028846] Console created
+[18:26:11.4031273] UE4SS - v3.0.1 Beta #0 - Git SHA #f58e8f84
+[18:26:11.4032459] Timezone: Europe/Warsaw
+[18:26:11.4033700] UE4SS Build Configuration: Game__Shipping__Win64 (MSVC)
+[18:26:11.4051284] Setting up mods...
+[18:26:11.4052921] Loading mods from: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\Mods
+[18:26:11.4057703] Starting mods (from mods.txt (E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\Mods\mods.txt) load order)...
+[18:26:11.4060950] Starting mods (from enabled.txt (E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\Mods), no defined load order)...
+[18:26:11.4063694] No specific game configuration found, using default configuration file
+[18:26:11.4065862] Config: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\UE4SS-settings.ini
+[18:26:11.4067205] root directory: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss
+[18:26:11.4068409] working directory: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss
+[18:26:11.4069646] game executable directory: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64
+[18:26:11.4071199] game executable: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\SMALLAND-Win64-Shipping.exe (124151368 bytes)
 
-[18:21:01.6193574] mods directories: 
-[18:21:01.6195020] [0] E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\Mods
-[18:21:01.6196366] 
-[18:21:01.6197712] log directory: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss
-[18:21:01.6199247] object dumper directory: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss
+[18:26:11.4072598] mods directories: 
+[18:26:11.4073970] [0] E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\Mods
+[18:26:11.4075135] 
+[18:26:11.4076447] log directory: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss
+[18:26:11.4077709] object dumper directory: E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss
 
-[18:21:01.6220828] PS Scan attempt 1 (Phase 2)
-[18:21:01.6222512] [PS] Reading image
-[18:21:01.6228797] [PS] Starting scan
-[18:21:01.7481977] [PS] Scan finished in 125.0764ms
-[18:21:01.7488351] [PS] Found EngineVersion: 4.27
-[18:21:01.7489925] [PS] Found BuildConfiguration: Shipping
-[18:21:01.7491222] [PS] Found Stats: Off
-[18:21:01.7492048] [PS] Found GUObjectArray: 0x7ff632c0ed20
-[18:21:01.7493189] [PS] Found GMalloc: 0x7ff632ba0418
-[18:21:01.7494084] [PS] Found FName::ToString: 0x7ff62e4db1a0
-[18:21:01.7494580] [PS] Found FName::FName(wchar_t*): 0x7ff62e4ceb30
-[18:21:01.7495248] [PS] Found StaticConstructObject_Internal: 0x7ff62e6df660
-[18:21:01.7497028] [PS] Found FUObjectHashTables::Get(): 0x7ff62e6edce0
-[18:21:01.7499088] [PS] Found GNatives: 0x7ff632c0d8e0
-[18:21:01.7500497] [PS] Failed to find ConsoleManagerSingleton: ConsoleManagerSingleton: found 2 unique values [7FF62E3AE620, 7FF62F49BC70]
-[18:21:01.7501449] [PS] You can supply your own AOB in 'UE4SS_Signatures/ConsoleManager.lua'
-[18:21:01.7502386] [PS] Found GameEngineTick: 0x7ff62fdf7010
-[18:21:01.7503216] PS scan successful
-[18:21:01.7504150] Build configuration: shipping, detected
-[18:21:01.7504671] Stats: off, detected
-[18:21:01.7518677] Running second pass of Lua override scans
-[18:21:01.7519779] Lua Scan attempt 1 (Phase 2)
-[18:21:01.7521216] Phase 2: Verifying FName constructor...
-[18:21:01.7536505] [UE4SS.FNameConstructor.FNameConstructorVerificationHook] Added posthook with Id '0X8000200000000001'!
-[18:21:01.8217241] FName constructor verified at 0x00007FF62E4CEB30
-[18:21:01.8223372] Using engine version: 4.27
-[18:21:01.8224885] Waiting for object construction...
-[18:21:02.4841229] Locating KismetStringLibrary...
-[18:21:02.4849857] KismetStringLibrary located: 0x000001F1A397C340 [n: 88241]
-[18:21:02.4854799] Locating KismetStringLibrary:Conv_NameToString...
-[18:21:03.1075198] KismetStringLibrary:Conv_NameToString located: 0x000001F1F5DA3CF0 [n: 88312]
-[18:21:03.1084585] Locating KismetStringLibrary CDO...
-[18:21:03.1591377] KismetStringLibrary CDO located: 0x000001F1F5E10040 [n: 360C2C]
-[18:21:03.1596072] Already constructed: ["/Script/CoreUObject", "Class"]
-[18:21:03.1597787] Already constructed: ["/Script/CoreUObject"]
-[18:21:03.1599359] Already constructed: ["/Script/CoreUObject", "Struct"]
-[18:21:03.1602918] Already constructed: ["/Script/Engine", "Pawn"]
-[18:21:03.1605794] Already constructed: ["/Script/Engine", "Character"]
-[18:21:03.1607540] Already constructed: ["/Script/Engine", "Actor"]
-[18:21:03.1612209] Already constructed: ["/Script/Engine", "Default__DefaultPawn"]
-[18:21:03.1615659] Already constructed: ["/Script/Engine", "Default__MaterialExpression"]
-[18:21:03.1617338] Already constructed: ["/Script/Engine", "ActorComponent"]
-[18:21:03.1619185] Already constructed: ["/Script/Engine", "MovementComponent"]
-[18:21:03.1620854] Already constructed: ["/Script/Engine", "HUD"]
-[18:21:03.1622431] Already constructed: ["/Script/Engine", "PlayerController"]
-[18:21:03.1624282] Already constructed: ["/Script/Engine", "PlayerCameraManager"]
-[18:21:03.1628113] Already constructed: ["/Script/CoreUObject", "Vector"]
-[18:21:03.1630771] Already constructed: ["/Script/Engine", "HitResult"]
-[18:21:03.1632607] Already constructed: ["/Script/CoreUObject", "OrientedBox"]
-[18:21:03.1634193] Already constructed: ["/Script/CoreUObject", "EInterpCurveMode"]
-[18:21:03.1635888] Already constructed: ["/Script/Engine", "ENetRole"]
-[18:21:03.1637887] Already constructed: ["/Script/MovieScene", "MovieSceneEditorData"]
-[18:21:03.1639559] Already constructed: ["/Script/UMG", "Widget"]
-[18:21:03.1641173] Already constructed: ["/Script/UMG", "ComboBoxString"]
-[18:21:03.1642379] Already constructed: ["/Script/CoreUObject", "Interface"]
-[18:21:03.1644005] Already constructed: ["/Script/CoreUObject", "DynamicClass"]
-[18:21:03.1649114] Object CDO: 0x000001F1F5B21CC0 [n: 306E30]
-[18:21:03.1664700] Struct CDO: 0x000001F1F5B26B50 [n: 30D887]
-[18:21:03.1666083] Finding 'GameEngine'
-[18:21:03.1716776] Could not find 'GameEngine', falling back to '/Script/Engine.Default__GameEngine'
-[18:21:03.1814446] GameEngine CDO/Instance: 0x000001F1F5E08FA0 [n: 3601F5]
-[18:21:03.1815766] Finding 'GameModeBase'
-[18:21:03.1829401] Could not find 'GameModeBase', falling back to '/Script/Engine.Default__GameModeBase'
-[18:21:03.1966503] GameMode CDO/Instance: 0x000001F1F5E09D40 [n: 360210]
-[18:21:03.2154099] Actor CDO: 0x000001F1F5DDE8F0 [n: 35E9F5]
-[18:21:03.2161725] Finding 'GameViewportClient'
-[18:21:03.2184699] Could not find 'GameViewportClient', falling back to '/Script/Engine.Default__GameViewportClient'
-[18:21:03.2335638] GameViewportClient CDO/Instance: 0x000001F1F5E0AEB0 [n: 360281]
-[18:21:03.2337337] Finding GameEngine::LoadMap
-[18:21:03.2338597] GameEngine::LoadMap address 0x7ff630211e00
-[18:21:03.2339682] Finding GameEngine::Tick
-[18:21:03.2340930] GameEngine::Tick address (vtable: 0x7ff62fdf7010; scan: 0x7ff62fdf7010)
-[18:21:03.2341692] Using scan address for GameEngine::Tick
-[18:21:03.2359732] [UE4SS.EngineTick.GameThreadInitializer] Added prehook with Id '0X6020000000000001'!
-[18:21:03.2361430] Finding GameModeBase::InitGameState
-[18:21:03.2363911] GameModeBase::InitGameState address 0x7ff62fe18610
-[18:21:03.2365183] Finding AActor::BeginPlay
-[18:21:03.2366060] AActor::BeginPlay address 0x7ff62fb7f850
-[18:21:03.2367304] Finding AActor::EndPlay
-[18:21:03.2368543] AActor::EndPlay address 0x7ff62fb85750
-[18:21:03.2369411] Finding AActor::Tick
-[18:21:03.2370028] AActor::Tick address 0x7ff62fb9b5b0
-[18:21:03.2371353] Finding GameViewportClient::Tick
-[18:21:03.2372120] GameViewportClient::Tick address 0x7ff62fe29960
-[18:21:03.2373212] Finding ProcessEvent
-[18:21:03.2374159] ProcessEvent address 0x7ff62e6d8730
-[18:21:03.2375185] Finding ProcessConsoleExec
-[18:21:03.2376588] ProcessConsoleExec address 0x7ff62c2c5560
-[18:21:03.2377509] Finding UStruct::Link
-[18:21:03.2378617] UStruct::Link address 0x7ff62e562da0
-[18:21:03.2380344] Initializing global FName variables
-[18:21:03.2381452] Constructed 0 of 0 objects
-[18:21:03.2382226] Initializing type system
-[18:21:03.3068476] FText size detected as 0x18 bytes.
-[18:21:03.3088912] FSoftObjectPath layout: size 0x18, SubPathString at 0x8, FName shape, from reflection
-[18:21:03.3089582] Finding ProcessInternal
-[18:21:03.3091178] ProcessInternal address: 0x7ff62e6d8ae0
-[18:21:03.3092027] Finding ProcessLocalScriptFunction
-[18:21:03.3093190] ProcessLocalScriptFunction address: 0x7ff62e6d8bf0
-[18:21:03.3094082] UnrealConfig.FExecVTableOffsetInLocalPlayer: 28
-[18:21:03.3095164] Post-initialization: GMalloc: 0x7ff632ba0418 -> 0x1f11878d910
-[18:21:03.3095640] Starting callback garbage collector!
-[18:21:03.3096602] Hooking StaticConstructObject for searcher pools
-[18:21:03.3112006] [UE4SS.StaticConstructObject.ObjectSearcherPoolHook] Added posthook with Id '0X9000000000000001'!
-[18:21:03.3113485] FAssetData Size: 0x60
-[18:21:03.3114525] FVector Size: 0xC
-[18:21:03.3115466] FQuat Size: 0x10
-[18:21:03.3116163] FFieldVariant Size: 0x10
-[18:21:03.3117308] FText Size: 0x18
-[18:21:03.3118241] FName Size: 0x8
-[18:21:03.3119260] FName Alignment: 0x4
-[18:21:03.3120252] 
+[18:26:11.4100265] PS Scan attempt 1 (Phase 2)
+[18:26:11.4101352] [PS] Reading image
+[18:26:11.4103537] [PS] Starting scan
+[18:26:11.5344060] [PS] Scan finished in 123.6767ms
+[18:26:11.5353364] [PS] Found EngineVersion: 4.27
+[18:26:11.5355348] [PS] Found BuildConfiguration: Shipping
+[18:26:11.5357135] [PS] Found Stats: Off
+[18:26:11.5358513] [PS] Found GUObjectArray: 0x7ff632c0ed20
+[18:26:11.5360617] [PS] Found GMalloc: 0x7ff632ba0418
+[18:26:11.5362260] [PS] Found FName::ToString: 0x7ff62e4db1a0
+[18:26:11.5363861] [PS] Found FName::FName(wchar_t*): 0x7ff62e4ceb30
+[18:26:11.5365763] [PS] Found StaticConstructObject_Internal: 0x7ff62e6df660
+[18:26:11.5366902] [PS] Found FUObjectHashTables::Get(): 0x7ff62e6edce0
+[18:26:11.5369123] [PS] Found GNatives: 0x7ff632c0d8e0
+[18:26:11.5371269] [PS] Failed to find ConsoleManagerSingleton: ConsoleManagerSingleton: found 2 unique values [7FF62E3AE620, 7FF62F49BC70]
+[18:26:11.5372802] [PS] You can supply your own AOB in 'UE4SS_Signatures/ConsoleManager.lua'
+[18:26:11.5374179] [PS] Found GameEngineTick: 0x7ff62fdf7010
+[18:26:11.5375374] PS scan successful
+[18:26:11.5377761] Build configuration: shipping, detected
+[18:26:11.5379386] Stats: off, detected
+[18:26:11.5394499] Running second pass of Lua override scans
+[18:26:11.5395930] Lua Scan attempt 1 (Phase 2)
+[18:26:11.5397606] Phase 2: Verifying FName constructor...
+[18:26:11.5412107] [UE4SS.FNameConstructor.FNameConstructorVerificationHook] Added posthook with Id '0X8000200000000001'!
+[18:26:11.6094247] FName constructor verified at 0x00007FF62E4CEB30
+[18:26:11.6102338] Using engine version: 4.27
+[18:26:11.6103911] Waiting for object construction...
+[18:26:12.3971751] Locating KismetStringLibrary...
+[18:26:12.3984014] KismetStringLibrary located: 0x000001F293C7C340 [n: 88241]
+[18:26:12.3989168] Locating KismetStringLibrary:Conv_NameToString...
+[18:26:13.1942871] KismetStringLibrary:Conv_NameToString located: 0x000001F2E6283CF0 [n: 88312]
+[18:26:13.1955482] Locating KismetStringLibrary CDO...
+[18:26:13.2962013] KismetStringLibrary CDO located: 0x000001F2E62F0040 [n: 360CDE]
+[18:26:13.2968175] Already constructed: ["/Script/CoreUObject", "Class"]
+[18:26:13.2969925] Already constructed: ["/Script/CoreUObject"]
+[18:26:13.2972617] Already constructed: ["/Script/CoreUObject", "Struct"]
+[18:26:13.2974103] Already constructed: ["/Script/Engine", "Pawn"]
+[18:26:13.2975626] Already constructed: ["/Script/Engine", "Character"]
+[18:26:13.2977088] Already constructed: ["/Script/Engine", "Actor"]
+[18:26:13.2981679] Already constructed: ["/Script/Engine", "Default__DefaultPawn"]
+[18:26:13.2984723] Already constructed: ["/Script/Engine", "Default__MaterialExpression"]
+[18:26:13.2986335] Already constructed: ["/Script/Engine", "ActorComponent"]
+[18:26:13.2987617] Already constructed: ["/Script/Engine", "MovementComponent"]
+[18:26:13.2988383] Already constructed: ["/Script/Engine", "HUD"]
+[18:26:13.2989002] Already constructed: ["/Script/Engine", "PlayerController"]
+[18:26:13.2990661] Already constructed: ["/Script/Engine", "PlayerCameraManager"]
+[18:26:13.2992072] Already constructed: ["/Script/CoreUObject", "Vector"]
+[18:26:13.2993228] Already constructed: ["/Script/Engine", "HitResult"]
+[18:26:13.2994240] Already constructed: ["/Script/CoreUObject", "OrientedBox"]
+[18:26:13.2995154] Already constructed: ["/Script/CoreUObject", "EInterpCurveMode"]
+[18:26:13.2997138] Already constructed: ["/Script/Engine", "ENetRole"]
+[18:26:13.2998985] Already constructed: ["/Script/MovieScene", "MovieSceneEditorData"]
+[18:26:13.3000325] Already constructed: ["/Script/UMG", "Widget"]
+[18:26:13.3002233] Already constructed: ["/Script/UMG", "ComboBoxString"]
+[18:26:13.3003239] Already constructed: ["/Script/CoreUObject", "Interface"]
+[18:26:13.3004341] Already constructed: ["/Script/CoreUObject", "DynamicClass"]
+[18:26:13.3008558] Object CDO: 0x000001F2E6001CC0 [n: 306ED4]
+[18:26:13.3024958] Struct CDO: 0x000001F2E6006B50 [n: 30D92B]
+[18:26:13.3026617] Finding 'GameEngine'
+[18:26:13.3074198] Could not find 'GameEngine', falling back to '/Script/Engine.Default__GameEngine'
+[18:26:13.3200855] GameEngine CDO/Instance: 0x000001F2E62E8FA0 [n: 3602A7]
+[18:26:13.3202695] Finding 'GameModeBase'
+[18:26:13.3224361] Could not find 'GameModeBase', falling back to '/Script/Engine.Default__GameModeBase'
+[18:26:13.3385169] GameMode CDO/Instance: 0x000001F2E62E9D40 [n: 3602C2]
+[18:26:13.3530250] Actor CDO: 0x000001F2E62BE8F0 [n: 35EA9D]
+[18:26:13.3532180] Finding 'GameViewportClient'
+[18:26:13.3556894] Could not find 'GameViewportClient', falling back to '/Script/Engine.Default__GameViewportClient'
+[18:26:13.3704081] GameViewportClient CDO/Instance: 0x000001F2E62EAEB0 [n: 360333]
+[18:26:13.3705931] Finding GameEngine::LoadMap
+[18:26:13.3708055] GameEngine::LoadMap address 0x7ff630211e00
+[18:26:13.3709312] Finding GameEngine::Tick
+[18:26:13.3710428] GameEngine::Tick address (vtable: 0x7ff62fdf7010; scan: 0x7ff62fdf7010)
+[18:26:13.3711719] Using scan address for GameEngine::Tick
+[18:26:13.3727525] [UE4SS.EngineTick.GameThreadInitializer] Added prehook with Id '0X6020000000000001'!
+[18:26:13.3728906] Finding GameModeBase::InitGameState
+[18:26:13.3730590] GameModeBase::InitGameState address 0x7ff62fe18610
+[18:26:13.3731927] Finding AActor::BeginPlay
+[18:26:13.3733074] AActor::BeginPlay address 0x7ff62fb7f850
+[18:26:13.3734324] Finding AActor::EndPlay
+[18:26:13.3735890] AActor::EndPlay address 0x7ff62fb85750
+[18:26:13.3736825] Finding AActor::Tick
+[18:26:13.3737805] AActor::Tick address 0x7ff62fb9b5b0
+[18:26:13.3738637] Finding GameViewportClient::Tick
+[18:26:13.3739637] GameViewportClient::Tick address 0x7ff62fe29960
+[18:26:13.3740373] Finding ProcessEvent
+[18:26:13.3741512] ProcessEvent address 0x7ff62e6d8730
+[18:26:13.3744195] Finding ProcessConsoleExec
+[18:26:13.3745241] ProcessConsoleExec address 0x7ff62c2c5560
+[18:26:13.3746275] Finding UStruct::Link
+[18:26:13.3747038] UStruct::Link address 0x7ff62e562da0
+[18:26:13.3748129] Initializing global FName variables
+[18:26:13.3749123] Constructed 0 of 0 objects
+[18:26:13.3750336] Initializing type system
+[18:26:13.4520918] FText size detected as 0x18 bytes.
+[18:26:13.4546331] FSoftObjectPath layout: size 0x18, SubPathString at 0x8, FName shape, from reflection
+[18:26:13.4547805] Finding ProcessInternal
+[18:26:13.4552818] ProcessInternal address: 0x7ff62e6d8ae0
+[18:26:13.4555590] Finding ProcessLocalScriptFunction
+[18:26:13.4556858] ProcessLocalScriptFunction address: 0x7ff62e6d8bf0
+[18:26:13.4557852] UnrealConfig.FExecVTableOffsetInLocalPlayer: 28
+[18:26:13.4559633] Post-initialization: GMalloc: 0x7ff632ba0418 -> 0x1f2488c1f90
+[18:26:13.4561080] Starting callback garbage collector!
+[18:26:13.4562577] Hooking StaticConstructObject for searcher pools
+[18:26:13.4582781] [UE4SS.StaticConstructObject.ObjectSearcherPoolHook] Added posthook with Id '0X9000000000000001'!
+[18:26:13.4583902] FAssetData Size: 0x60
+[18:26:13.4584797] FVector Size: 0xC
+[18:26:13.4586219] FQuat Size: 0x10
+[18:26:13.4587241] FFieldVariant Size: 0x10
+[18:26:13.4587945] FText Size: 0x18
+[18:26:13.4588844] FName Size: 0x8
+[18:26:13.4589850] FName Alignment: 0x4
+[18:26:13.4590963] 
 ##### MEMBER OFFSETS START (Coalesced) #####
-[18:21:03.3121204] UObjectBase::NamePrivate = 0x18
-[18:21:03.3121771] UObjectBase::ObjectFlags = 0x8
-[18:21:03.3122195] UObjectBase::ClassPrivate = 0x10
-[18:21:03.3122625] UObjectBase::InternalIndex_Private = 0xC
-[18:21:03.3123023] UObjectBase::OuterPrivate = 0x20
-[18:21:03.3123779] UObjectBase::UEP_TotalSize = 0x28
-[18:21:03.3124536] UScriptStruct::ICppStructOps::Size = 0x8
-[18:21:03.3125495] UScriptStruct::ICppStructOps::Alignment = 0xC
-[18:21:03.3126441] UScriptStruct::ICppStructOps::UEP_TotalSize = 0x10
-[18:21:03.3127288] UStruct::SuperStruct = 0x40
-[18:21:03.3128703] UStruct::ChildProperties = 0x50
-[18:21:03.3129413] UStruct::Children = 0x48
-[18:21:03.3129937] UStruct::PropertiesSize = 0x58
-[18:21:03.3130794] UStruct::UnresolvedScriptProperties = 0xA0
-[18:21:03.3132145] UStruct::MinAlignment = 0x5C
-[18:21:03.3133422] UStruct::PropertyLink = 0x70
-[18:21:03.3135478] UStruct::Script = 0x60
-[18:21:03.3136818] UStruct::RefLink = 0x78
-[18:21:03.3138376] UStruct::DestructorLink = 0x80
-[18:21:03.3140227] UStruct::PostConstructLink = 0x88
-[18:21:03.3141414] UStruct::ScriptAndPropertyObjectReferences = 0x90
-[18:21:03.3142447] UStruct::UEP_TotalSize = 0xB0
-[18:21:03.3143718] UScriptStruct::UEP_TotalSize = 0xC0
-[18:21:03.3145036] UScriptStruct::CppStructOps = 0xB8
-[18:21:03.3147245] UScriptStruct::StructFlags = 0xB0
-[18:21:03.3148486] UScriptStruct::bPrepareCppStructOpsCompleted = 0xB4
-[18:21:03.3149636] UClass::ClassAddReferencedObjects = 0xC0
-[18:21:03.3150734] UClass::ClassConstructor = 0xB0
-[18:21:03.3153245] UClass::ClassVTableHelperCtorCaller = 0xB8
-[18:21:03.3154099] UClass::ClassUnique = 0xC8
-[18:21:03.3154650] UClass::ClassWithin = 0xD8
-[18:21:03.3155792] UClass::ClassConfigName = 0xE8
-[18:21:03.3157108] UClass::bCooked = 0xC8
-[18:21:03.3158021] UClass::ClassFlags = 0xCC
-[18:21:03.3159118] UClass::ClassCastFlags = 0xD0
-[18:21:03.3159938] UClass::ClassGeneratedBy = 0xE0
-[18:21:03.3160712] UClass::NetFields = 0x100
-[18:21:03.3161289] UClass::ReferenceTokenStream = 0x1E8
-[18:21:03.3162248] UClass::FirstOwnedClassRep = 0x110
-[18:21:03.3163126] UClass::ClassDefaultObject = 0x118
-[18:21:03.3163989] UClass::SparseClassData = 0x120
-[18:21:03.3165668] UClass::SparseClassDataStruct = 0x128
-[18:21:03.3166790] UClass::FuncMap = 0x130
-[18:21:03.3167630] UClass::SuperFuncMap = 0x180
-[18:21:03.3168555] UClass::Interfaces = 0x1D8
-[18:21:03.3169920] UClass::NativeFunctionLookupTable = 0x220
-[18:21:03.3170560] UClass::UEP_TotalSize = 0x230
-[18:21:03.3171353] UEnum::CppType = 0x30
-[18:21:03.3172224] UEnum::EnumFlags_Internal = 0x54
-[18:21:03.3172924] UEnum::Names = 0x40
-[18:21:03.3173834] UEnum::CppForm = 0x50
-[18:21:03.3174697] UEnum::EnumDisplayNameFn = 0x58
-[18:21:03.3175427] UEnum::UEP_TotalSize = 0x60
-[18:21:03.3176332] UFunction::FunctionFlags = 0xB0
-[18:21:03.3177803] UFunction::NumParms = 0xB4
-[18:21:03.3178784] UFunction::ParmsSize = 0xB6
-[18:21:03.3179437] UFunction::FirstPropertyToInit = 0xC0
-[18:21:03.3180317] UFunction::RPCId = 0xBA
-[18:21:03.3181396] UFunction::ReturnValueOffset = 0xB8
-[18:21:03.3182258] UFunction::RPCResponseId = 0xBC
-[18:21:03.3183075] UFunction::EventGraphFunction = 0xC8
-[18:21:03.3184061] UFunction::EventGraphCallOffset = 0xD0
-[18:21:03.3185368] UFunction::Func = 0xD8
-[18:21:03.3186272] UFunction::UEP_TotalSize = 0xE0
-[18:21:03.3187488] UField::Next = 0x28
-[18:21:03.3188378] UField::UEP_TotalSize = 0x30
-[18:21:03.3188810] FField::ClassPrivate = 0x8
-[18:21:03.3189325] FField::Owner = 0x10
-[18:21:03.3190299] FField::Next = 0x20
-[18:21:03.3190905] FField::FlagsPrivate = 0x30
-[18:21:03.3191885] FField::NamePrivate = 0x28
-[18:21:03.3192516] FField::UEP_TotalSize = 0x38
-[18:21:03.3193356] FProperty::RepIndex = 0x48
-[18:21:03.3194079] FProperty::ArrayDim = 0x38
-[18:21:03.3194694] FProperty::ElementSize = 0x3C
-[18:21:03.3195428] FProperty::PropertyLinkNext = 0x58
-[18:21:03.3196036] FProperty::PropertyFlags = 0x40
-[18:21:03.3197546] FProperty::Offset_Internal = 0x4C
-[18:21:03.3199423] FProperty::RepNotifyFunc = 0x50
-[18:21:03.3200495] FProperty::NextRef = 0x60
-[18:21:03.3201347] FProperty::DestructorLinkNext = 0x68
-[18:21:03.3201990] FProperty::PostConstructLinkNext = 0x70
-[18:21:03.3203165] FProperty::UEP_TotalSize = 0x78
-[18:21:03.3204990] FNumericProperty::RepIndex = 0x48
-[18:21:03.3206305] FNumericProperty::ArrayDim = 0x38
-[18:21:03.3207977] FNumericProperty::ElementSize = 0x3C
-[18:21:03.3209189] FNumericProperty::PropertyLinkNext = 0x58
-[18:21:03.3211058] FNumericProperty::PropertyFlags = 0x40
-[18:21:03.3212830] FNumericProperty::Offset_Internal = 0x4C
-[18:21:03.3213755] FNumericProperty::RepNotifyFunc = 0x50
-[18:21:03.3214598] FNumericProperty::NextRef = 0x60
-[18:21:03.3215999] FNumericProperty::DestructorLinkNext = 0x68
-[18:21:03.3216986] FNumericProperty::PostConstructLinkNext = 0x70
-[18:21:03.3218030] FNumericProperty::UEP_TotalSize = 0x78
-[18:21:03.3221784] FObjectPropertyBase::PropertyClass = 0x78
-[18:21:03.3234025] FObjectPropertyBase::UEP_TotalSize = 0x80
-[18:21:03.3235274] FStructProperty::Struct = 0x78
-[18:21:03.3236379] FStructProperty::UEP_TotalSize = 0x80
-[18:21:03.3237571] FArrayProperty::ArrayFlags = 0x80
-[18:21:03.3238503] FArrayProperty::Inner = 0x78
-[18:21:03.3239303] FArrayProperty::UEP_TotalSize = 0x88
-[18:21:03.3240010] FMapProperty::KeyProp = 0x78
-[18:21:03.3241453] FMapProperty::MapLayout = 0x88
-[18:21:03.3242027] FMapProperty::ValueProp = 0x80
-[18:21:03.3242961] FMapProperty::MapFlags = 0xA0
-[18:21:03.3244465] FMapProperty::UEP_TotalSize = 0xA8
-[18:21:03.3245256] FSetProperty::ElementProp = 0x78
-[18:21:03.3246061] FSetProperty::UEP_TotalSize = 0x98
-[18:21:03.3247319] FSetProperty::SetLayout = 0x80
-[18:21:03.3248343] FBoolProperty::ByteOffset = 0x79
-[18:21:03.3249475] FBoolProperty::FieldSize = 0x78
-[18:21:03.3250590] FBoolProperty::FieldMask = 0x7B
-[18:21:03.3251750] FBoolProperty::ByteMask = 0x7A
-[18:21:03.3252762] FBoolProperty::UEP_TotalSize = 0x80
-[18:21:03.3253757] FByteProperty::Enum = 0x78
-[18:21:03.3254839] FByteProperty::UEP_TotalSize = 0x80
-[18:21:03.3256046] FEnumProperty::UEP_TotalSize = 0x88
-[18:21:03.3256916] FEnumProperty::UnderlyingProp = 0x78
-[18:21:03.3257758] FEnumProperty::Enum = 0x80
-[18:21:03.3259202] FClassProperty::MetaClass = 0x80
-[18:21:03.3260439] FClassProperty::UEP_TotalSize = 0x88
-[18:21:03.3262057] FSoftClassProperty::MetaClass = 0x80
-[18:21:03.3263487] FSoftClassProperty::UEP_TotalSize = 0x88
-[18:21:03.3264812] FDelegateProperty::SignatureFunction = 0x78
-[18:21:03.3265993] FDelegateProperty::UEP_TotalSize = 0x80
-[18:21:03.3267443] FMulticastDelegateProperty::SignatureFunction = 0x78
-[18:21:03.3268257] FMulticastDelegateProperty::UEP_TotalSize = 0x80
-[18:21:03.3270005] FInterfaceProperty::InterfaceClass = 0x78
-[18:21:03.3271090] FInterfaceProperty::UEP_TotalSize = 0x80
-[18:21:03.3272002] FFieldPathProperty::PropertyClass = 0x78
-[18:21:03.3273041] FFieldPathProperty::UEP_TotalSize = 0x80
-[18:21:03.3273761] FWorldContext::ThisCurrentWorld = 0x280
-[18:21:03.3274661] FWorldContext::ExternalReferences = 0x270
-[18:21:03.3275568] FWorldContext::LastRemoteURL = 0x138
-[18:21:03.3276982] FWorldContext::ContextHandle = 0xB0
-[18:21:03.3277861] FWorldContext::PendingMapChangeFailureDescription = 0x1D8
-[18:21:03.3278307] FWorldContext::TravelURL = 0xB8
-[18:21:03.3279116] FWorldContext::TravelType = 0xC8
-[18:21:03.3279654] FWorldContext::LastURL = 0xD0
-[18:21:03.3280271] FWorldContext::LevelsToLoadForPendingMapChange = 0x1B8
-[18:21:03.3281249] FWorldContext::bShouldCommitPendingMapChange = 0x1E8
-[18:21:03.3282390] FWorldContext::GameViewport = 0x210
-[18:21:03.3283111] FWorldContext::PIEInstance = 0x230
-[18:21:03.3283902] FWorldContext::PIEFixedTickSeconds = 0x268
-[18:21:03.3284755] FWorldContext::PIEPrefix = 0x238
-[18:21:03.3285421] FWorldContext::RunAsDedicated = 0x24C
-[18:21:03.3286974] FWorldContext::bWaitingOnOnlineSubsystem = 0x24D
-[18:21:03.3288254] FWorldContext::AudioDeviceID = 0x250
-[18:21:03.3289522] FWorldContext::CustomDescription = 0x258
-[18:21:03.3290905] FWorldContext::PIEAccumulatedTickSeconds = 0x26C
-[18:21:03.3291867] FWorldContext::UEP_TotalSize = 0x288
-[18:21:03.3292505] FOutputDevice::bSuppressEventTag = 0x8
-[18:21:03.3293874] FOutputDevice::bAutoEmitLineTerminator = 0x9
-[18:21:03.3294740] FOutputDevice::UEP_TotalSize = 0x10
-[18:21:03.3295485] FArchiveState::ArIsTextFormat = 0x28
-[18:21:03.3296055] FArchiveState::ArIsLoading = 0x28
-[18:21:03.3297016] FArchiveState::ArPortFlags = 0x30
-[18:21:03.3297859] FArchiveState::ArIsTransacting = 0x28
-[18:21:03.3298642] FArchiveState::ArIsSaving = 0x28
-[18:21:03.3299654] FArchiveState::ArForceUnicode = 0x28
-[18:21:03.3300876] FArchiveState::ArIsModifyingWeakAndStrongReferences = 0x2A
-[18:21:03.3301813] FArchiveState::ArUseUnversionedPropertySerialization = 0x28
-[18:21:03.3302682] FArchiveState::ArWantBinaryPropertySerialization = 0x28
-[18:21:03.3303810] FArchiveState::ArIsObjectReferenceCollector = 0x2A
-[18:21:03.3304612] FArchiveState::ArIsPersistent = 0x28
-[18:21:03.3305041] FArchiveState::ArForceByteSwapping = 0x29
-[18:21:03.3305899] FArchiveState::ArIsError = 0x29
-[18:21:03.3307293] FArchiveState::ArIsCriticalError = 0x29
-[18:21:03.3308098] FArchiveState::ArCustomPropertyList = 0x68
-[18:21:03.3308708] FArchiveState::ArContainsCode = 0x29
-[18:21:03.3309579] FArchiveState::ArIsNetArchive = 0x2B
-[18:21:03.3310489] FArchiveState::ArContainsMap = 0x29
-[18:21:03.3311237] FArchiveState::ArRequiresLocalizationGather = 0x29
-[18:21:03.3312130] FArchiveState::ArIgnoreArchetypeRef = 0x29
-[18:21:03.3312844] FArchiveState::ArNoDelta = 0x29
-[18:21:03.3314410] FArchiveState::ArNoIntraPropertyDelta = 0x2A
-[18:21:03.3315609] FArchiveState::ArIgnoreOuterRef = 0x2A
-[18:21:03.3316590] FArchiveState::ArIgnoreClassGeneratedByRef = 0x2A
-[18:21:03.3317526] FArchiveState::ArIgnoreClassRef = 0x2A
-[18:21:03.3318661] FArchiveState::ArAllowLazyLoading = 0x2A
-[18:21:03.3320737] FArchiveState::NextProxy = 0x90
-[18:21:03.3321590] FArchiveState::ArIsCountingMemory = 0x2A
-[18:21:03.3322675] FArchiveState::bCustomVersionsAreReset = 0x88
-[18:21:03.3325019] FArchiveState::ArEngineNetVer = 0x54
-[18:21:03.3325711] FArchiveState::ArShouldSkipBulkData = 0x2B
-[18:21:03.3326652] FArchiveState::ArIsFilterEditorOnly = 0x2B
-[18:21:03.3327804] FArchiveState::ArIsSaveGame = 0x2B
-[18:21:03.3328573] FArchiveState::ArUseCustomPropertyList = 0x2B
-[18:21:03.3329021] FArchiveState::UEP_TotalSize = 0x98
-[18:21:03.3329583] FArchiveState::ArSerializingDefaults = 0x2C
-[18:21:03.3330126] FArchiveState::ArMaxSerializeSize = 0x38
-[18:21:03.3330560] FArchiveState::ArUE4Ver = 0x40
-[18:21:03.3331063] FArchiveState::ArLicenseeUE4Ver = 0x44
-[18:21:03.3331787] FArchiveState::ArEngineVer = 0x48
-[18:21:03.3332235] FArchiveState::ArGameNetVer = 0x58
-[18:21:03.3332794] FArchiveState::CustomVersionContainer = 0x60
-[18:21:03.3333780] FArchiveState::CookingTargetPlatform = 0x70
-[18:21:03.3334409] FArchiveState::SerializedProperty = 0x78
-[18:21:03.3335095] AActor::NetUpdateFrequency = 0x108
-[18:21:03.3335662] AActor::PrimaryActorTick = 0x28
-[18:21:03.3336079] AActor::bNetTemporary = 0x58
-[18:21:03.3336966] AActor::ActorHasBegunPlay = 0x5C
-[18:21:03.3338268] AActor::bIsEditorOnlyActor = 0x5A
-[18:21:03.3339235] AActor::bReplayRewindable = 0x59
-[18:21:03.3340078] AActor::bHidden = 0x58
-[18:21:03.3340743] AActor::bReplicateMovement = 0x58
-[18:21:03.3341563] AActor::bAlwaysRelevant = 0x58
-[18:21:03.3342316] AActor::bActorBeginningPlayFromLevelStreaming = 0x5B
-[18:21:03.3343085] AActor::bNetCheckedInitialPhysicsState = 0x5B
-[18:21:03.3344035] AActor::bActorIsBeingConstructed = 0x168
-[18:21:03.3344924] AActor::bNetStartup = 0x58
-[18:21:03.3345847] AActor::bTearOff = 0x58
-[18:21:03.3346625] AActor::bOnlyRelevantToOwner = 0x58
-[18:21:03.3347187] AActor::bForceNetAddressable = 0x58
-[18:21:03.3348234] AActor::InputPriority = 0xF4
-[18:21:03.3349020] AActor::bCanBeInCluster = 0x5B
-[18:21:03.3349681] AActor::bAllowTickBeforeBeginPlay = 0x59
-[18:21:03.3350190] AActor::bExchangedRoles = 0x59
-[18:21:03.3350885] AActor::Children = 0x120
-[18:21:03.3351728] AActor::bNetLoadOnClient = 0x59
-[18:21:03.3352541] AActor::AutoReceiveInput = 0xF3
-[18:21:03.3352990] AActor::bNetUseOwnerRelevancy = 0x59
-[18:21:03.3353693] AActor::Role = 0xF0
-[18:21:03.3354243] AActor::bGenerateOverlapEventsDuringLevelStreaming = 0x5A
-[18:21:03.3354780] AActor::bCollideWhenPlacing = 0x5A
-[18:21:03.3355609] AActor::bRelevantForNetworkReplays = 0x59
-[18:21:03.3356409] AActor::bActorInitialized = 0x5B
-[18:21:03.3357315] AActor::bEnableAutoLODGeneration = 0x5A
-[18:21:03.3358278] AActor::bRelevantForLevelBounds = 0x59
-[18:21:03.3359217] AActor::InputComponent = 0xF8
-[18:21:03.3360586] AActor::bHasFinishedSpawning = 0x5B
-[18:21:03.3361359] AActor::bAutoDestroyWhenFinished = 0x59
-[18:21:03.3362406] AActor::bCanBeDamaged = 0x5A
-[18:21:03.3363223] AActor::SpawnCollisionHandlingMethod = 0xF2
-[18:21:03.3363984] AActor::bIgnoresOriginShifting = 0x5A
-[18:21:03.3364628] AActor::bBlockInput = 0x5A
-[18:21:03.3365160] AActor::bFindCameraComponentWhenViewTarget = 0x5A
-[18:21:03.3365880] AActor::bActorSeamlessTraveled = 0x5B
-[18:21:03.3366459] AActor::bReplicates = 0x5B
-[18:21:03.3367584] AActor::bActorEnableCollision = 0x5C
-[18:21:03.3379765] AActor::bAllowReceiveTickEventOnDedicatedServer = 0x5B
-[18:21:03.3382388] AActor::bTickFunctionsRegistered = 0x5C
-[18:21:03.3383566] AActor::bHasDeferredComponentRegistration = 0x5C
-[18:21:03.3384857] AActor::AttachmentReplication = 0xA0
-[18:21:03.3385889] AActor::bRunningUserConstructionScript = 0x5C
-[18:21:03.3387447] AActor::bActorIsBeingDestroyed = 0x5C
-[18:21:03.3388839] AActor::bActorWantsDestroyDuringBeginPlay = 0x5C
-[18:21:03.3390212] AActor::UpdateOverlapsMethodDuringLevelStreaming = 0x5D
-[18:21:03.3391188] AActor::DefaultUpdateOverlapsMethodDuringLevelStreaming = 0x5E
-[18:21:03.3391737] AActor::RemoteRole = 0x5F
-[18:21:03.3394720] AActor::ReplicatedMovement = 0x60
-[18:21:03.3395810] AActor::InitialLifeSpan = 0x94
-[18:21:03.3396619] AActor::CustomTimeDilation = 0x98
-[18:21:03.3397275] AActor::CreationTime = 0x9C
-[18:21:03.3398194] AActor::Owner = 0xE0
-[18:21:03.3399081] AActor::NetDriverName = 0xE8
-[18:21:03.3400236] AActor::NetDormancy = 0xF1
-[18:21:03.3400981] AActor::NetCullDistanceSquared = 0x100
-[18:21:03.3401406] AActor::NetPriority = 0x110
-[18:21:03.3401804] AActor::NetTag = 0x104
-[18:21:03.3402688] AActor::MinNetUpdateFrequency = 0x10C
-[18:21:03.3403707] AActor::LastRenderTime = 0x114
-[18:21:03.3404762] AActor::RootComponent = 0x130
-[18:21:03.3405573] AActor::ControllingMatineeActors = 0x138
-[18:21:03.3406198] AActor::TimerHandle_LifeSpanExpired = 0x148
-[18:21:03.3406899] AActor::Layers = 0x150
-[18:21:03.3407468] AActor::ParentComponent = 0x160
-[18:21:03.3408928] AActor::Tags = 0x170
-[18:21:03.3409797] AActor::OnTakeAnyDamage = 0x180
-[18:21:03.3410287] AActor::OnTakePointDamage = 0x181
-[18:21:03.3410688] AActor::OnTakeRadialDamage = 0x182
-[18:21:03.3411446] AActor::OnActorBeginOverlap = 0x183
-[18:21:03.3412241] AActor::OnActorEndOverlap = 0x184
-[18:21:03.3413076] AActor::OnBeginCursorOver = 0x185
-[18:21:03.3413618] AActor::OnEndCursorOver = 0x186
-[18:21:03.3414623] AActor::OnClicked = 0x187
-[18:21:03.3415556] AActor::OnReleased = 0x188
-[18:21:03.3416304] AActor::OnInputTouchBegin = 0x189
-[18:21:03.3416995] AActor::OnInputTouchEnd = 0x18A
-[18:21:03.3418763] AActor::OnInputTouchEnter = 0x18B
-[18:21:03.3419578] AActor::OnInputTouchLeave = 0x18C
-[18:21:03.3420986] AActor::OnActorHit = 0x18D
-[18:21:03.3422066] AActor::OnDestroyed = 0x18E
-[18:21:03.3423073] AActor::OnEndPlay = 0x18F
-[18:21:03.3424047] AActor::DetachFence = 0x210
-[18:21:03.3425074] AActor::UEP_TotalSize = 0x220
-[18:21:03.3425917] AGameModeBase::OptionsString = 0x220
-[18:21:03.3426621] AGameModeBase::ServerStatReplicator = 0x288
-[18:21:03.3427415] AGameModeBase::GameSessionClass = 0x230
-[18:21:03.3428435] AGameModeBase::PlayerStateClass = 0x248
-[18:21:03.3429370] AGameModeBase::HUDClass = 0x250
-[18:21:03.3430642] AGameModeBase::SpectatorClass = 0x260
-[18:21:03.3431403] AGameModeBase::GameSession = 0x278
-[18:21:03.3432228] AGameModeBase::ServerStatReplicatorClass = 0x270
-[18:21:03.3432772] AGameModeBase::DefaultPlayerName = 0x290
-[18:21:03.3433899] AGameModeBase::bUseSeamlessTravel = 0x2A8
-[18:21:03.3435019] AGameModeBase::bStartPlayersAsSpectators = 0x2A8
-[18:21:03.3436393] AGameModeBase::bPauseable = 0x2A8
-[18:21:03.3438854] AGameModeBase::UEP_TotalSize = 0x2C0
-[18:21:03.3440294] AGameMode::NumBots = 0x2D4
-[18:21:03.3442203] AGameMode::MatchState = 0x2C0
-[18:21:03.3443650] AGameMode::NumSpectators = 0x2CC
-[18:21:03.3445065] AGameMode::NumPlayers = 0x2D0
-[18:21:03.3446472] AGameMode::bDelayedStart = 0x2C8
-[18:21:03.3447582] AGameMode::MinRespawnDelay = 0x2D8
-[18:21:03.3448730] AGameMode::EngineMessageClass = 0x2E0
-[18:21:03.3450050] AGameMode::NumTravellingPlayers = 0x2DC
-[18:21:03.3451219] AGameMode::InactivePlayerArray = 0x2E8
-[18:21:03.3452509] AGameMode::InactivePlayerStateLifeSpan = 0x2F8
-[18:21:03.3455026] AGameMode::MaxInactivePlayers = 0x2FC
-[18:21:03.3455997] AGameMode::bHandleDedicatedServerReplays = 0x300
-[18:21:03.3456905] AGameMode::UEP_TotalSize = 0x308
-[18:21:03.3457752] UEngine::NamePrivate = 0x18
-[18:21:03.3458329] UEngine::ObjectFlags = 0x8
-[18:21:03.3459408] UEngine::ClassPrivate = 0x10
-[18:21:03.3460001] UEngine::InternalIndex_Private = 0xC
-[18:21:03.3460847] UEngine::OuterPrivate = 0x20
-[18:21:03.3462067] UEngine::UEP_TotalSize = 0x28
-[18:21:03.3463130] UGameViewportClient::ViewportConsole = 0x40
-[18:21:03.3464307] UGameViewportClient::SplitscreenInfo = 0x58
-[18:21:03.3465138] UGameViewportClient::HardwareCursorCache = 0x140
-[18:21:03.3465562] UGameViewportClient::DebugProperties = 0x48
-[18:21:03.3466089] UGameViewportClient::World = 0x78
-[18:21:03.3466751] UGameViewportClient::ActiveSplitscreenType = 0x70
-[18:21:03.3467585] UGameViewportClient::ViewportOverlayWidget = 0x108
-[18:21:03.3468413] UGameViewportClient::bHasAudioFocus = 0xF4
-[18:21:03.3468848] UGameViewportClient::MaxSplitscreenPlayers = 0x68
-[18:21:03.3469249] UGameViewportClient::bDisableWorldRendering = 0x6C
-[18:21:03.3469716] UGameViewportClient::bIsPlayInEditorViewport = 0x6C
-[18:21:03.3470107] UGameViewportClient::bShowTitleSafeZone = 0x6C
-[18:21:03.3470519] UGameViewportClient::bSuppressTransitionMessage = 0x88
-[18:21:03.3470928] UGameViewportClient::ViewModeIndex = 0xB0
-[18:21:03.3471934] UGameViewportClient::EngineShowFlags = 0xB8
-[18:21:03.3472740] UGameViewportClient::Viewport = 0xE0
-[18:21:03.3473355] UGameViewportClient::MouseLockMode = 0x35C
-[18:21:03.3474396] UGameViewportClient::ViewportFrame = 0xE8
-[18:21:03.3475237] UGameViewportClient::AudioDeviceHandle = 0xF0
-[18:21:03.3476572] UGameViewportClient::bDisableSplitScreenOverride = 0x358
-[18:21:03.3477365] UGameViewportClient::Window = 0xF8
-[18:21:03.3478327] UGameViewportClient::GameLayerManagerPtr = 0x118
-[18:21:03.3479165] UGameViewportClient::UEP_TotalSize = 0x360
-[18:21:03.3480260] UGameViewportClient::CurrentBufferVisualizationMode = 0x128
-[18:21:03.3480981] UGameViewportClient::HighResScreenshotDialog = 0x130
-[18:21:03.3481872] UGameViewportClient::HardwareCursors = 0x190
-[18:21:03.3482659] UGameViewportClient::CursorWidgets = 0x1E0
-[18:21:03.3483831] UGameViewportClient::bUseSoftwareCursorWidgets = 0x230
-[18:21:03.3484875] UGameViewportClient::StatUnitData = 0x348
-[18:21:03.3486003] UGameViewportClient::StatHitchesData = 0x350
-[18:21:03.3486909] UGameViewportClient::bIgnoreInput = 0x359
-[18:21:03.3488022] UGameViewportClient::MouseCaptureMode = 0x35A
-[18:21:03.3488974] UGameViewportClient::bHideCursorDuringCapture = 0x35B
-[18:21:03.3489886] UGameViewportClient::bIsMouseOverClient = 0x35D
-[18:21:03.3491085] UPlayer::CurrentNetSpeed = 0x38
-[18:21:03.3491921] UPlayer::UEP_TotalSize = 0x48
-[18:21:03.3493006] UPlayer::ConfiguredLanSpeed = 0x40
-[18:21:03.3493811] UPlayer::ConfiguredInternetSpeed = 0x3C
-[18:21:03.3494766] ULocalPlayer::ControllerId = 0xB8
-[18:21:03.3495629] ULocalPlayer::CachedUniqueNetId = 0x48
-[18:21:03.3496594] ULocalPlayer::Size = 0x80
-[18:21:03.3497259] ULocalPlayer::ViewportClient = 0x70
-[18:21:03.3498214] ULocalPlayer::Origin = 0x78
-[18:21:03.3499324] ULocalPlayer::LastViewLocation = 0x88
-[18:21:03.3500666] ULocalPlayer::AspectRatioAxisConstraint = 0x94
-[18:21:03.3501826] ULocalPlayer::bSentSplitJoin = 0xA0
-[18:21:03.3503317] ULocalPlayer::SlateOperations = 0x1A0
-[18:21:03.3504635] ULocalPlayer::UEP_TotalSize = 0x258
-[18:21:03.3505831] UWorld::PerModuleDataObjects = 0x78
-[18:21:03.3507127] UWorld::ExtraReferencedObjects = 0x68
-[18:21:03.3507922] UWorld::bPlayersOnlyPending = 0x10D
-[18:21:03.3509882] UWorld::bWorldWasLoadedThisTick = 0x10B
-[18:21:03.3511142] UWorld::bAggressiveLOD = 0x10C
-[18:21:03.3512018] UWorld::StreamingLevelsPrefix = 0xC0
-[18:21:03.3513156] UWorld::ViewLocationsRenderedLastFrame = 0xF8
-[18:21:03.3513761] UWorld::UEP_TotalSize = 0x798
-[18:21:03.3514652] UWorld::CleanupWorldTag = 0x61C
-[18:21:03.3515709] UWorld::bInTick = 0x10B
-[18:21:03.3525294] UWorld::StreamingVolumeUpdateDelay = 0x55C
-[18:21:03.3526584] UWorld::bIsLevelStreamingFrozen = 0x10B
-[18:21:03.3527429] UWorld::bTriggerPostLoadMap = 0x10B
-[18:21:03.3528597] UWorld::TimeSeconds = 0x5A0
-[18:21:03.3529431] UWorld::bIsBuilt = 0x10B
-[18:21:03.3530173] UWorld::AuthorityGameMode = 0x118
-[18:21:03.3530643] UWorld::bTickNewlySpawned = 0x10B
-[18:21:03.3531182] UWorld::bPostTickComponentUpdate = 0x10B
-[18:21:03.3531884] UWorld::bShouldSimulatePhysics = 0x10C
-[18:21:03.3532710] UWorld::bIsWorldInitialized = 0x10B
-[18:21:03.3533474] UWorld::bDoDelayedUpdateCullDistanceVolumes = 0x10C
-[18:21:03.3534221] UWorld::bIsRunningConstructionScript = 0x10C
-[18:21:03.3534998] UWorld::bRequestedBlockOnAsyncLoading = 0x10C
-[18:21:03.3536093] UWorld::bDropDetail = 0x10C
-[18:21:03.3537317] UWorld::PlayerNum = 0x558
-[18:21:03.3538179] UWorld::bIsDefaultLevel = 0x10C
-[18:21:03.3538864] UWorld::bActorsInitialized = 0x10C
-[18:21:03.3539579] UWorld::bBegunPlay = 0x10D
-[18:21:03.3540413] UWorld::bIsCameraMoveableWhenPaused = 0x10E
-[18:21:03.3541234] UWorld::bMatchStarted = 0x10D
-[18:21:03.3542544] UWorld::DeltaTimeSeconds = 0x5B0
-[18:21:03.3543422] UWorld::bPlayersOnly = 0x10D
-[18:21:03.3544823] UWorld::bStartup = 0x10D
-[18:21:03.3546342] UWorld::bAreConstraintsDirty = 0x10E
-[18:21:03.3547234] UWorld::bIsTearingDown = 0x10D
-[18:21:03.3548056] UWorld::bKismetScriptError = 0x10D
-[18:21:03.3549357] UWorld::bDebugPauseExecution = 0x10D
-[18:21:03.3550076] UWorld::ActiveLevelCollectionIndex = 0x158
-[18:21:03.3551167] UWorld::bAllowAudioPlayback = 0x10E
-[18:21:03.3552394] UWorld::bRequiresHitProxies = 0x10E
-[18:21:03.3553092] UWorld::bShouldTick = 0x10E
-[18:21:03.3553663] UWorld::bStreamingDataDirty = 0x10E
-[18:21:03.3554550] UWorld::bShouldForceUnloadStreamingLevels = 0x10E
-[18:21:03.3555863] UWorld::bShouldForceVisibleStreamingLevels = 0x10E
-[18:21:03.3556750] UWorld::NextURL = 0x5F0
-[18:21:03.3558136] UWorld::RealTimeSeconds = 0x5A8
-[18:21:03.3559294] UWorld::bMaterialParameterCollectionInstanceNeedsDeferredUpdate = 0x10F
-[18:21:03.3560733] UWorld::BuildStreamingDataTimer = 0x3D0
-[18:21:03.3561843] UWorld::URL = 0x480
-[18:21:03.3562938] UWorld::LastTimeUnbuiltLightingWasEncountered = 0x598
-[18:21:03.3564486] UWorld::UnpausedTimeSeconds = 0x5A4
-[18:21:03.3566008] UWorld::CommittedPersistentLevelName = 0x610
-[18:21:03.3567281] UWorld::AudioTimeSeconds = 0x5AC
-[18:21:03.3570663] UWorld::PauseDelay = 0x5B4
-[18:21:03.3571841] UWorld::OriginOffsetThisFrame = 0x5D0
-[18:21:03.3573078] UWorld::NextSwitchCountdown = 0x5DC
-[18:21:03.3574165] UWorld::NumStreamingLevelsBeingLoaded = 0x5EA
-[18:21:03.3575432] UWorld::PreparingLevelNames = 0x600
-[18:21:03.3576501] UWorld::bMarkedObjectsPendingKill = 0x618
-[18:21:03.3577469] UDataTable::RowStruct = 0x28
-[18:21:03.3578593] UDataTable::RowMap = 0x30
-[18:21:03.3579539] UDataTable::bStripFromClientBuilds = 0x80
-[18:21:03.3580441] UDataTable::bIgnoreExtraFields = 0x80
-[18:21:03.3581497] UDataTable::bIgnoreMissingFields = 0x80
-[18:21:03.3582280] UDataTable::UEP_TotalSize = 0xB0
-[18:21:03.3582888] UDataTable::ImportKeyField = 0x88
-[18:21:03.3583361] FUObjectItem::Object = 0x0
-[18:21:03.3584131] FUObjectItem::Flags = 0x8
-[18:21:03.3585005] FUObjectItem::ClusterRootIndex = 0xC
-[18:21:03.3585924] FUObjectItem::SerialNumber = 0x10
-[18:21:03.3586489] FUObjectItem::UEP_TotalSize = 0x18
-[18:21:03.3587193] FUObjectArray::ObjFirstGCIndex = 0x0
-[18:21:03.3588302] FUObjectArray::ObjLastNonGCIndex = 0x4
-[18:21:03.3589378] FUObjectArray::MaxObjectsNotConsideredByGC = 0x8
-[18:21:03.3590156] FUObjectArray::ObjObjects = 0x10
-[18:21:03.3590627] FUObjectArray::UObjectCreateListeners = 0x68
-[18:21:03.3591643] FUObjectArray::OpenForDisregardForGC = 0xC
-[18:21:03.3592585] FUObjectArray::UObjectDeleteListeners = 0x78
-[18:21:03.3593834] FUObjectArray::ObjAvailableList = 0x58
-[18:21:03.3594736] FUObjectArray::MasterSerialNumber = 0xB0
-[18:21:03.3595540] FUObjectArray::UEP_TotalSize = 0xB8
-[18:21:03.3596156] TUObjectArray::NumChunks = 0x1C
-[18:21:03.3597142] TUObjectArray::Objects = 0x0
-[18:21:03.3598168] TUObjectArray::UEP_TotalSize = 0x20
-[18:21:03.3599107] TUObjectArray::PreAllocatedObjects = 0x8
-[18:21:03.3599731] TUObjectArray::MaxElements = 0x10
-[18:21:03.3600303] TUObjectArray::NumElements = 0x14
-[18:21:03.3602369] TUObjectArray::MaxChunks = 0x18
-[18:21:03.3603127] 
+[18:26:13.4592671] UObjectBase::NamePrivate = 0x18
+[18:26:13.4593678] UObjectBase::ObjectFlags = 0x8
+[18:26:13.4594387] UObjectBase::ClassPrivate = 0x10
+[18:26:13.4595475] UObjectBase::InternalIndex_Private = 0xC
+[18:26:13.4596486] UObjectBase::OuterPrivate = 0x20
+[18:26:13.4597448] UObjectBase::UEP_TotalSize = 0x28
+[18:26:13.4598488] UScriptStruct::ICppStructOps::Size = 0x8
+[18:26:13.4599563] UScriptStruct::ICppStructOps::Alignment = 0xC
+[18:26:13.4600533] UScriptStruct::ICppStructOps::UEP_TotalSize = 0x10
+[18:26:13.4601220] UStruct::SuperStruct = 0x40
+[18:26:13.4602239] UStruct::ChildProperties = 0x50
+[18:26:13.4603185] UStruct::Children = 0x48
+[18:26:13.4604211] UStruct::PropertiesSize = 0x58
+[18:26:13.4605370] UStruct::UnresolvedScriptProperties = 0xA0
+[18:26:13.4606353] UStruct::MinAlignment = 0x5C
+[18:26:13.4607899] UStruct::PropertyLink = 0x70
+[18:26:13.4609290] UStruct::Script = 0x60
+[18:26:13.4612052] UStruct::RefLink = 0x78
+[18:26:13.4613109] UStruct::DestructorLink = 0x80
+[18:26:13.4614883] UStruct::PostConstructLink = 0x88
+[18:26:13.4615824] UStruct::ScriptAndPropertyObjectReferences = 0x90
+[18:26:13.4616402] UStruct::UEP_TotalSize = 0xB0
+[18:26:13.4617598] UScriptStruct::UEP_TotalSize = 0xC0
+[18:26:13.4618606] UScriptStruct::CppStructOps = 0xB8
+[18:26:13.4619545] UScriptStruct::StructFlags = 0xB0
+[18:26:13.4620282] UScriptStruct::bPrepareCppStructOpsCompleted = 0xB4
+[18:26:13.4620860] UClass::ClassAddReferencedObjects = 0xC0
+[18:26:13.4621400] UClass::ClassConstructor = 0xB0
+[18:26:13.4622411] UClass::ClassVTableHelperCtorCaller = 0xB8
+[18:26:13.4623388] UClass::ClassUnique = 0xC8
+[18:26:13.4624593] UClass::ClassWithin = 0xD8
+[18:26:13.4625425] UClass::ClassConfigName = 0xE8
+[18:26:13.4626363] UClass::bCooked = 0xC8
+[18:26:13.4627203] UClass::ClassFlags = 0xCC
+[18:26:13.4628239] UClass::ClassCastFlags = 0xD0
+[18:26:13.4629282] UClass::ClassGeneratedBy = 0xE0
+[18:26:13.4629817] UClass::NetFields = 0x100
+[18:26:13.4630801] UClass::ReferenceTokenStream = 0x1E8
+[18:26:13.4631716] UClass::FirstOwnedClassRep = 0x110
+[18:26:13.4632433] UClass::ClassDefaultObject = 0x118
+[18:26:13.4633371] UClass::SparseClassData = 0x120
+[18:26:13.4633963] UClass::SparseClassDataStruct = 0x128
+[18:26:13.4634681] UClass::FuncMap = 0x130
+[18:26:13.4635451] UClass::SuperFuncMap = 0x180
+[18:26:13.4636089] UClass::Interfaces = 0x1D8
+[18:26:13.4637373] UClass::NativeFunctionLookupTable = 0x220
+[18:26:13.4638365] UClass::UEP_TotalSize = 0x230
+[18:26:13.4638837] UEnum::CppType = 0x30
+[18:26:13.4639592] UEnum::EnumFlags_Internal = 0x54
+[18:26:13.4640486] UEnum::Names = 0x40
+[18:26:13.4641074] UEnum::CppForm = 0x50
+[18:26:13.4641681] UEnum::EnumDisplayNameFn = 0x58
+[18:26:13.4642202] UEnum::UEP_TotalSize = 0x60
+[18:26:13.4642844] UFunction::FunctionFlags = 0xB0
+[18:26:13.4644426] UFunction::NumParms = 0xB4
+[18:26:13.4645477] UFunction::ParmsSize = 0xB6
+[18:26:13.4646047] UFunction::FirstPropertyToInit = 0xC0
+[18:26:13.4646644] UFunction::RPCId = 0xBA
+[18:26:13.4647415] UFunction::ReturnValueOffset = 0xB8
+[18:26:13.4648140] UFunction::RPCResponseId = 0xBC
+[18:26:13.4649111] UFunction::EventGraphFunction = 0xC8
+[18:26:13.4650082] UFunction::EventGraphCallOffset = 0xD0
+[18:26:13.4651378] UFunction::Func = 0xD8
+[18:26:13.4652727] UFunction::UEP_TotalSize = 0xE0
+[18:26:13.4655301] UField::Next = 0x28
+[18:26:13.4656230] UField::UEP_TotalSize = 0x30
+[18:26:13.4657024] FField::ClassPrivate = 0x8
+[18:26:13.4658581] FField::Owner = 0x10
+[18:26:13.4659483] FField::Next = 0x20
+[18:26:13.4660936] FField::FlagsPrivate = 0x30
+[18:26:13.4661809] FField::NamePrivate = 0x28
+[18:26:13.4662354] FField::UEP_TotalSize = 0x38
+[18:26:13.4663234] FProperty::RepIndex = 0x48
+[18:26:13.4664113] FProperty::ArrayDim = 0x38
+[18:26:13.4664930] FProperty::ElementSize = 0x3C
+[18:26:13.4666400] FProperty::PropertyLinkNext = 0x58
+[18:26:13.4667358] FProperty::PropertyFlags = 0x40
+[18:26:13.4668780] FProperty::Offset_Internal = 0x4C
+[18:26:13.4670098] FProperty::RepNotifyFunc = 0x50
+[18:26:13.4671509] FProperty::NextRef = 0x60
+[18:26:13.4672581] FProperty::DestructorLinkNext = 0x68
+[18:26:13.4674211] FProperty::PostConstructLinkNext = 0x70
+[18:26:13.4676727] FProperty::UEP_TotalSize = 0x78
+[18:26:13.4680848] FNumericProperty::RepIndex = 0x48
+[18:26:13.4682262] FNumericProperty::ArrayDim = 0x38
+[18:26:13.4684344] FNumericProperty::ElementSize = 0x3C
+[18:26:13.4695890] FNumericProperty::PropertyLinkNext = 0x58
+[18:26:13.4697037] FNumericProperty::PropertyFlags = 0x40
+[18:26:13.4697965] FNumericProperty::Offset_Internal = 0x4C
+[18:26:13.4699275] FNumericProperty::RepNotifyFunc = 0x50
+[18:26:13.4700348] FNumericProperty::NextRef = 0x60
+[18:26:13.4701822] FNumericProperty::DestructorLinkNext = 0x68
+[18:26:13.4703134] FNumericProperty::PostConstructLinkNext = 0x70
+[18:26:13.4704074] FNumericProperty::UEP_TotalSize = 0x78
+[18:26:13.4705285] FObjectPropertyBase::PropertyClass = 0x78
+[18:26:13.4706860] FObjectPropertyBase::UEP_TotalSize = 0x80
+[18:26:13.4708319] FStructProperty::Struct = 0x78
+[18:26:13.4709066] FStructProperty::UEP_TotalSize = 0x80
+[18:26:13.4709775] FArrayProperty::ArrayFlags = 0x80
+[18:26:13.4710837] FArrayProperty::Inner = 0x78
+[18:26:13.4711593] FArrayProperty::UEP_TotalSize = 0x88
+[18:26:13.4712670] FMapProperty::KeyProp = 0x78
+[18:26:13.4713588] FMapProperty::MapLayout = 0x88
+[18:26:13.4714596] FMapProperty::ValueProp = 0x80
+[18:26:13.4715446] FMapProperty::MapFlags = 0xA0
+[18:26:13.4716327] FMapProperty::UEP_TotalSize = 0xA8
+[18:26:13.4717350] FSetProperty::ElementProp = 0x78
+[18:26:13.4718307] FSetProperty::UEP_TotalSize = 0x98
+[18:26:13.4719357] FSetProperty::SetLayout = 0x80
+[18:26:13.4720348] FBoolProperty::ByteOffset = 0x79
+[18:26:13.4721699] FBoolProperty::FieldSize = 0x78
+[18:26:13.4722481] FBoolProperty::FieldMask = 0x7B
+[18:26:13.4723850] FBoolProperty::ByteMask = 0x7A
+[18:26:13.4724928] FBoolProperty::UEP_TotalSize = 0x80
+[18:26:13.4725765] FByteProperty::Enum = 0x78
+[18:26:13.4727567] FByteProperty::UEP_TotalSize = 0x80
+[18:26:13.4728661] FEnumProperty::UEP_TotalSize = 0x88
+[18:26:13.4729876] FEnumProperty::UnderlyingProp = 0x78
+[18:26:13.4731562] FEnumProperty::Enum = 0x80
+[18:26:13.4732869] FClassProperty::MetaClass = 0x80
+[18:26:13.4734486] FClassProperty::UEP_TotalSize = 0x88
+[18:26:13.4736032] FSoftClassProperty::MetaClass = 0x80
+[18:26:13.4740079] FSoftClassProperty::UEP_TotalSize = 0x88
+[18:26:13.4741100] FDelegateProperty::SignatureFunction = 0x78
+[18:26:13.4742848] FDelegateProperty::UEP_TotalSize = 0x80
+[18:26:13.4743999] FMulticastDelegateProperty::SignatureFunction = 0x78
+[18:26:13.4744852] FMulticastDelegateProperty::UEP_TotalSize = 0x80
+[18:26:13.4745805] FInterfaceProperty::InterfaceClass = 0x78
+[18:26:13.4747197] FInterfaceProperty::UEP_TotalSize = 0x80
+[18:26:13.4748118] FFieldPathProperty::PropertyClass = 0x78
+[18:26:13.4749406] FFieldPathProperty::UEP_TotalSize = 0x80
+[18:26:13.4750393] FWorldContext::ThisCurrentWorld = 0x280
+[18:26:13.4751196] FWorldContext::ExternalReferences = 0x270
+[18:26:13.4752895] FWorldContext::LastRemoteURL = 0x138
+[18:26:13.4754289] FWorldContext::ContextHandle = 0xB0
+[18:26:13.4755471] FWorldContext::PendingMapChangeFailureDescription = 0x1D8
+[18:26:13.4756385] FWorldContext::TravelURL = 0xB8
+[18:26:13.4757511] FWorldContext::TravelType = 0xC8
+[18:26:13.4758143] FWorldContext::LastURL = 0xD0
+[18:26:13.4759224] FWorldContext::LevelsToLoadForPendingMapChange = 0x1B8
+[18:26:13.4760355] FWorldContext::bShouldCommitPendingMapChange = 0x1E8
+[18:26:13.4761662] FWorldContext::GameViewport = 0x210
+[18:26:13.4763230] FWorldContext::PIEInstance = 0x230
+[18:26:13.4764037] FWorldContext::PIEFixedTickSeconds = 0x268
+[18:26:13.4765081] FWorldContext::PIEPrefix = 0x238
+[18:26:13.4766063] FWorldContext::RunAsDedicated = 0x24C
+[18:26:13.4767582] FWorldContext::bWaitingOnOnlineSubsystem = 0x24D
+[18:26:13.4768450] FWorldContext::AudioDeviceID = 0x250
+[18:26:13.4769116] FWorldContext::CustomDescription = 0x258
+[18:26:13.4770506] FWorldContext::PIEAccumulatedTickSeconds = 0x26C
+[18:26:13.4771543] FWorldContext::UEP_TotalSize = 0x288
+[18:26:13.4772517] FOutputDevice::bSuppressEventTag = 0x8
+[18:26:13.4774659] FOutputDevice::bAutoEmitLineTerminator = 0x9
+[18:26:13.4775788] FOutputDevice::UEP_TotalSize = 0x10
+[18:26:13.4776824] FArchiveState::ArIsTextFormat = 0x28
+[18:26:13.4778344] FArchiveState::ArIsLoading = 0x28
+[18:26:13.4779334] FArchiveState::ArPortFlags = 0x30
+[18:26:13.4780129] FArchiveState::ArIsTransacting = 0x28
+[18:26:13.4781353] FArchiveState::ArIsSaving = 0x28
+[18:26:13.4782354] FArchiveState::ArForceUnicode = 0x28
+[18:26:13.4783973] FArchiveState::ArIsModifyingWeakAndStrongReferences = 0x2A
+[18:26:13.4785053] FArchiveState::ArUseUnversionedPropertySerialization = 0x28
+[18:26:13.4785930] FArchiveState::ArWantBinaryPropertySerialization = 0x28
+[18:26:13.4786979] FArchiveState::ArIsObjectReferenceCollector = 0x2A
+[18:26:13.4788015] FArchiveState::ArIsPersistent = 0x28
+[18:26:13.4789396] FArchiveState::ArForceByteSwapping = 0x29
+[18:26:13.4790404] FArchiveState::ArIsError = 0x29
+[18:26:13.4791284] FArchiveState::ArIsCriticalError = 0x29
+[18:26:13.4792311] FArchiveState::ArCustomPropertyList = 0x68
+[18:26:13.4793189] FArchiveState::ArContainsCode = 0x29
+[18:26:13.4794375] FArchiveState::ArIsNetArchive = 0x2B
+[18:26:13.4795034] FArchiveState::ArContainsMap = 0x29
+[18:26:13.4796342] FArchiveState::ArRequiresLocalizationGather = 0x29
+[18:26:13.4797493] FArchiveState::ArIgnoreArchetypeRef = 0x29
+[18:26:13.4798502] FArchiveState::ArNoDelta = 0x29
+[18:26:13.4799508] FArchiveState::ArNoIntraPropertyDelta = 0x2A
+[18:26:13.4800750] FArchiveState::ArIgnoreOuterRef = 0x2A
+[18:26:13.4802515] FArchiveState::ArIgnoreClassGeneratedByRef = 0x2A
+[18:26:13.4803912] FArchiveState::ArIgnoreClassRef = 0x2A
+[18:26:13.4805634] FArchiveState::ArAllowLazyLoading = 0x2A
+[18:26:13.4810220] FArchiveState::NextProxy = 0x90
+[18:26:13.4811188] FArchiveState::ArIsCountingMemory = 0x2A
+[18:26:13.4812191] FArchiveState::bCustomVersionsAreReset = 0x88
+[18:26:13.4813250] FArchiveState::ArEngineNetVer = 0x54
+[18:26:13.4813968] FArchiveState::ArShouldSkipBulkData = 0x2B
+[18:26:13.4814817] FArchiveState::ArIsFilterEditorOnly = 0x2B
+[18:26:13.4815841] FArchiveState::ArIsSaveGame = 0x2B
+[18:26:13.4816953] FArchiveState::ArUseCustomPropertyList = 0x2B
+[18:26:13.4818662] FArchiveState::UEP_TotalSize = 0x98
+[18:26:13.4819654] FArchiveState::ArSerializingDefaults = 0x2C
+[18:26:13.4821076] FArchiveState::ArMaxSerializeSize = 0x38
+[18:26:13.4821972] FArchiveState::ArUE4Ver = 0x40
+[18:26:13.4822643] FArchiveState::ArLicenseeUE4Ver = 0x44
+[18:26:13.4823411] FArchiveState::ArEngineVer = 0x48
+[18:26:13.4824209] FArchiveState::ArGameNetVer = 0x58
+[18:26:13.4824675] FArchiveState::CustomVersionContainer = 0x60
+[18:26:13.4825088] FArchiveState::CookingTargetPlatform = 0x70
+[18:26:13.4826301] FArchiveState::SerializedProperty = 0x78
+[18:26:13.4827252] AActor::NetUpdateFrequency = 0x108
+[18:26:13.4828463] AActor::PrimaryActorTick = 0x28
+[18:26:13.4829360] AActor::bNetTemporary = 0x58
+[18:26:13.4830615] AActor::ActorHasBegunPlay = 0x5C
+[18:26:13.4831658] AActor::bIsEditorOnlyActor = 0x5A
+[18:26:13.4832849] AActor::bReplayRewindable = 0x59
+[18:26:13.4835588] AActor::bHidden = 0x58
+[18:26:13.4849714] AActor::bReplicateMovement = 0x58
+[18:26:13.4851196] AActor::bAlwaysRelevant = 0x58
+[18:26:13.4852688] AActor::bActorBeginningPlayFromLevelStreaming = 0x5B
+[18:26:13.4853490] AActor::bNetCheckedInitialPhysicsState = 0x5B
+[18:26:13.4855679] AActor::bActorIsBeingConstructed = 0x168
+[18:26:13.4856785] AActor::bNetStartup = 0x58
+[18:26:13.4857787] AActor::bTearOff = 0x58
+[18:26:13.4859238] AActor::bOnlyRelevantToOwner = 0x58
+[18:26:13.4860322] AActor::bForceNetAddressable = 0x58
+[18:26:13.4861717] AActor::InputPriority = 0xF4
+[18:26:13.4863579] AActor::bCanBeInCluster = 0x5B
+[18:26:13.4865252] AActor::bAllowTickBeforeBeginPlay = 0x59
+[18:26:13.4868297] AActor::bExchangedRoles = 0x59
+[18:26:13.4869425] AActor::Children = 0x120
+[18:26:13.4871034] AActor::bNetLoadOnClient = 0x59
+[18:26:13.4872281] AActor::AutoReceiveInput = 0xF3
+[18:26:13.4873201] AActor::bNetUseOwnerRelevancy = 0x59
+[18:26:13.4874392] AActor::Role = 0xF0
+[18:26:13.4875423] AActor::bGenerateOverlapEventsDuringLevelStreaming = 0x5A
+[18:26:13.4877001] AActor::bCollideWhenPlacing = 0x5A
+[18:26:13.4877977] AActor::bRelevantForNetworkReplays = 0x59
+[18:26:13.4879179] AActor::bActorInitialized = 0x5B
+[18:26:13.4880225] AActor::bEnableAutoLODGeneration = 0x5A
+[18:26:13.4881203] AActor::bRelevantForLevelBounds = 0x59
+[18:26:13.4882155] AActor::InputComponent = 0xF8
+[18:26:13.4883095] AActor::bHasFinishedSpawning = 0x5B
+[18:26:13.4883701] AActor::bAutoDestroyWhenFinished = 0x59
+[18:26:13.4884475] AActor::bCanBeDamaged = 0x5A
+[18:26:13.4885138] AActor::SpawnCollisionHandlingMethod = 0xF2
+[18:26:13.4885653] AActor::bIgnoresOriginShifting = 0x5A
+[18:26:13.4886240] AActor::bBlockInput = 0x5A
+[18:26:13.4886753] AActor::bFindCameraComponentWhenViewTarget = 0x5A
+[18:26:13.4887479] AActor::bActorSeamlessTraveled = 0x5B
+[18:26:13.4888301] AActor::bReplicates = 0x5B
+[18:26:13.4889154] AActor::bActorEnableCollision = 0x5C
+[18:26:13.4890128] AActor::bAllowReceiveTickEventOnDedicatedServer = 0x5B
+[18:26:13.4891154] AActor::bTickFunctionsRegistered = 0x5C
+[18:26:13.4892210] AActor::bHasDeferredComponentRegistration = 0x5C
+[18:26:13.4892978] AActor::AttachmentReplication = 0xA0
+[18:26:13.4894051] AActor::bRunningUserConstructionScript = 0x5C
+[18:26:13.4895109] AActor::bActorIsBeingDestroyed = 0x5C
+[18:26:13.4896359] AActor::bActorWantsDestroyDuringBeginPlay = 0x5C
+[18:26:13.4897342] AActor::UpdateOverlapsMethodDuringLevelStreaming = 0x5D
+[18:26:13.4898622] AActor::DefaultUpdateOverlapsMethodDuringLevelStreaming = 0x5E
+[18:26:13.4900071] AActor::RemoteRole = 0x5F
+[18:26:13.4901371] AActor::ReplicatedMovement = 0x60
+[18:26:13.4902987] AActor::InitialLifeSpan = 0x94
+[18:26:13.4903894] AActor::CustomTimeDilation = 0x98
+[18:26:13.4904975] AActor::CreationTime = 0x9C
+[18:26:13.4906065] AActor::Owner = 0xE0
+[18:26:13.4906818] AActor::NetDriverName = 0xE8
+[18:26:13.4908087] AActor::NetDormancy = 0xF1
+[18:26:13.4909990] AActor::NetCullDistanceSquared = 0x100
+[18:26:13.4911062] AActor::NetPriority = 0x110
+[18:26:13.4912065] AActor::NetTag = 0x104
+[18:26:13.4913671] AActor::MinNetUpdateFrequency = 0x10C
+[18:26:13.4914656] AActor::LastRenderTime = 0x114
+[18:26:13.4915793] AActor::RootComponent = 0x130
+[18:26:13.4917399] AActor::ControllingMatineeActors = 0x138
+[18:26:13.4919287] AActor::TimerHandle_LifeSpanExpired = 0x148
+[18:26:13.4921117] AActor::Layers = 0x150
+[18:26:13.4925853] AActor::ParentComponent = 0x160
+[18:26:13.4926865] AActor::Tags = 0x170
+[18:26:13.4928276] AActor::OnTakeAnyDamage = 0x180
+[18:26:13.4929109] AActor::OnTakePointDamage = 0x181
+[18:26:13.4929651] AActor::OnTakeRadialDamage = 0x182
+[18:26:13.4930976] AActor::OnActorBeginOverlap = 0x183
+[18:26:13.4931849] AActor::OnActorEndOverlap = 0x184
+[18:26:13.4932502] AActor::OnBeginCursorOver = 0x185
+[18:26:13.4933832] AActor::OnEndCursorOver = 0x186
+[18:26:13.4934637] AActor::OnClicked = 0x187
+[18:26:13.4935430] AActor::OnReleased = 0x188
+[18:26:13.4936976] AActor::OnInputTouchBegin = 0x189
+[18:26:13.4938028] AActor::OnInputTouchEnd = 0x18A
+[18:26:13.4939212] AActor::OnInputTouchEnter = 0x18B
+[18:26:13.4939853] AActor::OnInputTouchLeave = 0x18C
+[18:26:13.4940555] AActor::OnActorHit = 0x18D
+[18:26:13.4941397] AActor::OnDestroyed = 0x18E
+[18:26:13.4942312] AActor::OnEndPlay = 0x18F
+[18:26:13.4942998] AActor::DetachFence = 0x210
+[18:26:13.4943933] AActor::UEP_TotalSize = 0x220
+[18:26:13.4944843] AGameModeBase::OptionsString = 0x220
+[18:26:13.4945692] AGameModeBase::ServerStatReplicator = 0x288
+[18:26:13.4946161] AGameModeBase::GameSessionClass = 0x230
+[18:26:13.4947389] AGameModeBase::PlayerStateClass = 0x248
+[18:26:13.4948344] AGameModeBase::HUDClass = 0x250
+[18:26:13.4949696] AGameModeBase::SpectatorClass = 0x260
+[18:26:13.4950449] AGameModeBase::GameSession = 0x278
+[18:26:13.4951281] AGameModeBase::ServerStatReplicatorClass = 0x270
+[18:26:13.4952131] AGameModeBase::DefaultPlayerName = 0x290
+[18:26:13.4952835] AGameModeBase::bUseSeamlessTravel = 0x2A8
+[18:26:13.4953792] AGameModeBase::bStartPlayersAsSpectators = 0x2A8
+[18:26:13.4955151] AGameModeBase::bPauseable = 0x2A8
+[18:26:13.4955992] AGameModeBase::UEP_TotalSize = 0x2C0
+[18:26:13.4956662] AGameMode::NumBots = 0x2D4
+[18:26:13.4958024] AGameMode::MatchState = 0x2C0
+[18:26:13.4958995] AGameMode::NumSpectators = 0x2CC
+[18:26:13.4960453] AGameMode::NumPlayers = 0x2D0
+[18:26:13.4961342] AGameMode::bDelayedStart = 0x2C8
+[18:26:13.4961922] AGameMode::MinRespawnDelay = 0x2D8
+[18:26:13.4963399] AGameMode::EngineMessageClass = 0x2E0
+[18:26:13.4964376] AGameMode::NumTravellingPlayers = 0x2DC
+[18:26:13.4965355] AGameMode::InactivePlayerArray = 0x2E8
+[18:26:13.4966483] AGameMode::InactivePlayerStateLifeSpan = 0x2F8
+[18:26:13.4967390] AGameMode::MaxInactivePlayers = 0x2FC
+[18:26:13.4968940] AGameMode::bHandleDedicatedServerReplays = 0x300
+[18:26:13.4969820] AGameMode::UEP_TotalSize = 0x308
+[18:26:13.4970786] UEngine::NamePrivate = 0x18
+[18:26:13.4972073] UEngine::ObjectFlags = 0x8
+[18:26:13.4973395] UEngine::ClassPrivate = 0x10
+[18:26:13.4974270] UEngine::InternalIndex_Private = 0xC
+[18:26:13.4975409] UEngine::OuterPrivate = 0x20
+[18:26:13.4976238] UEngine::UEP_TotalSize = 0x28
+[18:26:13.4977186] UGameViewportClient::ViewportConsole = 0x40
+[18:26:13.4978082] UGameViewportClient::SplitscreenInfo = 0x58
+[18:26:13.4978840] UGameViewportClient::HardwareCursorCache = 0x140
+[18:26:13.4979525] UGameViewportClient::DebugProperties = 0x48
+[18:26:13.4979947] UGameViewportClient::World = 0x78
+[18:26:13.4980799] UGameViewportClient::ActiveSplitscreenType = 0x70
+[18:26:13.4981611] UGameViewportClient::ViewportOverlayWidget = 0x108
+[18:26:13.4982089] UGameViewportClient::bHasAudioFocus = 0xF4
+[18:26:13.4982735] UGameViewportClient::MaxSplitscreenPlayers = 0x68
+[18:26:13.4983139] UGameViewportClient::bDisableWorldRendering = 0x6C
+[18:26:13.4997048] UGameViewportClient::bIsPlayInEditorViewport = 0x6C
+[18:26:13.4998055] UGameViewportClient::bShowTitleSafeZone = 0x6C
+[18:26:13.4999264] UGameViewportClient::bSuppressTransitionMessage = 0x88
+[18:26:13.5000338] UGameViewportClient::ViewModeIndex = 0xB0
+[18:26:13.5000900] UGameViewportClient::EngineShowFlags = 0xB8
+[18:26:13.5002095] UGameViewportClient::Viewport = 0xE0
+[18:26:13.5003055] UGameViewportClient::MouseLockMode = 0x35C
+[18:26:13.5003807] UGameViewportClient::ViewportFrame = 0xE8
+[18:26:13.5005126] UGameViewportClient::AudioDeviceHandle = 0xF0
+[18:26:13.5007072] UGameViewportClient::bDisableSplitScreenOverride = 0x358
+[18:26:13.5008008] UGameViewportClient::Window = 0xF8
+[18:26:13.5009034] UGameViewportClient::GameLayerManagerPtr = 0x118
+[18:26:13.5009937] UGameViewportClient::UEP_TotalSize = 0x360
+[18:26:13.5011264] UGameViewportClient::CurrentBufferVisualizationMode = 0x128
+[18:26:13.5012254] UGameViewportClient::HighResScreenshotDialog = 0x130
+[18:26:13.5012841] UGameViewportClient::HardwareCursors = 0x190
+[18:26:13.5013987] UGameViewportClient::CursorWidgets = 0x1E0
+[18:26:13.5014837] UGameViewportClient::bUseSoftwareCursorWidgets = 0x230
+[18:26:13.5016169] UGameViewportClient::StatUnitData = 0x348
+[18:26:13.5017067] UGameViewportClient::StatHitchesData = 0x350
+[18:26:13.5018030] UGameViewportClient::bIgnoreInput = 0x359
+[18:26:13.5018960] UGameViewportClient::MouseCaptureMode = 0x35A
+[18:26:13.5020002] UGameViewportClient::bHideCursorDuringCapture = 0x35B
+[18:26:13.5020778] UGameViewportClient::bIsMouseOverClient = 0x35D
+[18:26:13.5021731] UPlayer::CurrentNetSpeed = 0x38
+[18:26:13.5022638] UPlayer::UEP_TotalSize = 0x48
+[18:26:13.5023675] UPlayer::ConfiguredLanSpeed = 0x40
+[18:26:13.5024565] UPlayer::ConfiguredInternetSpeed = 0x3C
+[18:26:13.5025494] ULocalPlayer::ControllerId = 0xB8
+[18:26:13.5026215] ULocalPlayer::CachedUniqueNetId = 0x48
+[18:26:13.5027087] ULocalPlayer::Size = 0x80
+[18:26:13.5028109] ULocalPlayer::ViewportClient = 0x70
+[18:26:13.5028960] ULocalPlayer::Origin = 0x78
+[18:26:13.5029488] ULocalPlayer::LastViewLocation = 0x88
+[18:26:13.5030348] ULocalPlayer::AspectRatioAxisConstraint = 0x94
+[18:26:13.5031130] ULocalPlayer::bSentSplitJoin = 0xA0
+[18:26:13.5032357] ULocalPlayer::SlateOperations = 0x1A0
+[18:26:13.5033185] ULocalPlayer::UEP_TotalSize = 0x258
+[18:26:13.5033905] UWorld::PerModuleDataObjects = 0x78
+[18:26:13.5034918] UWorld::ExtraReferencedObjects = 0x68
+[18:26:13.5035921] UWorld::bPlayersOnlyPending = 0x10D
+[18:26:13.5036929] UWorld::bWorldWasLoadedThisTick = 0x10B
+[18:26:13.5038434] UWorld::bAggressiveLOD = 0x10C
+[18:26:13.5039337] UWorld::StreamingLevelsPrefix = 0xC0
+[18:26:13.5040543] UWorld::ViewLocationsRenderedLastFrame = 0xF8
+[18:26:13.5041563] UWorld::UEP_TotalSize = 0x798
+[18:26:13.5042651] UWorld::CleanupWorldTag = 0x61C
+[18:26:13.5043438] UWorld::bInTick = 0x10B
+[18:26:13.5044432] UWorld::StreamingVolumeUpdateDelay = 0x55C
+[18:26:13.5045135] UWorld::bIsLevelStreamingFrozen = 0x10B
+[18:26:13.5046036] UWorld::bTriggerPostLoadMap = 0x10B
+[18:26:13.5046936] UWorld::TimeSeconds = 0x5A0
+[18:26:13.5047480] UWorld::bIsBuilt = 0x10B
+[18:26:13.5048593] UWorld::AuthorityGameMode = 0x118
+[18:26:13.5049482] UWorld::bTickNewlySpawned = 0x10B
+[18:26:13.5050038] UWorld::bPostTickComponentUpdate = 0x10B
+[18:26:13.5050722] UWorld::bShouldSimulatePhysics = 0x10C
+[18:26:13.5051736] UWorld::bIsWorldInitialized = 0x10B
+[18:26:13.5052418] UWorld::bDoDelayedUpdateCullDistanceVolumes = 0x10C
+[18:26:13.5053265] UWorld::bIsRunningConstructionScript = 0x10C
+[18:26:13.5054137] UWorld::bRequestedBlockOnAsyncLoading = 0x10C
+[18:26:13.5054685] UWorld::bDropDetail = 0x10C
+[18:26:13.5055436] UWorld::PlayerNum = 0x558
+[18:26:13.5055938] UWorld::bIsDefaultLevel = 0x10C
+[18:26:13.5056615] UWorld::bActorsInitialized = 0x10C
+[18:26:13.5057561] UWorld::bBegunPlay = 0x10D
+[18:26:13.5058226] UWorld::bIsCameraMoveableWhenPaused = 0x10E
+[18:26:13.5058854] UWorld::bMatchStarted = 0x10D
+[18:26:13.5059505] UWorld::DeltaTimeSeconds = 0x5B0
+[18:26:13.5060143] UWorld::bPlayersOnly = 0x10D
+[18:26:13.5061029] UWorld::bStartup = 0x10D
+[18:26:13.5061593] UWorld::bAreConstraintsDirty = 0x10E
+[18:26:13.5062294] UWorld::bIsTearingDown = 0x10D
+[18:26:13.5062785] UWorld::bKismetScriptError = 0x10D
+[18:26:13.5063289] UWorld::bDebugPauseExecution = 0x10D
+[18:26:13.5063874] UWorld::ActiveLevelCollectionIndex = 0x158
+[18:26:13.5064579] UWorld::bAllowAudioPlayback = 0x10E
+[18:26:13.5065537] UWorld::bRequiresHitProxies = 0x10E
+[18:26:13.5066102] UWorld::bShouldTick = 0x10E
+[18:26:13.5066807] UWorld::bStreamingDataDirty = 0x10E
+[18:26:13.5067451] UWorld::bShouldForceUnloadStreamingLevels = 0x10E
+[18:26:13.5068352] UWorld::bShouldForceVisibleStreamingLevels = 0x10E
+[18:26:13.5068877] UWorld::NextURL = 0x5F0
+[18:26:13.5069488] UWorld::RealTimeSeconds = 0x5A8
+[18:26:13.5070306] UWorld::bMaterialParameterCollectionInstanceNeedsDeferredUpdate = 0x10F
+[18:26:13.5070943] UWorld::BuildStreamingDataTimer = 0x3D0
+[18:26:13.5071472] UWorld::URL = 0x480
+[18:26:13.5072210] UWorld::LastTimeUnbuiltLightingWasEncountered = 0x598
+[18:26:13.5073105] UWorld::UnpausedTimeSeconds = 0x5A4
+[18:26:13.5073589] UWorld::CommittedPersistentLevelName = 0x610
+[18:26:13.5074003] UWorld::AudioTimeSeconds = 0x5AC
+[18:26:13.5074411] UWorld::PauseDelay = 0x5B4
+[18:26:13.5074813] UWorld::OriginOffsetThisFrame = 0x5D0
+[18:26:13.5075216] UWorld::NextSwitchCountdown = 0x5DC
+[18:26:13.5075692] UWorld::NumStreamingLevelsBeingLoaded = 0x5EA
+[18:26:13.5076638] UWorld::PreparingLevelNames = 0x600
+[18:26:13.5077557] UWorld::bMarkedObjectsPendingKill = 0x618
+[18:26:13.5078184] UDataTable::RowStruct = 0x28
+[18:26:13.5078945] UDataTable::RowMap = 0x30
+[18:26:13.5079603] UDataTable::bStripFromClientBuilds = 0x80
+[18:26:13.5080178] UDataTable::bIgnoreExtraFields = 0x80
+[18:26:13.5080651] UDataTable::bIgnoreMissingFields = 0x80
+[18:26:13.5081253] UDataTable::UEP_TotalSize = 0xB0
+[18:26:13.5081955] UDataTable::ImportKeyField = 0x88
+[18:26:13.5082936] FUObjectItem::Object = 0x0
+[18:26:13.5083831] FUObjectItem::Flags = 0x8
+[18:26:13.5084748] FUObjectItem::ClusterRootIndex = 0xC
+[18:26:13.5085398] FUObjectItem::SerialNumber = 0x10
+[18:26:13.5085890] FUObjectItem::UEP_TotalSize = 0x18
+[18:26:13.5086384] FUObjectArray::ObjFirstGCIndex = 0x0
+[18:26:13.5086860] FUObjectArray::ObjLastNonGCIndex = 0x4
+[18:26:13.5087527] FUObjectArray::MaxObjectsNotConsideredByGC = 0x8
+[18:26:13.5088031] FUObjectArray::ObjObjects = 0x10
+[18:26:13.5088533] FUObjectArray::UObjectCreateListeners = 0x68
+[18:26:13.5089023] FUObjectArray::OpenForDisregardForGC = 0xC
+[18:26:13.5089516] FUObjectArray::UObjectDeleteListeners = 0x78
+[18:26:13.5090012] FUObjectArray::ObjAvailableList = 0x58
+[18:26:13.5090656] FUObjectArray::MasterSerialNumber = 0xB0
+[18:26:13.5091561] FUObjectArray::UEP_TotalSize = 0xB8
+[18:26:13.5092323] TUObjectArray::NumChunks = 0x1C
+[18:26:13.5093324] TUObjectArray::Objects = 0x0
+[18:26:13.5094289] TUObjectArray::UEP_TotalSize = 0x20
+[18:26:13.5095328] TUObjectArray::PreAllocatedObjects = 0x8
+[18:26:13.5096297] TUObjectArray::MaxElements = 0x10
+[18:26:13.5096847] TUObjectArray::NumElements = 0x14
+[18:26:13.5097466] TUObjectArray::MaxChunks = 0x18
+[18:26:13.5098031] 
 ##### MEMBER OFFSETS END (Coalesced) #####
-[18:21:03.3604475] [UE4SS.EngineTick.HashTableSelfTest] Added posthook with Id '0X20000000000002'!
-[18:21:03.3605728] Unreal Engine modules (non-modular):
-[18:21:03.3607542] MainExe @ 0x7ff62ba40000 size=0x7968000
-[18:21:03.3608538] m_shared_functions: 0x1f1134946f0
-[18:21:03.3614158] Input source set to: Win32Async
-[18:21:03.3630498] [UE4SS.LoadMap.LuaModImpl] Added prehook with Id '0X2040000000000001'!
-[18:21:03.3631541] [UE4SS.LoadMap.LuaModImpl] Added posthook with Id '0X40000000000002'!
-[18:21:03.3642617] [UE4SS.InitGameState.LuaModImpl] Added prehook with Id '0X2010000000000001'!
-[18:21:03.3643277] [UE4SS.InitGameState.LuaModImpl] Added posthook with Id '0X10000000000002'!
-[18:21:03.3654033] [UE4SS.BeginPlay.LuaModImpl] Added prehook with Id '0X2008000000000001'!
-[18:21:03.3655151] [UE4SS.BeginPlay.LuaModImpl] Added posthook with Id '0X8000000000002'!
-[18:21:03.3664528] [UE4SS.EndPlay.LuaModImpl] Added prehook with Id '0X2004000000000001'!
-[18:21:03.3665954] [UE4SS.EndPlay.LuaModImpl] Added posthook with Id '0X4000000000002'!
-[18:21:03.3666897] [UnknownMod.StaticConstructObject.PostHook] Added posthook with Id '0X1000000000000002'!
-[18:21:03.3792102] [UnknownMod.ULocalPlayerExec.PreHook] Added prehook with Id '0X2000400000000001'!
-[18:21:03.3793524] [UnknownMod.ULocalPlayerExec.PostHook] Added posthook with Id '0X400000000002'!
-[18:21:03.3803285] [UnknownMod.CallFunctionByNameWithArguments.PreHook] Added prehook with Id '0X2000800000000001'!
-[18:21:03.3804388] [UnknownMod.CallFunctionByNameWithArguments.PostHook] Added posthook with Id '0X800000000002'!
-[18:21:03.3813528] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000001'!
-[18:21:03.3814699] [UnknownMod.ProcessConsoleExec.PreHook] Added prehook with Id '0X2400000000000002'!
-[18:21:03.3815264] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000003'!
-[18:21:03.3815694] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000004'!
-[18:21:03.3816609] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000005'!
-[18:21:03.3817498] Enabling custom events
-[18:21:03.3830447] [UE4SS.ProcessLocalScriptFunction.LuaModImplScriptHook] Added posthook with Id '0X80000000000001'!
-[18:21:03.3831765] Starting mods (from mods.txt (E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\Mods\mods.txt) load order)...
-[18:21:03.3834199] Starting Lua mod 'CheatManagerEnablerMod'
-[18:21:03.3843295] [RegisterHook] Registered native hook (1, 2) for Function /Script/Engine.PlayerController:ClientRestart
-[18:21:03.3844371] Starting Lua mod 'ConsoleCommandsMod'
-[18:21:03.3857786] Starting Lua mod 'ConsoleEnablerMod'
-[18:21:03.3865951] [UE4SS.EngineTick.LuaModImpl] Added prehook with Id '0X2020000000000003'!
-[18:21:03.3869766] [RegisterHook] Registered native hook (3, 4) for Function /Script/Engine.PlayerController:ClientRestart
-[18:21:03.3870998] Mod 'SplitScreenMod' disabled in mods.txt.
-[18:21:03.3871912] Mod 'LineTraceMod' disabled in mods.txt.
-[18:21:03.3872772] Starting Lua mod 'BPML_GenericFunctions'
-[18:21:03.3877714] Starting Lua mod 'BPModLoaderMod'
-[18:21:03.3918591] [Lua] [BPModLoaderMod] Mod: SmallandMapTeleport
-[18:21:03.3921084] [Lua] [BPModLoaderMod]     ModFile: config.lua
-[18:21:03.3927462] [Lua] [BPModLoaderMod] Mods/BPModLoaderMod/load_order.txt not present or no matching mods, loading all BP mods in random order.
-[18:21:03.3933089] [Lua] [BPModLoaderMod] SmallandMapTeleport == table: 000001F20D982CB0
-[18:21:03.3935112] [Lua] [BPModLoaderMod]     AssetName == BP_SMT_ModActor_C
-[18:21:03.3936946] [Lua] [BPModLoaderMod]     AssetPath == /Game/Mods/SmallandMapTeleport/BP_SMT_ModActor
-[18:21:03.3938520] [Lua] [BPModLoaderMod]     Name == SmallandMapTeleport
-[18:21:03.3939732] [Lua] [BPModLoaderMod]     AssetNameAsFName == FNameUserdata: 000001F10471EA18
-[18:21:03.3941223] Starting Lua mod 'SmallandMapTeleport'
-[18:21:03.4054550] [Lua] [SmallandMapTeleport] wczytano 1 punktów z E:/SteamLibrary/steamapps/common/SMALLAND/SMALLAND/Binaries/Win64/ue4ss/Mods/SmallandMapTeleport/Saved/points.tsv
-[18:21:03.4058814] [Lua] [SmallandMapTeleport] załadowano v2 (panel UMG); MOD_DIR=E:/SteamLibrary/steamapps/common/SMALLAND/SMALLAND/Binaries/Win64/ue4ss/Mods/SmallandMapTeleport; wpisz tphelp; F9 = panel; F4 = max staty
-[18:21:03.4063801] Starting Lua mod 'Keybinds'
-[18:21:03.4070480] Starting mods (from enabled.txt (E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\Mods), no defined load order)...
-[18:21:03.4073851] Event loop start
-[18:21:08.5316946] [Lua] [BPModLoaderMod] Loading mod: SmallandMapTeleport
-[18:21:08.5325492] [Lua] [BPModLoaderMod] ModClass for 'SmallandMapTeleport' is not valid
+[18:26:13.5098655] [UE4SS.EngineTick.HashTableSelfTest] Added posthook with Id '0X20000000000002'!
+[18:26:13.5099261] Unreal Engine modules (non-modular):
+[18:26:13.5100429] MainExe @ 0x7ff62ba40000 size=0x7968000
+[18:26:13.5101385] m_shared_functions: 0x1f243663a50
+[18:26:13.5107650] Input source set to: Win32Async
+[18:26:13.5125374] [UE4SS.LoadMap.LuaModImpl] Added prehook with Id '0X2040000000000001'!
+[18:26:13.5126239] [UE4SS.LoadMap.LuaModImpl] Added posthook with Id '0X40000000000002'!
+[18:26:13.5178963] [UE4SS.InitGameState.LuaModImpl] Added prehook with Id '0X2010000000000001'!
+[18:26:13.5180680] [UE4SS.InitGameState.LuaModImpl] Added posthook with Id '0X10000000000002'!
+[18:26:13.5194832] [UE4SS.BeginPlay.LuaModImpl] Added prehook with Id '0X2008000000000001'!
+[18:26:13.5196329] [UE4SS.BeginPlay.LuaModImpl] Added posthook with Id '0X8000000000002'!
+[18:26:13.5208327] [UE4SS.EndPlay.LuaModImpl] Added prehook with Id '0X2004000000000001'!
+[18:26:13.5209714] [UE4SS.EndPlay.LuaModImpl] Added posthook with Id '0X4000000000002'!
+[18:26:13.5210701] [UnknownMod.StaticConstructObject.PostHook] Added posthook with Id '0X1000000000000002'!
+[18:26:13.5438253] [UnknownMod.ULocalPlayerExec.PreHook] Added prehook with Id '0X2000400000000001'!
+[18:26:13.5445816] [UnknownMod.ULocalPlayerExec.PostHook] Added posthook with Id '0X400000000002'!
+[18:26:13.5461943] [UnknownMod.CallFunctionByNameWithArguments.PreHook] Added prehook with Id '0X2000800000000001'!
+[18:26:13.5463376] [UnknownMod.CallFunctionByNameWithArguments.PostHook] Added posthook with Id '0X800000000002'!
+[18:26:13.5475977] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000001'!
+[18:26:13.5477277] [UnknownMod.ProcessConsoleExec.PreHook] Added prehook with Id '0X2400000000000002'!
+[18:26:13.5478269] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000003'!
+[18:26:13.5479137] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000004'!
+[18:26:13.5479706] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000005'!
+[18:26:13.5480229] Enabling custom events
+[18:26:13.5491548] [UE4SS.ProcessLocalScriptFunction.LuaModImplScriptHook] Added posthook with Id '0X80000000000001'!
+[18:26:13.5492784] Starting mods (from mods.txt (E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\Mods\mods.txt) load order)...
+[18:26:13.5495477] Starting Lua mod 'CheatManagerEnablerMod'
+[18:26:13.5506121] [RegisterHook] Registered native hook (1, 2) for Function /Script/Engine.PlayerController:ClientRestart
+[18:26:13.5507333] Starting Lua mod 'ConsoleCommandsMod'
+[18:26:13.5524293] Starting Lua mod 'ConsoleEnablerMod'
+[18:26:13.5532083] [UE4SS.EngineTick.LuaModImpl] Added prehook with Id '0X2020000000000003'!
+[18:26:13.5537662] [RegisterHook] Registered native hook (3, 4) for Function /Script/Engine.PlayerController:ClientRestart
+[18:26:13.5538904] Mod 'SplitScreenMod' disabled in mods.txt.
+[18:26:13.5539596] Mod 'LineTraceMod' disabled in mods.txt.
+[18:26:13.5540249] Starting Lua mod 'BPML_GenericFunctions'
+[18:26:13.5545521] Starting Lua mod 'BPModLoaderMod'
+[18:26:13.5599771] [Lua] [BPModLoaderMod] Mod: SmallandMapTeleport
+[18:26:13.5602000] [Lua] [BPModLoaderMod]     ModFile: config.lua
+[18:26:13.5606863] [Lua] [BPModLoaderMod] Mods/BPModLoaderMod/load_order.txt not present or no matching mods, loading all BP mods in random order.
+[18:26:13.5608241] [Lua] [BPModLoaderMod] SmallandMapTeleport == table: 000001F30EA823B0
+[18:26:13.5608850] [Lua] [BPModLoaderMod]     AssetName == BP_SMT_ModActor_C
+[18:26:13.5609911] [Lua] [BPModLoaderMod]     AssetNameAsFName == FNameUserdata: 000001F30EA5A7A8
+[18:26:13.5610921] [Lua] [BPModLoaderMod]     AssetPath == /Game/Mods/SmallandMapTeleport/BP_SMT_ModActor
+[18:26:13.5611959] [Lua] [BPModLoaderMod]     Name == SmallandMapTeleport
+[18:26:13.5613477] Starting Lua mod 'SmallandMapTeleport'
+[18:26:13.5709350] [Lua] [SmallandMapTeleport] wczytano 1 punktów z E:/SteamLibrary/steamapps/common/SMALLAND/SMALLAND/Binaries/Win64/ue4ss/Mods/SmallandMapTeleport/Saved/points.tsv
+[18:26:13.5711221] [Lua] [SmallandMapTeleport] załadowano v2 (panel UMG); MOD_DIR=E:/SteamLibrary/steamapps/common/SMALLAND/SMALLAND/Binaries/Win64/ue4ss/Mods/SmallandMapTeleport; wpisz tphelp; F9 = panel; F4 = max staty
+[18:26:13.5712736] Starting Lua mod 'Keybinds'
+[18:26:13.5722360] Starting mods (from enabled.txt (E:\SteamLibrary\steamapps\common\SMALLAND\SMALLAND\Binaries\Win64\ue4ss\Mods), no defined load order)...
+[18:26:13.5730170] Event loop start
+[18:26:19.2219644] [Lua] [BPModLoaderMod] Loading mod: SmallandMapTeleport
+[18:26:19.2227346] [Lua] [BPModLoaderMod] ModClass for 'SmallandMapTeleport' is not valid
 ObjectPath: /Game/Mods/SmallandMapTeleport/BP_SMT_ModActor.BP_SMT_ModActor_C
 PackageName: 
 AssetName: 
-[18:21:08.5946750] Unhooking FName constructor
-[18:21:08.6094298] [Lua] [ConsoleEnabler] ConsoleKey[1]: Tilde
-[18:21:08.6096559] [Lua] [ConsoleEnabler] ConsoleKey[2]: º
-[18:21:08.6100533] [Lua] [ConsoleEnabler] ConsoleKey[3]: Backslash
-[18:21:08.6102506] [Lua] [ConsoleEnabler] ConsoleKey[4]: ű
-[18:21:08.6103564] [Lua] [ConsoleEnabler] ConsoleKey[5]: F10
-[18:21:08.6242729] [Lua] [BPModLoaderMod] Loading mod: SmallandMapTeleport
-[18:21:08.6246614] [Lua] [BPModLoaderMod] ModClass for 'SmallandMapTeleport' is not valid
+[18:26:19.2969705] Unhooking FName constructor
+[18:26:19.3139297] [Lua] [ConsoleEnabler] ConsoleKey[1]: Tilde
+[18:26:19.3141086] [Lua] [ConsoleEnabler] ConsoleKey[2]: º
+[18:26:19.3143229] [Lua] [ConsoleEnabler] ConsoleKey[3]: Backslash
+[18:26:19.3148787] [Lua] [ConsoleEnabler] ConsoleKey[4]: ű
+[18:26:19.3149799] [Lua] [ConsoleEnabler] ConsoleKey[5]: F10
+[18:26:19.3275673] [Lua] [BPModLoaderMod] Loading mod: SmallandMapTeleport
+[18:26:19.3280602] [Lua] [BPModLoaderMod] ModClass for 'SmallandMapTeleport' is not valid
 ObjectPath: /Game/Mods/SmallandMapTeleport/BP_SMT_ModActor.BP_SMT_ModActor_C
 PackageName: 
 AssetName: 
-[18:21:08.6832872] [HashTables] Get at 0x7ff62e6edce0, tables at 0x7ff632c0ede8, package maps present
-[18:21:08.6837729] [HashTables] UClass instances: hash 3490 in 0.368 ms, array 3490 in 15.537 ms
-[18:21:08.6839072] [HashTables] AActor instances including derived: hash 1979 in 0.368 ms, array 1979 in 15.537 ms
-[18:21:08.6840528] [HashTables] Objects with outer /Script/CoreUObject: hash 192 in 0.368 ms, array 192 in 15.537 ms
-[18:21:08.6842857] [HashTables] Package /Script/CoreUObject: hash 0x1f1f5b20000 in 0.368 ms, array 0x1f1f5b20000 in 15.537 ms
-[18:21:08.6844033] [HashTables] Class /Script/CoreUObject.Object: hash 0x1f11b6e2c80 in 0.368 ms, array 0x1f11b6e2c80 in 15.537 ms
-[18:21:08.6845001] [HashTables] Self test passed (6252 classes with instances)
-[18:21:08.6877583] [HashTables] Searcher pools and GUObjectArray listeners retired
-[18:21:09.3106331] [FCallbackGarbageCollector] Freed invalid callbacks!
-[18:21:12.3110172] [FCallbackGarbageCollector] Freed invalid callbacks!
-[18:21:26.7725998] [Lua] [BPModLoaderMod] Loading mod: SmallandMapTeleport
-[18:21:26.7730921] [Lua] [BPModLoaderMod] ModClass for 'SmallandMapTeleport' is not valid
+[18:26:19.3857686] [HashTables] Get at 0x7ff62e6edce0, tables at 0x7ff632c0ede8, package maps present
+[18:26:19.3862772] [HashTables] UClass instances: hash 3490 in 0.253 ms, array 3490 in 13.776 ms
+[18:26:19.3863873] [HashTables] AActor instances including derived: hash 1979 in 0.253 ms, array 1979 in 13.776 ms
+[18:26:19.3867312] [HashTables] Objects with outer /Script/CoreUObject: hash 192 in 0.253 ms, array 192 in 13.776 ms
+[18:26:19.3872550] [HashTables] Package /Script/CoreUObject: hash 0x1f2e6000000 in 0.253 ms, array 0x1f2e6000000 in 13.776 ms
+[18:26:19.3874388] [HashTables] Class /Script/CoreUObject.Object: hash 0x1f24b9c2c80 in 0.253 ms, array 0x1f24b9c2c80 in 13.776 ms
+[18:26:19.3876246] [HashTables] Self test passed (6252 classes with instances)
+[18:26:19.3908864] [HashTables] Searcher pools and GUObjectArray listeners retired
+[18:26:19.4585334] [FCallbackGarbageCollector] Freed invalid callbacks!
+[18:26:22.4593000] [FCallbackGarbageCollector] Freed invalid callbacks!
+[18:26:39.1219132] [Lua] [BPModLoaderMod] Loading mod: SmallandMapTeleport
+[18:26:39.1224997] [Lua] [BPModLoaderMod] ModClass for 'SmallandMapTeleport' is not valid
 ObjectPath: /Game/Mods/SmallandMapTeleport/BP_SMT_ModActor.BP_SMT_ModActor_C
 PackageName: 
 AssetName: 
-[18:21:31.3674802] [Lua] [CheatManagerEnabler] CheatManager already exist, skipping restoration
-[18:21:31.3680354] Unregistering native pre-hook (3) for /Script/Engine.PlayerController:ClientRestart
-[18:21:31.3681384] Unregistering native post-hook (4) for /Script/Engine.PlayerController:ClientRestart
-[18:21:34.9421701] [Lua] [SmallandMapTeleport] SmallandMapTeleport - komendy:
-[18:21:34.9428952] [Lua] [SmallandMapTeleport]   tplist | tpsave <nazwa> | tp <nazwa|nr> | tpdel <nazwa|nr>
-[18:21:34.9430422] [Lua] [SmallandMapTeleport]   tpxyz X Y Z | tpback | tppos | tppins | tppin [nr] | tpmaxstats
-[18:21:34.9432343] [Lua] [SmallandMapTeleport]   Skróty: F4 max staty, F6 zapis szybki, F7 powrót, F8 cofnij teleport, F9 panel
-[18:21:37.2710994] [Lua] [SmallandMapTeleport] INPUT GameOnly(1) ok=true
-[18:21:37.2742002] [Lua] [SmallandMapTeleport] INPUT UIOnlyEx(3) ok=true
-[18:21:37.2744776] [Lua] [SmallandMapTeleport] INPUT mode=UIOnlyEx(3) mode_ok=true bShowMouseCursor=true
-[18:21:37.2748571] [Lua] [SmallandMapTeleport] SCHEMA MAP_ANNOTATIONS object=BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478140 class=BlueprintGeneratedClass /Game/UI/Widgets/WorldMap/BP_SG_MapAnnotations.BP_SG_MapAnnotations_C
-[18:21:37.2752177] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY MAP_ANNOTATIONS depth=0 name=MarkedLocations type=ArrayProperty
-[18:21:37.2753475] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY MAP_ANNOTATIONS depth=0 name=FogOfWar type=ArrayProperty
-[18:21:37.2756971] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY MAP_ANNOTATIONS depth=0 name=PinnedRecipes type=MapProperty
-[18:21:37.2761169] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY MAP_ANNOTATIONS depth=0 name=ActiveTask type=SoftObjectProperty
-[18:21:37.2762533] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY MAP_ANNOTATIONS depth=0 name=LastCustomizationData type=StructProperty
-[18:21:37.2764121] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY MAP_ANNOTATIONS depth=0 name=CustomColors type=ArrayProperty
-[18:21:37.2765484] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478140 MarkedLocations=1
-[18:21:37.2766672] [Lua] [SmallandMapTeleport] ARRAY_GET: pomijam odczyt elementów TArray<struct> (index/GetInner/ForEach crashuje UE4SS 3.0.1) — pinezki z .sav
-[18:21:37.2768411] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478091 MarkedLocations=0
-[18:21:37.7015598] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS disk fallback C:/Users/igorf/AppData/Local/SMALLAND/Saved/SaveGames/simoxksy_MA.sav -> 1
-[18:21:37.7021559] [Lua] [SmallandMapTeleport] panel UMG: otwarty
-[18:21:46.5758820] [Lua] [SmallandMapTeleport] INPUT GameOnly(1) ok=true
-[18:21:46.5763745] [Lua] [SmallandMapTeleport] panel UMG: zamknięty
-[18:21:50.6411677] [Lua] [SmallandMapTeleport] INPUT GameOnly(1) ok=true
-[18:21:50.6428464] [Lua] [SmallandMapTeleport] INPUT UIOnlyEx(3) ok=true
-[18:21:50.6429491] [Lua] [SmallandMapTeleport] INPUT mode=UIOnlyEx(3) mode_ok=true bShowMouseCursor=true
-[18:21:50.6434718] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478140 MarkedLocations=1
-[18:21:50.6436424] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478091 MarkedLocations=0
-[18:21:51.1439920] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS disk fallback C:/Users/igorf/AppData/Local/SMALLAND/Saved/SaveGames/simoxksy_MA.sav -> 1
-[18:21:51.1446606] [Lua] [SmallandMapTeleport] panel UMG: otwarty
-[18:21:53.7668007] [Lua] [SmallandMapTeleport] INPUT GameOnly(1) ok=true
-[18:21:53.7672422] [Lua] [SmallandMapTeleport] panel UMG: zamknięty
-[18:22:00.3898482] [Lua] [SmallandMapTeleport] INPUT GameOnly(1) ok=true
-[18:22:00.3915336] [Lua] [SmallandMapTeleport] INPUT UIOnlyEx(3) ok=true
-[18:22:00.3917119] [Lua] [SmallandMapTeleport] INPUT mode=UIOnlyEx(3) mode_ok=true bShowMouseCursor=true
-[18:22:00.3920146] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478140 MarkedLocations=2
-[18:22:00.3921054] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478091 MarkedLocations=0
-[18:22:00.7323347] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS disk fallback C:/Users/igorf/AppData/Local/SMALLAND/Saved/SaveGames/simoxksy_MA.sav -> 1
-[18:22:00.7329573] [Lua] [SmallandMapTeleport] panel UMG: otwarty
-[18:22:10.6364024] [Lua] [SmallandMapTeleport] INPUT GameOnly(1) ok=true
-[18:22:10.6368909] [Lua] [SmallandMapTeleport] panel UMG: zamknięty
-[18:22:17.9445169] [Lua] [SmallandMapTeleport] SCHEMA PAWN_STATS object=BP_BaseCharacter_C /Game/Maps/WorldGame/WorldGame_Smalland.WorldGame_Smalland:PersistentLevel.BP_BaseCharacter_C_2147478016 class=BlueprintGeneratedClass /Game/Pawns/Player/BP_BaseCharacter.BP_BaseCharacter_C
-[18:22:17.9450140] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=UberGraphFrame type=StructProperty
-[18:22:17.9451452] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=DecalR type=ObjectProperty
-[18:22:17.9452727] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=DecalL type=ObjectProperty
-[18:22:17.9454024] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=BPC_VMC_Player type=ObjectProperty
-[18:22:17.9455217] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=PointLight type=ObjectProperty
-[18:22:17.9456701] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=CharCollision type=ObjectProperty
-[18:22:17.9457805] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=Timeline_0_NewTrack_0_38D452E04F42BFC37006328B55A73AE1 type=FloatProperty
-[18:22:17.9458552] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=Timeline_0__Direction_38D452E04F42BFC37006328B55A73AE1 type=ByteProperty
-[18:22:17.9460050] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=Timeline_0 type=ObjectProperty
-[18:22:17.9461157] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=VOIPTalker type=ObjectProperty
-[18:22:17.9462323] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=OnGliderToggle type=MulticastInlineDelegateProperty
-[18:22:17.9464191] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=PPM_Corruption type=ObjectProperty
-[18:22:17.9465902] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=bIsForceFeedbackPlaying type=BoolProperty
-[18:22:17.9467031] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=LockModifiers type=ArrayProperty
-[18:22:17.9470864] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=0 name=OnMovementModeChanged type=MulticastInlineDelegateProperty
-[18:22:17.9472732] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=1 name=ConstructionComponent type=ObjectProperty
-[18:22:17.9474027] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=1 name=SurvivalAttributeSet type=ObjectProperty
-[18:22:17.9475702] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=1 name=MovementAttributeSet type=ObjectProperty
-[18:22:17.9476855] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=1 name=ShelterStack type=IntProperty
-[18:22:17.9478242] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=1 name=WorldTimeLastShelterUpdate type=FloatProperty
-[18:22:17.9479564] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=1 name=bHasShelterFromTrace type=BoolProperty
-[18:22:17.9480683] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=1 name=bHasAppliedShelter type=BoolProperty
-[18:22:17.9482681] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=1 name=GrappleLocation type=StructProperty
-[18:22:17.9484066] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=1 name=GrappleSplinePoints type=ArrayProperty
-[18:22:17.9485763] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=1 name=Mount type=ObjectProperty
-[18:22:17.9487258] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=1 name=OriginalScale type=StructProperty
-[18:22:17.9488141] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=1 name=bIsFemale type=BoolProperty
-[18:22:17.9492590] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=2 name=bHideHandItems type=BoolProperty
-[18:22:17.9493763] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=CameraBoom type=ObjectProperty
-[18:22:17.9494781] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=FollowCamera type=ObjectProperty
-[18:22:17.9495947] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=AbilitySystemComponent type=ObjectProperty
-[18:22:17.9497082] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=WaterSubmersionComp type=ObjectProperty
-[18:22:17.9498250] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=AkAudioComponent type=ObjectProperty
-[18:22:17.9499513] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=AttributeSet type=ObjectProperty
-[18:22:17.9500631] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=StatusEffectAttributeSet type=ObjectProperty
-[18:22:17.9501598] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=Hitboxes type=ArrayProperty
-[18:22:17.9502289] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=SoftColliders type=ArrayProperty
-[18:22:17.9504005] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=MovementTrailEmitterComponent type=ObjectProperty
-[18:22:17.9505055] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=UserSettings type=ObjectProperty
-[18:22:17.9506403] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=OnAbilityAddedDelegate type=MulticastInlineDelegateProperty
-[18:22:17.9507409] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=OnAbilityRemovedDelegate type=MulticastInlineDelegateProperty
-[18:22:17.9508521] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=OnEffectAddedDelegate type=MulticastInlineDelegateProperty
-[18:22:17.9509588] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=OnEffectRemovedDelegate type=MulticastInlineDelegateProperty
-[18:22:17.9511482] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=AbilityOwnerController type=ObjectProperty
-[18:22:17.9512483] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=bIsInOrbitCam type=BoolProperty
-[18:22:17.9513699] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=bIsInFreeLook type=BoolProperty
-[18:22:17.9514790] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=bIsUsingKeyboard type=BoolProperty
-[18:22:17.9516099] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=bIsInPauseMenu type=BoolProperty
-[18:22:17.9517519] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=Del_OnCharacterMovementImpact type=MulticastInlineDelegateProperty
-[18:22:17.9518463] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=bIsSprinting type=BoolProperty
-[18:22:17.9519474] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=bPreventBackwardsAccelerationWhenFlying type=BoolProperty
-[18:22:17.9520374] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=OnHealthChangedDelegate type=MulticastInlineDelegateProperty
-[18:22:17.9522194] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=OnDamageReceivedDelegate type=MulticastInlineDelegateProperty
-[18:22:17.9523281] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=OnDeathDelegate type=MulticastInlineDelegateProperty
-[18:22:17.9524503] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=OnPreDeathDelegate type=MulticastInlineDelegateProperty
-[18:22:17.9526003] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=OnKillingDamageDealtDelegate type=MulticastInlineDelegateProperty
-[18:22:17.9527137] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=KillingDamage type=StructProperty
-[18:22:17.9528099] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=LootTableOverride type=ObjectProperty
-[18:22:17.9529262] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=AttackersList type=ArrayProperty
-[18:22:17.9530588] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=OnAttackTargetChangedDelegate type=MulticastInlineDelegateProperty
-[18:22:17.9532835] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=AttackTarget type=ObjectProperty
-[18:22:17.9534228] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=AIState type=EnumProperty
-[18:22:17.9535649] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=AIAggressionStance type=EnumProperty
-[18:22:17.9537184] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=AITask type=ObjectProperty
-[18:22:17.9538457] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=AIOverrideBehavior type=ObjectProperty
-[18:22:17.9539672] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=OnOwningPlayerChangedDelegate type=MulticastInlineDelegateProperty
-[18:22:17.9540914] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=OwningPlayer type=StructProperty
-[18:22:17.9542100] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=bHasInventory type=BoolProperty
-[18:22:17.9544028] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=bHasEquipment type=BoolProperty
-[18:22:17.9545044] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=3 name=CharacterData type=ObjectProperty
-[18:22:17.9547950] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=4 name=Mesh type=ObjectProperty
-[18:22:17.9549280] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=4 name=CharacterMovement type=ObjectProperty
-[18:22:17.9550518] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=4 name=CapsuleComponent type=ObjectProperty
-[18:22:17.9551447] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=4 name=BasedMovement type=StructProperty
-[18:22:17.9552567] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=4 name=ReplicatedBasedMovement type=StructProperty
-[18:22:17.9554643] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=4 name=AnimRootMotionTranslationScale type=FloatProperty
-[18:22:17.9555844] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=4 name=BaseTranslationOffset type=StructProperty
-[18:22:17.9557574] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=4 name=BaseRotationOffset type=StructProperty
-[18:22:17.9558691] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=4 name=ReplicatedServerLastTransformUpdateTimeStamp type=FloatProperty
-[18:22:17.9559894] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY PAWN_STATS depth=4 name=ReplayLastTransformUpdateTimeStamp type=FloatProperty
-[18:22:17.9562056] [Lua] [SmallandMapTeleport] SCHEMA STAT_COMP object=SLAttributeSet /Game/Maps/WorldGame/WorldGame_Smalland.WorldGame_Smalland:PersistentLevel.BP_BaseCharacter_C_2147478016.AttributeSet class=Class /Script/SMALLAND.SLAttributeSet
-[18:22:17.9563135] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Health type=StructProperty
-[18:22:17.9564390] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=MaxHealth type=StructProperty
-[18:22:17.9565358] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Resilience type=StructProperty
-[18:22:17.9566618] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=MaxResilience type=StructProperty
-[18:22:17.9567679] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Energy type=StructProperty
-[18:22:17.9568338] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=MaxEnergy type=StructProperty
-[18:22:17.9569637] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Mana type=StructProperty
-[18:22:17.9570855] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=MaxMana type=StructProperty
-[18:22:17.9571947] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=ArmorRating type=StructProperty
-[18:22:17.9572986] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Poison type=StructProperty
-[18:22:17.9574405] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=MaxWalkSpeedMultiplier type=StructProperty
-[18:22:17.9575266] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=AttackSpeedMultiplier type=StructProperty
-[18:22:17.9576946] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=EnergyUsageMultiplier type=StructProperty
-[18:22:17.9593162] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=EnergyUsageMultiplier_Attack type=StructProperty
-[18:22:17.9594540] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=EnergyUsageMultiplier_Roll type=StructProperty
-[18:22:17.9595575] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=ManaUsageMultiplier type=StructProperty
-[18:22:17.9597261] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=GravityMultiplier type=StructProperty
-[18:22:17.9598496] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=JumpPowerMultiplier type=StructProperty
-[18:22:17.9599607] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=InventorySlotsCount type=StructProperty
-[18:22:17.9601594] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageMultiplier_Edged type=StructProperty
-[18:22:17.9602356] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageMultiplier_Blunt type=StructProperty
-[18:22:17.9604057] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageMultiplier_Piercing type=StructProperty
-[18:22:17.9606417] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageMultiplier_Fire type=StructProperty
-[18:22:17.9611402] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageMultiplier_Poison type=StructProperty
-[18:22:17.9612606] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageDealtMultiplier type=StructProperty
-[18:22:17.9614034] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageDealtMultiplier_Ranged type=StructProperty
-[18:22:17.9615150] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageDealtMultiplier_Edged type=StructProperty
-[18:22:17.9616812] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageDealtMultiplier_Blunt type=StructProperty
-[18:22:17.9617906] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageDealtMultiplier_Piercing type=StructProperty
-[18:22:17.9619956] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageDealtMultiplier_Fire type=StructProperty
-[18:22:17.9621001] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageDealtMultiplier_Poison type=StructProperty
-[18:22:17.9622827] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageDealtMultiplier_Harvesting type=StructProperty
-[18:22:17.9623910] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DamageTakenMultiplier type=StructProperty
-[18:22:17.9625486] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=HealingReceivedMultiplier type=StructProperty
-[18:22:17.9626501] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=ConsumableEffectMultiplier type=StructProperty
-[18:22:17.9627149] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=ExperienceReceivedMultiplier type=StructProperty
-[18:22:17.9628459] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=StaminaDeltaPerSecond type=StructProperty
-[18:22:17.9629550] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=HealthDeltaPerSecond type=StructProperty
-[18:22:17.9630856] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=ManaDeltaPerSecond type=StructProperty
-[18:22:17.9632133] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=ManaRegenThreshold type=StructProperty
-[18:22:17.9633944] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=FallDamageMultiplier type=StructProperty
-[18:22:17.9635299] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=IncomingDamage type=StructProperty
-[18:22:17.9636400] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=IncomingRandomDamage type=StructProperty
-[18:22:17.9637702] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=IncomingHealing type=StructProperty
-[18:22:17.9640485] [Lua] [SmallandMapTeleport] SCHEMA STAT_COMP object=SLSurvivalAttributeSet /Game/Maps/WorldGame/WorldGame_Smalland.WorldGame_Smalland:PersistentLevel.BP_BaseCharacter_C_2147478016.SurvivalAttributeSet class=Class /Script/SMALLAND.SLSurvivalAttributeSet
-[18:22:17.9641654] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Weakness type=StructProperty
-[18:22:17.9642929] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Food type=StructProperty
-[18:22:17.9643586] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=MaxFood type=StructProperty
-[18:22:17.9645121] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Water type=StructProperty
-[18:22:17.9646377] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=MaxWater type=StructProperty
-[18:22:17.9647996] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=EffectiveTemperature type=StructProperty
-[18:22:17.9649085] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=TemperatureModifier type=StructProperty
-[18:22:17.9650928] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=ColdProtection type=StructProperty
-[18:22:17.9652115] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=HeatProtection type=StructProperty
-[18:22:17.9653368] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=PlayerPartyPoints type=StructProperty
-[18:22:17.9654689] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=StableCapacity_Small type=StructProperty
-[18:22:17.9655845] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=StableCapacity_Medium type=StructProperty
-[18:22:17.9658003] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=StableCapacity_Large type=StructProperty
-[18:22:17.9659007] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=DeploymentTimeMultiplier type=StructProperty
-[18:22:17.9659676] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=TamingSkillModifier type=StructProperty
-[18:22:17.9663378] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=AdditionalMaxLoot_ResourceNode type=StructProperty
-[18:22:17.9666459] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=NourishmentLossMultiplier type=StructProperty
-[18:22:17.9668071] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=ThreatLevel type=StructProperty
-[18:22:17.9669032] [Lua] [SmallandMapTeleport] SCHEMA STAT_COMP object=SLStatusEffectAttributes /Game/Maps/WorldGame/WorldGame_Smalland.WorldGame_Smalland:PersistentLevel.BP_BaseCharacter_C_2147478016.StatusEffectAttributeSet class=Class /Script/SMALLAND.SLStatusEffectAttributes
-[18:22:17.9669657] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Buildup_Poison type=StructProperty
-[18:22:17.9670245] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Buildup_Frost type=StructProperty
-[18:22:17.9671528] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Buildup_Heat type=StructProperty
-[18:22:17.9673057] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Buildup_Starvation type=StructProperty
-[18:22:17.9674565] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Buildup_Stagger type=StructProperty
-[18:22:17.9675649] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Buildup_Bleed type=StructProperty
-[18:22:17.9677196] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Buildup_Puncture type=StructProperty
-[18:22:17.9678240] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=BuildupMultiplier_Poison type=StructProperty
-[18:22:17.9679273] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=BuildupMultiplier_Frost type=StructProperty
-[18:22:17.9679960] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=BuildupMultiplier_Heat type=StructProperty
-[18:22:17.9681162] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=BuildupMultiplier_Starvation type=StructProperty
-[18:22:17.9682183] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=BuildupMultiplier_Stagger type=StructProperty
-[18:22:17.9683050] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=BuildupMultiplier_Bleed type=StructProperty
-[18:22:17.9684324] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=BuildupMultiplier_Puncture type=StructProperty
-[18:22:17.9686063] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=IncomingBuildup_Poison type=StructProperty
-[18:22:17.9687075] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=IncomingBuildup_Frost type=StructProperty
-[18:22:17.9688295] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=IncomingBuildup_Heat type=StructProperty
-[18:22:17.9689338] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=IncomingBuildup_Starvation type=StructProperty
-[18:22:17.9690843] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=IncomingBuildup_Stagger type=StructProperty
-[18:22:17.9692185] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=IncomingBuildup_Bleed type=StructProperty
-[18:22:17.9693567] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=IncomingBuildup_Puncture type=StructProperty
-[18:22:17.9696094] [Lua] [SmallandMapTeleport] SCHEMA STAT_COMP object=SLPlayerMovementAttributeSet /Game/Maps/WorldGame/WorldGame_Smalland.WorldGame_Smalland:PersistentLevel.BP_BaseCharacter_C_2147478016.MovementAttributeSet class=Class /Script/SMALLAND.SLPlayerMovementAttributeSet
-[18:22:17.9697861] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Glider_GravityMultiplier type=StructProperty
-[18:22:17.9698839] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Glider_AgilityMultiplier type=StructProperty
-[18:22:17.9699724] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Glider_DragMultiplier type=StructProperty
-[18:22:17.9701079] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=0 name=Glider_LiftMultiplier type=StructProperty
-[18:22:17.9702895] [Lua] [SmallandMapTeleport] SCHEMA STAT_COMP object=SLPlayerCharacterData /Game/Pawns/Player/CD_PlayerChar.CD_PlayerChar class=Class /Script/SMALLAND.SLPlayerCharacterData
-[18:22:17.9703782] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=TypeName type=TextProperty
-[18:22:17.9705310] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=TypeNameOverrides type=ArrayProperty
-[18:22:17.9706158] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=IconTexture type=ObjectProperty
-[18:22:17.9707483] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=WwiseCreatureTypeName type=NameProperty
-[18:22:17.9708665] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=WwiseCreatureVocalizationPitch type=FloatProperty
-[18:22:17.9709741] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=SpeciesData type=ObjectProperty
-[18:22:17.9710464] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=LootTable type=ObjectProperty
-[18:22:17.9711458] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=GhostClass type=ClassProperty
-[18:22:17.9712730] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=EquipmentSlots type=ArrayProperty
-[18:22:17.9713770] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=Tier type=IntProperty
-[18:22:17.9714984] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=DifficultyRating type=IntProperty
-[18:22:17.9716053] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=XPGrantedOnKillOverride type=IntProperty
-[18:22:17.9718380] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=CharacterStableSize type=EnumProperty
-[18:22:17.9719468] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=PhysicalSize type=FloatProperty
-[18:22:17.9720178] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=TamingTrapDifficulty type=FloatProperty
-[18:22:17.9721359] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=TamingTrapCountdown type=FloatProperty
-[18:22:17.9722957] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=PartyWeight type=FloatProperty
-[18:22:17.9725363] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=TamingItem type=StructProperty
-[18:22:17.9726396] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=bIsTameable type=BoolProperty
-[18:22:17.9727531] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=bIsMountable type=BoolProperty
-[18:22:17.9728989] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=AIBehavior type=ObjectProperty
-[18:22:17.9730856] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=StartingAbilities type=ArrayProperty
-[18:22:17.9744824] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=StartingEffects type=ArrayProperty
-[18:22:17.9745888] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=StartingTags type=StructProperty
-[18:22:17.9747354] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=ActionMap type=MapProperty
-[18:22:17.9748808] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=AIStateAudio type=MapProperty
-[18:22:17.9749916] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=RiderSocketName type=NameProperty
-[18:22:17.9750877] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=LeadHandleSocketName type=NameProperty
-[18:22:17.9752111] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=RiderFootRSocketName type=NameProperty
-[18:22:17.9753352] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=RiderFootLSocketName type=NameProperty
-[18:22:17.9754227] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=FallDamageGameplayEffectClass type=ClassProperty
-[18:22:17.9755612] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=CorruptionAbilitySpec type=StructProperty
-[18:22:17.9757049] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=2 name=MaterialVariations type=ArrayProperty
-[18:22:17.9757826] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY STAT_COMP depth=4 name=NativeClass type=ClassProperty
-[18:22:17.9760847] [Lua] [SmallandMapTeleport] Max staty OK: Health=100.0 via SetHealth/MaxHealth | Food=100.0 via Food (max MaxFood) | Energy=100.0 via Energy (max MaxEnergy)
+[18:26:43.7860010] [Lua] [CheatManagerEnabler] CheatManager already exist, skipping restoration
+[18:26:43.7865179] Unregistering native pre-hook (3) for /Script/Engine.PlayerController:ClientRestart
+[18:26:43.7866167] Unregistering native post-hook (4) for /Script/Engine.PlayerController:ClientRestart
+[18:26:52.3347765] [Lua] [SmallandMapTeleport] INPUT GameOnly(1) ok=true
+[18:26:52.3367589] [Lua] [SmallandMapTeleport] INPUT UIOnlyEx(3) ok=true
+[18:26:52.3369304] [Lua] [SmallandMapTeleport] INPUT mode=UIOnlyEx(3) mode_ok=true bShowMouseCursor=true
+[18:26:52.3373214] [Lua] [SmallandMapTeleport] SCHEMA MAP_ANNOTATIONS object=BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478130 class=BlueprintGeneratedClass /Game/UI/Widgets/WorldMap/BP_SG_MapAnnotations.BP_SG_MapAnnotations_C
+[18:26:52.3374703] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY MAP_ANNOTATIONS depth=0 name=MarkedLocations type=ArrayProperty
+[18:26:52.3375739] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY MAP_ANNOTATIONS depth=0 name=FogOfWar type=ArrayProperty
+[18:26:52.3376428] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY MAP_ANNOTATIONS depth=0 name=PinnedRecipes type=MapProperty
+[18:26:52.3377545] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY MAP_ANNOTATIONS depth=0 name=ActiveTask type=SoftObjectProperty
+[18:26:52.3379140] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY MAP_ANNOTATIONS depth=0 name=LastCustomizationData type=StructProperty
+[18:26:52.3380297] [Lua] [SmallandMapTeleport] SCHEMA_PROPERTY MAP_ANNOTATIONS depth=0 name=CustomColors type=ArrayProperty
+[18:26:52.3381533] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478130 MarkedLocations=2
+[18:26:52.3382097] [Lua] [SmallandMapTeleport] ARRAY_GET: pomijam odczyt elementów TArray<struct> (index/GetInner/ForEach crashuje UE4SS 3.0.1) — pinezki z .sav
+[18:26:52.3382715] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478081 MarkedLocations=0
+[18:26:52.7935353] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS disk fallback C:/Users/igorf/AppData/Local/SMALLAND/Saved/SaveGames/simoxksy_MA.sav -> 1
+[18:26:52.7941759] [Lua] [SmallandMapTeleport] CLICK poll: start
+[18:26:52.7943864] [Lua] [SmallandMapTeleport] panel UMG: otwarty
+[18:26:53.9163342] [Lua] [SmallandMapTeleport] CLICK poll_diag widget=Button /Engine/Transient.GameEngine_2147482578:BP_GameInstance_C_2147482376.UserWidget_2147477365.WidgetTree.Canvas_1.Border_2.Root_3.Save_8 IsPressed=false HasMouseCapture=false IsHovered=false LMB_count=0
+[18:26:55.0376127] [Lua] [SmallandMapTeleport] CLICK poll_diag widget=Button /Engine/Transient.GameEngine_2147482578:BP_GameInstance_C_2147482376.UserWidget_2147477365.WidgetTree.Canvas_1.Border_2.Root_3.Save_8 IsPressed=false HasMouseCapture=false IsHovered=false LMB_count=0
+[18:26:55.2567776] [Lua] [SmallandMapTeleport] CLICK fire source=poll_IsPressed widget=Button /Engine/Transient.GameEngine_2147482578:BP_GameInstance_C_2147482376.UserWidget_2147477365.WidgetTree.Canvas_1.Border_2.Root_3.MaxStats_28
+[18:26:55.2634160] [Lua] [SmallandMapTeleport] Panel/maxstaty: Max staty OK: Health 100->100 | Energy 100->100 | Resilience 1->1 | Food 9->100 | Water 1->1
+[18:26:56.1560175] [Lua] [SmallandMapTeleport] CLICK poll_diag widget=Button /Engine/Transient.GameEngine_2147482578:BP_GameInstance_C_2147482376.UserWidget_2147477365.WidgetTree.Canvas_1.Border_2.Root_3.Save_8 IsPressed=false HasMouseCapture=false IsHovered=false LMB_count=1
+[18:26:57.2866229] [Lua] [SmallandMapTeleport] CLICK poll_diag widget=Button /Engine/Transient.GameEngine_2147482578:BP_GameInstance_C_2147482376.UserWidget_2147477365.WidgetTree.Canvas_1.Border_2.Root_3.Save_8 IsPressed=false HasMouseCapture=false IsHovered=false LMB_count=1
+[18:26:58.3970771] [Lua] [SmallandMapTeleport] CLICK poll_diag widget=Button /Engine/Transient.GameEngine_2147482578:BP_GameInstance_C_2147482376.UserWidget_2147477365.WidgetTree.Canvas_1.Border_2.Root_3.Save_8 IsPressed=false HasMouseCapture=false IsHovered=false LMB_count=1
+[18:26:59.5225360] [Lua] [SmallandMapTeleport] CLICK poll_diag widget=Button /Engine/Transient.GameEngine_2147482578:BP_GameInstance_C_2147482376.UserWidget_2147477365.WidgetTree.Canvas_1.Border_2.Root_3.Save_8 IsPressed=false HasMouseCapture=false IsHovered=false LMB_count=1
+[18:27:00.6363243] [Lua] [SmallandMapTeleport] CLICK poll_diag widget=Button /Engine/Transient.GameEngine_2147482578:BP_GameInstance_C_2147482376.UserWidget_2147477365.WidgetTree.Canvas_1.Border_2.Root_3.Save_8 IsPressed=false HasMouseCapture=false IsHovered=false LMB_count=1
+[18:27:01.7592142] [Lua] [SmallandMapTeleport] CLICK poll_diag widget=Button /Engine/Transient.GameEngine_2147482578:BP_GameInstance_C_2147482376.UserWidget_2147477365.WidgetTree.Canvas_1.Border_2.Root_3.Save_8 IsPressed=false HasMouseCapture=false IsHovered=false LMB_count=1
+[18:27:02.1200492] [Lua] [SmallandMapTeleport] INPUT GameOnly(1) ok=true
+[18:27:02.1204859] [Lua] [SmallandMapTeleport] panel UMG: zamknięty
+[18:27:02.1526159] [Lua] [SmallandMapTeleport] CLICK poll: stop
+[18:27:05.2815327] [Lua] [SmallandMapTeleport] SmallandMapTeleport - komendy:
+[18:27:05.2823794] [Lua] [SmallandMapTeleport]   tplist | tpsave <nazwa> | tp <nazwa|nr> | tpdel <nazwa|nr>
+[18:27:05.2827304] [Lua] [SmallandMapTeleport]   tpxyz X Y Z | tpback | tppos | tppins | tppin [nr] | tpmaxstats
+[18:27:05.2829424] [Lua] [SmallandMapTeleport]   Skróty: F4 max staty, F6 zapis szybki, F7 powrót, F8 cofnij teleport, F9 panel
+[18:27:12.0632298] [Lua] [SmallandMapTeleport] INPUT GameOnly(1) ok=true
+[18:27:12.0660205] [Lua] [SmallandMapTeleport] INPUT UIOnlyEx(3) ok=true
+[18:27:12.0661421] [Lua] [SmallandMapTeleport] INPUT mode=UIOnlyEx(3) mode_ok=true bShowMouseCursor=true
+[18:27:12.0665767] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478130 MarkedLocations=2
+[18:27:12.0667941] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478081 MarkedLocations=0
+[18:27:12.5784902] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS disk fallback C:/Users/igorf/AppData/Local/SMALLAND/Saved/SaveGames/simoxksy_MA.sav -> 1
+[18:27:12.5794884] [Lua] [SmallandMapTeleport] CLICK poll: start
+[18:27:12.5795933] [Lua] [SmallandMapTeleport] panel UMG: otwarty
+[18:27:13.7010066] [Lua] [SmallandMapTeleport] CLICK poll_diag widget=Button /Engine/Transient.GameEngine_2147482578:BP_GameInstance_C_2147482376.UserWidget_2147477022.WidgetTree.Canvas_39.Border_40.Root_41.Save_46 IsPressed=false HasMouseCapture=false IsHovered=false LMB_count=1
+[18:27:14.8237903] [Lua] [SmallandMapTeleport] CLICK poll_diag widget=Button /Engine/Transient.GameEngine_2147482578:BP_GameInstance_C_2147482376.UserWidget_2147477022.WidgetTree.Canvas_39.Border_40.Root_41.Save_46 IsPressed=false HasMouseCapture=false IsHovered=true LMB_count=2
+[18:27:15.7584465] [Lua] [SmallandMapTeleport] CLICK poll: stop
+[18:27:15.7589378] [Lua] [SmallandMapTeleport] INPUT GameOnly(1) ok=true
+[18:27:15.7590548] [Lua] [SmallandMapTeleport] panel UMG: zamknięty
+[18:27:22.7854525] [Lua] [SmallandMapTeleport] INPUT GameOnly(1) ok=true
+[18:27:22.7873310] [Lua] [SmallandMapTeleport] INPUT UIOnlyEx(3) ok=true
+[18:27:22.7874844] [Lua] [SmallandMapTeleport] INPUT mode=UIOnlyEx(3) mode_ok=true bShowMouseCursor=true
+[18:27:22.7878392] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478130 MarkedLocations=2
+[18:27:22.7879952] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478081 MarkedLocations=0
+[18:27:23.1099016] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS disk fallback C:/Users/igorf/AppData/Local/SMALLAND/Saved/SaveGames/simoxksy_MA.sav -> 1
+[18:27:23.1105057] [Lua] [SmallandMapTeleport] CLICK poll: start
+[18:27:23.1106291] [Lua] [SmallandMapTeleport] panel UMG: otwarty
+[18:27:24.2321360] [Lua] [SmallandMapTeleport] CLICK fire source=poll_IsPressed widget=Button /Engine/Transient.GameEngine_2147482578:BP_GameInstance_C_2147482376.UserWidget_2147476034.WidgetTree.Canvas_73.Border_74.Root_75.PinActions_95.PinRef_96
+[18:27:24.2326927] [Lua] [SmallandMapTeleport] CLICK poll_diag widget=Button /Engine/Transient.GameEngine_2147482578:BP_GameInstance_C_2147482376.UserWidget_2147476034.WidgetTree.Canvas_73.Border_74.Root_75.Save_80 IsPressed=false HasMouseCapture=false IsHovered=false LMB_count=3
+[18:27:24.2369568] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478130 MarkedLocations=2
+[18:27:24.2370617] [Lua] [SmallandMapTeleport] MAP_ANNOTATIONS BP_SG_MapAnnotations_C /Engine/Transient.BP_SG_MapAnnotations_C_2147478081 MarkedLocations=0
