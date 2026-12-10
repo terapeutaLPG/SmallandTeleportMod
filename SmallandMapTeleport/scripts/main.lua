@@ -5,7 +5,7 @@
 --   F6  - szybki zapis pozycji
 --   F7  - powrót do szybkiego zapisu
 --   F8  - cofnij ostatni teleport (wróć tam, gdzie stałeś przed nim)
---   F9  - teleport do następnego zapisanego punktu (w kółko)
+--   F9  - otwórz/zamknij pływający panel ImGui (jeśli API dostępne)
 --
 -- Konsola gry (~), wymaga ConsoleEnablerMod w UE4SS:
 --   tphelp                 - pomoc
@@ -20,6 +20,8 @@
 local PREFIX = "[SmallandMapTeleport]"
 local FORMAT_VERSION = "SMT1"
 local Z_OFFSET = 15.0 -- lekko nad punktem, żeby kapsuła nie utknęła w ziemi
+local PANEL_W, PANEL_H = 360, 420
+local PANEL_OFFSET = 24
 
 local UEHelpers = nil
 pcall(function() UEHelpers = require("UEHelpers") end)
@@ -43,6 +45,12 @@ local quick_position = nil
 local last_origin = nil      -- pozycja sprzed ostatniego teleportu (dla F8/tpback)
 local cycle_index = 0
 local operation_pending = false
+
+local panel_open = false
+local selected_index = 0
+local name_input = ""
+local panel_status = ""
+local imgui_available = false
 
 local function log(message)
     print(string.format("%s %s\n", PREFIX, tostring(message)))
@@ -309,7 +317,7 @@ local HELP = {
     "SmallandMapTeleport - komendy:",
     "  tplist | tpsave <nazwa> | tp <nazwa|nr> | tpdel <nazwa|nr>",
     "  tpxyz X Y Z | tpback | tppos",
-    "  Skróty: F6 zapis szybki, F7 powrót, F8 cofnij teleport, F9 następny punkt",
+    "  Skróty: F6 zapis szybki, F7 powrót, F8 cofnij teleport, F9 panel ImGui",
 }
 
 ---------------------------------------------------------------------------
@@ -385,13 +393,219 @@ RegisterKeyBind(Key.F8, function()
     on_game_thread("F8", cmd_back)
 end)
 
-RegisterKeyBind(Key.F9, function()
-    on_game_thread("F9", function()
-        if #points == 0 then return "brak zapisanych punktów (tpsave <nazwa>)" end
-        cycle_index = cycle_index % #points + 1
-        return cmd_tp(tostring(cycle_index))
+---------------------------------------------------------------------------
+-- Panel ImGui (opcjonalny — wymaga RegisterDrawImGui + tabeli ImGui w UE4SS)
+---------------------------------------------------------------------------
+local function set_panel_status(message)
+    panel_status = tostring(message or "")
+    log(panel_status)
+end
+
+local function queue_panel_action(label, callback)
+    if operation_pending then return end
+    operation_pending = true
+    ExecuteInGameThread(function()
+        local ok, result = xpcall(callback, debug.traceback)
+        operation_pending = false
+        local text = ok and tostring(result) or ("błąd " .. tostring(result))
+        set_panel_status(label .. ": " .. text)
     end)
+end
+
+local function panel_save()
+    queue_panel_action("Panel/zapisz", function()
+        return cmd_save(name_input)
+    end)
+end
+
+local function panel_teleport()
+    if selected_index < 1 or selected_index > #points then
+        set_panel_status("Panel/teleport: najpierw zaznacz punkt na liście")
+        return
+    end
+    local index = selected_index
+    queue_panel_action("Panel/teleport", function()
+        return cmd_tp(tostring(index))
+    end)
+end
+
+local function panel_delete()
+    if selected_index < 1 or selected_index > #points then
+        set_panel_status("Panel/usuń: najpierw zaznacz punkt na liście")
+        return
+    end
+    local index = selected_index
+    queue_panel_action("Panel/usuń", function()
+        local message = cmd_delete(tostring(index))
+        if selected_index > #points then selected_index = #points end
+        if selected_index < 0 then selected_index = 0 end
+        return message
+    end)
+end
+
+local function imgui_call(name, ...)
+    if ImGui == nil or type(ImGui[name]) ~= "function" then return false end
+    local args = { ... }
+    local ok, a, b, c = pcall(function() return ImGui[name](table.unpack(args)) end)
+    if not ok then return false end
+    return true, a, b, c
+end
+
+local function imgui_input_text(label, value)
+    value = tostring(value or "")
+    local ok, a, b = imgui_call("InputText", label, value, 128)
+    if ok then
+        if type(a) == "string" then return a end
+        if type(a) == "boolean" and type(b) == "string" then return b end
+    end
+    ok, a, b = imgui_call("InputText", label, value)
+    if ok then
+        if type(a) == "string" then return a end
+        if type(a) == "boolean" and type(b) == "string" then return b end
+    end
+    return value
+end
+
+local function imgui_selectable(label, selected)
+    local ok, clicked = imgui_call("Selectable", label, selected == true)
+    if ok then return clicked == true end
+    ok, clicked = imgui_call("Selectable", label)
+    return ok and clicked == true
+end
+
+local function imgui_button(label, w, h)
+    if w ~= nil then
+        local ok, clicked = imgui_call("Button", label, w, h or 0)
+        if ok then return clicked == true end
+        ok, clicked = imgui_call("Button", label, { w, h or 0 })
+        if ok then return clicked == true end
+    end
+    local ok, clicked = imgui_call("Button", label)
+    return ok and clicked == true
+end
+
+local function imgui_begin_child(id, height)
+    local ok, opened = imgui_call("BeginChild", id, 0, height, true)
+    if ok then return opened ~= false end
+    ok, opened = imgui_call("BeginChild", id, { 0, height }, true)
+    if ok then return opened ~= false end
+    ok, opened = imgui_call("BeginChild", id)
+    return ok and opened ~= false
+end
+
+local function imgui_status_text(text)
+    local ok = select(1, imgui_call("TextWrapped", text))
+    if ok then return end
+    ok = select(1, imgui_call("TextDisabled", text))
+    if ok then return end
+    imgui_call("Text", text)
+end
+
+local function draw_teleport_panel()
+    if not panel_open or not imgui_available then return end
+
+    imgui_call("SetNextWindowPos", PANEL_OFFSET, PANEL_OFFSET, 1)
+    imgui_call("SetNextWindowPos", { PANEL_OFFSET, PANEL_OFFSET }, 1)
+    imgui_call("SetNextWindowSize", PANEL_W, PANEL_H, 1)
+    imgui_call("SetNextWindowSize", { PANEL_W, PANEL_H }, 1)
+    imgui_call("SetNextWindowBgAlpha", 0.82)
+
+    local began = false
+    local ok, visible = imgui_call("Begin", "Teleportacja")
+    if ok then
+        began = true
+        if visible == false then
+            imgui_call("End")
+            return
+        end
+    else
+        return
+    end
+
+    imgui_call("Text", "Teleportacja")
+    imgui_call("Separator")
+
+    imgui_call("Text", "Nazwa nowego punktu")
+    name_input = imgui_input_text("##smt_name", name_input)
+
+    if imgui_button("Zapisz obecną pozycję", PANEL_W - 32, 0) then
+        panel_save()
+    end
+
+    imgui_call("Separator")
+    imgui_call("Text", string.format("Punkty (%d)", #points))
+
+    if imgui_begin_child("##smt_points", PANEL_H - 210) then
+        if #points == 0 then
+            imgui_call("Text", "Brak punktów. Zapisz pozycję powyżej.")
+        else
+            for index, p in ipairs(points) do
+                local label = string.format("%d. %s  (%.0f, %.0f, %.0f)", index, p.name, p.X, p.Y, p.Z)
+                if imgui_selectable(label, selected_index == index) then
+                    selected_index = index
+                end
+            end
+        end
+        imgui_call("EndChild")
+    end
+
+    local has_selection = selected_index >= 1 and selected_index <= #points
+    if has_selection then
+        if imgui_button("Teleportuj", 160, 0) then
+            panel_teleport()
+        end
+        imgui_call("SameLine")
+        if imgui_button("Usuń", 160, 0) then
+            panel_delete()
+        end
+    else
+        imgui_status_text("Zaznacz punkt, aby teleportować lub usunąć")
+    end
+
+    imgui_call("Separator")
+    if panel_status ~= "" then
+        imgui_status_text(panel_status)
+    else
+        imgui_status_text("Status: brak akcji")
+    end
+
+    if began then imgui_call("End") end
+end
+
+local function try_register_imgui_panel()
+    if type(RegisterDrawImGui) ~= "function" then
+        log("ImGui niedostępne (brak RegisterDrawImGui) — panel F9 wyłączony; konsola i F6–F8 bez zmian")
+        return false
+    end
+    if type(ImGui) ~= "table" then
+        log("ImGui niedostępne (brak tabeli ImGui) — panel F9 wyłączony; konsola i F6–F8 bez zmian")
+        return false
+    end
+    local ok, err = pcall(function()
+        RegisterDrawImGui(draw_teleport_panel)
+    end)
+    if not ok then
+        log("RegisterDrawImGui nieudane (" .. tostring(err) .. ") — panel F9 wyłączony; konsola i F6–F8 bez zmian")
+        return false
+    end
+    imgui_available = true
+    log("RegisterDrawImGui OK — panel ImGui aktywny (F9 przełącza widoczność)")
+    return true
+end
+
+RegisterKeyBind(Key.F9, function()
+    if not imgui_available then
+        on_game_thread("F9", function()
+            if #points == 0 then return "brak zapisanych punktów (tpsave <nazwa>); panel ImGui niedostępny" end
+            cycle_index = cycle_index % #points + 1
+            return cmd_tp(tostring(cycle_index))
+        end)
+        return
+    end
+    panel_open = not panel_open
+    log(panel_open and "panel ImGui: otwarty" or "panel ImGui: zamknięty")
 end)
 
 load_points()
+try_register_imgui_panel()
 log("załadowano v2; MOD_DIR=" .. MOD_DIR .. "; wpisz tphelp w konsoli gry")
