@@ -75,35 +75,17 @@ local previous_show_cursor = false
 local base_controls = {}
 local row_controls = {}
 local map_pins = {}
-local pin_schema_logged = false
-local array_get_method_logged = false
-local map_annotations_schema_logged = false
 local live_pin_count = 0
 local live_pin_known = false
 local click_by_button = {}
 local click_by_name = {}
 local click_debounce = {}
 local poll_diag_elapsed_ms = 0
-local last_ma_save_content = nil
 local mouse_click_pending = false
+
 local MAP_ANNOTATION_CLASSES = {
     "BP_SG_MapAnnotations_C",
     "BP_SG_MapAnnotations",
-}
-
-local PIN_POSITION_FIELDS = {
-    "Position",
-    "Position_4_6C69C0594D37355B7CD64FA5E6518127",
-}
-
-local PIN_LABEL_FIELDS = {
-    "String",
-    "String_5_93B2D7AB406244468B34F8B6C31234F7",
-    "Label",
-    "Name",
-    "MarkerName",
-    "MapMarkerLabel",
-    "MarkerText",
 }
 
 local function log(message)
@@ -349,27 +331,34 @@ local function resolve_landing(ctx, destination)
     if is_finite_number(hint_z) and math.abs(hint_z) >= 1.0 then
         start_z = hint_z + 8000.0
     end
-    local start = { X = x, Y = y, Z = start_z }
-    local finish = { X = x, Y = y, Z = -50000.0 }
-    local hit = {}
-    local ignore = {}
-    local ok, did_hit = pcall(function()
-        return ksl:LineTraceSingle(
-            world, start, finish, 0, false, ignore, 0, hit, true,
-            color(1, 0, 0, 0), color(0, 1, 0, 0), 0.0
-        )
-    end)
-    if not ok then
-        return nil, "LineTraceSingle nieudany: " .. tostring(did_hit)
+    local lowest = nil
+    local hits = 0
+    local from_z = start_z
+    for _ = 1, 24 do
+        local hit = {}
+        local ok, did_hit = pcall(function()
+            return ksl:LineTraceSingle(
+                world, { X = x, Y = y, Z = from_z }, { X = x, Y = y, Z = -50000.0 },
+                0, false, {}, 0, hit, true,
+                color(1, 0, 0, 0), color(0, 1, 0, 0), 0.0
+            )
+        end)
+        if not ok then
+            if lowest == nil then return nil, "LineTraceSingle nieudany: " .. tostring(did_hit) end
+            break
+        end
+        if did_hit ~= true then break end
+        local land = hit_location(hit)
+        if land == nil or not is_finite_number(land.Z) or land.Z >= from_z then break end
+        hits = hits + 1
+        lowest = land.Z
+        from_z = land.Z - 5.0
     end
-    if did_hit ~= true then
+    if lowest == nil then
         return nil, "Brak gruntu pod pinezką (trace miss) — teleport anulowany."
     end
-    local land = hit_location(hit)
-    if land == nil or not is_confirmed_world_xyz({ X = x, Y = y, Z = land.Z }) then
-        return nil, "Trace nie zwrócił bezpiecznego Z."
-    end
-    return { X = x, Y = y, Z = land.Z }, nil
+    log(string.format("TRACE pinezka %.0f, %.0f: %d trafień, ziemia Z=%.0f", x, y, hits, lowest))
+    return { X = x, Y = y, Z = lowest }, nil
 end
 
 local function teleport(ctx, destination)
@@ -566,45 +555,6 @@ end
 ---------------------------------------------------------------------------
 -- Pinezki z mapy (BP_SG_MapAnnotations / MarkedLocations)
 ---------------------------------------------------------------------------
-local function read_field_string(entry, field)
-    local ok, value = pcall(function() return entry[field] end)
-    if not ok or value == nil then return nil end
-    if type(value) == "string" then
-        local text = trim(value)
-        return text ~= "" and text or nil
-    end
-    local sok, text = pcall(function()
-        if value.ToString ~= nil then return value:ToString() end
-        return tostring(value)
-    end)
-    if sok then
-        text = trim(text)
-        if text ~= "" and text ~= "nil" then return text end
-    end
-    return nil
-end
-
-local function read_pin_xyz(entry)
-    for _, field in ipairs(PIN_POSITION_FIELDS) do
-        local ok, value = pcall(function() return entry[field] end)
-        local xyz = ok and as_xyz(value) or nil
-        if is_confirmed_world_xyz(xyz) then
-            return xyz, field
-        end
-    end
-    return nil, nil
-end
-
-local function read_pin_label(entry, index)
-    for _, field in ipairs(PIN_LABEL_FIELDS) do
-        local text = read_field_string(entry, field)
-        if text ~= nil and not text:find("^/Game/", 1) and not text:find("Default__", 1, true) then
-            return text
-        end
-    end
-    return string.format("Pinezka %d", index)
-end
-
 local function array_len(arr)
     if arr == nil then return 0 end
     local ok, n = pcall(function()
@@ -616,64 +566,27 @@ local function array_len(arr)
     return 0
 end
 
-local function consider_marked_entry(entry, found, seen)
-    if entry == nil then return end
-    if not pin_schema_logged then
-        pin_schema_logged = true
-        if is_valid(entry) then
-            dump_schema(entry, "PIN_ENTRY")
-        else
-            log(string.format("SCHEMA PIN_ENTRY note=struct_or_non_uobject type=%s", type(entry)))
-        end
-        local class = nil
-        pcall(function() class = entry:GetClass() end)
-        if not is_valid(class) then
-            log("SCHEMA PIN_ENTRY note=struct_or_non_uobject; trying field probes")
-            for _, field in ipairs(PIN_POSITION_FIELDS) do
-                local ok, value = pcall(function() return entry[field] end)
-                log(string.format("PIN_PROBE field=%s ok=%s value=%s", field, tostring(ok), tostring(value)))
-            end
-            for _, field in ipairs(PIN_LABEL_FIELDS) do
-                local ok, value = pcall(function() return entry[field] end)
-                log(string.format("PIN_PROBE field=%s ok=%s value=%s", field, tostring(ok), tostring(value)))
-            end
-        end
-    end
-
-    local xyz = select(1, read_pin_xyz(entry))
-    if not is_confirmed_world_xyz(xyz) then return end
-    local key = string.format("%.3f:%.3f:%.3f", xyz.X, xyz.Y, xyz.Z)
-    if seen[key] then return end
-    seen[key] = true
-    local index = #found + 1
-    local label = read_pin_label(entry, index)
-    table.insert(found, {
-        name = label,
-        X = xyz.X, Y = xyz.Y, Z = xyz.Z,
-        confirmed = true,
-    })
+local function annotations_pin_count(object)
+    if not is_valid(object) then return nil end
+    local ok, arr = pcall(function() return object.MarkedLocations end)
+    if not ok or arr == nil then return nil end
+    return array_len(arr)
 end
 
-local function collect_from_annotations_object(object, found, seen)
-    if not is_valid(object) then return end
-    if not map_annotations_schema_logged then
-        map_annotations_schema_logged = true
-        dump_schema(object, "MAP_ANNOTATIONS")
+local function find_live_annotations()
+    local best, best_n = nil, nil
+    for _, class_name in ipairs(MAP_ANNOTATION_CLASSES) do
+        local ok, list = pcall(function() return FindAllOf(class_name) end)
+        if ok and type(list) == "table" then
+            for _, object in ipairs(list) do
+                local n = annotations_pin_count(object)
+                if n ~= nil and (best_n == nil or n > best_n) then
+                    best, best_n = object, n
+                end
+            end
+        end
     end
-    local ok, arr = pcall(function() return object.MarkedLocations end)
-    if not ok or arr == nil then
-        log("MAP_ANNOTATIONS brak MarkedLocations na " .. full_name(object))
-        return
-    end
-    local n = array_len(arr)
-    log(string.format("MAP_ANNOTATIONS %s MarkedLocations=%d", full_name(object), n))
-    live_pin_known = true
-    if n > live_pin_count then live_pin_count = n end
-    if n <= 0 then return end
-    if not array_get_method_logged then
-        array_get_method_logged = true
-        log("ARRAY_GET: pomijam odczyt elementów TArray<struct> (index/GetInner/ForEach crashuje UE4SS 3.0.1) — pinezki z .sav")
-    end
+    return best, best_n
 end
 
 local function read_fstring(binary, pos)
@@ -783,12 +696,18 @@ local function parse_pins_from_ma_save(binary)
 end
 
 local ma_save_path = nil
+local LIVE_PROBE_SLOT = "SMTLiveProbe"
+
+local function save_games_dir()
+    local local_app = os.getenv("LOCALAPPDATA") or ""
+    if local_app == "" then return nil end
+    return local_app:gsub("\\", "/") .. "/SMALLAND/Saved/SaveGames"
+end
 
 local function newest_ma_save_path()
     if ma_save_path ~= nil then return ma_save_path end
-    local local_app = os.getenv("LOCALAPPDATA") or ""
-    if local_app == "" then return nil end
-    local dir = local_app:gsub("\\", "/") .. "/SMALLAND/Saved/SaveGames"
+    local dir = save_games_dir()
+    if dir == nil then return nil end
     local pipe = io.popen('dir /b /o-d "' .. dir:gsub("/", "\\") .. '\\*_MA.sav" 2>nul')
     if pipe == nil then return nil end
     for name in pipe:lines() do
@@ -815,44 +734,53 @@ end
 local function collect_pins_from_disk()
     local binary, path = read_ma_save()
     if type(binary) ~= "string" then return {} end
-    last_ma_save_content = binary
     local pins = parse_pins_from_ma_save(binary)
     log(string.format("MAP_ANNOTATIONS disk %s -> %d", tostring(path), #pins))
     return pins
 end
 
+local function collect_pins_live(object)
+    local dir = save_games_dir()
+    local gs = find_class("/Script/Engine.Default__GameplayStatics")
+    if dir == nil or not is_valid(gs) then return nil end
+    local ok, saved = pcall(function() return gs:SaveGameToSlot(object, LIVE_PROBE_SLOT, 0) end)
+    if not ok or saved == false then
+        log("PIN_LIVE SaveGameToSlot nieudane: " .. tostring(saved))
+        return nil
+    end
+    local path = dir .. "/" .. LIVE_PROBE_SLOT .. ".sav"
+    local file = io.open(path, "rb")
+    if file == nil then
+        log("PIN_LIVE brak pliku " .. path)
+        return nil
+    end
+    local binary = file:read("*a")
+    file:close()
+    os.remove(path)
+    local pins = parse_pins_from_ma_save(binary)
+    log(string.format("PIN_LIVE -> %d", #pins))
+    return pins
+end
+
 local function collect_map_pins()
-    local found = {}
-    local seen = {}
-    live_pin_count = 0
-    live_pin_known = false
+    local object, n = find_live_annotations()
+    live_pin_known = n ~= nil
+    live_pin_count = n or 0
 
-    for _, class_name in ipairs(MAP_ANNOTATION_CLASSES) do
-        local ok, list = pcall(function() return FindAllOf(class_name) end)
-        if ok and type(list) == "table" then
-            for _, object in ipairs(list) do
-                collect_from_annotations_object(object, found, seen)
-            end
-        end
-    end
-
-    if #found == 0 then
-        for _, pin in ipairs(collect_pins_from_disk()) do
-            local key = string.format("%.3f:%.3f:%.3f", pin.X, pin.Y, pin.Z)
-            if not seen[key] and is_confirmed_world_xyz(pin) then
-                seen[key] = true
-                table.insert(found, pin)
-            end
-        end
-    end
-
+    local pins = nil
     if live_pin_known and live_pin_count == 0 then
-        found = {}
+        pins = {}
+    elseif is_valid(object) then
+        pins = collect_pins_live(object)
+    end
+    if pins == nil then
+        pins = collect_pins_from_disk()
     end
 
-    table.sort(found, function(a, b)
-        return tostring(a.name) < tostring(b.name)
-    end)
+    local found = {}
+    for _, pin in ipairs(pins) do
+        if is_confirmed_world_xyz(pin) then table.insert(found, pin) end
+    end
     map_pins = found
     return found
 end
@@ -1503,11 +1431,11 @@ local function poll_clicks()
     poll_diag_elapsed_ms = poll_diag_elapsed_ms + POLL_MS
     if poll_diag_elapsed_ms >= 2000 then
         poll_diag_elapsed_ms = 0
-        local binary = read_ma_save()
-        if type(binary) == "string" and binary ~= last_ma_save_content then
+        local _, n = find_live_annotations()
+        if n ~= nil and n ~= live_pin_count then
             local pins = collect_map_pins()
             rebuild_row_controls()
-            set_panel_status(string.format("Gra zapisała mapę — pinezek: %d", #pins), "ok")
+            set_panel_status(string.format("Zmiana pinezek na mapie — teraz: %d", #pins), "ok")
         end
     end
     return true
