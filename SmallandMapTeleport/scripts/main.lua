@@ -331,10 +331,11 @@ local function resolve_landing(ctx, destination)
     if is_finite_number(hint_z) and math.abs(hint_z) >= 1.0 then
         start_z = hint_z + 8000.0
     end
-    local lowest = nil
+    local first_z = nil
+    local floor_z = nil
     local hits = 0
     local from_z = start_z
-    for _ = 1, 24 do
+    for _ = 1, 12 do
         local hit = {}
         local ok, did_hit = pcall(function()
             return ksl:LineTraceSingle(
@@ -344,21 +345,36 @@ local function resolve_landing(ctx, destination)
             )
         end)
         if not ok then
-            if lowest == nil then return nil, "LineTraceSingle nieudany: " .. tostring(did_hit) end
+            if first_z == nil then return nil, "LineTraceSingle nieudany: " .. tostring(did_hit) end
             break
         end
         if did_hit ~= true then break end
         local land = hit_location(hit)
         if land == nil or not is_finite_number(land.Z) or land.Z >= from_z then break end
         hits = hits + 1
-        lowest = land.Z
+        if first_z == nil then first_z = land.Z end
+        local normal_z = nil
+        pcall(function() normal_z = hit.ImpactNormal.Z end)
+        if not is_finite_number(normal_z) then pcall(function() normal_z = hit.Normal.Z end) end
+        if not is_finite_number(normal_z) or normal_z >= 0.7 then
+            floor_z = land.Z
+            break
+        end
         from_z = land.Z - 5.0
     end
-    if lowest == nil then
+    local ground = floor_z or first_z
+    if ground == nil then
         return nil, "Brak gruntu pod pinezką (trace miss) — teleport anulowany."
     end
-    log(string.format("TRACE pinezka %.0f, %.0f: %d trafień, ziemia Z=%.0f", x, y, hits, lowest))
-    return { X = x, Y = y, Z = lowest }, nil
+
+    local half_height = 100.0
+    pcall(function()
+        local h = ctx.pawn.CapsuleComponent:GetScaledCapsuleHalfHeight()
+        if is_finite_number(h) and h > 0 then half_height = h end
+    end)
+    log(string.format("TRACE pinezka %.0f, %.0f: %d trafień, podłoże Z=%.0f (%s), kapsuła %.0f",
+        x, y, hits, ground, floor_z and "płaskie" or "pierwsze trafienie", half_height))
+    return { X = x, Y = y, Z = ground + half_height + 30.0 }, nil
 end
 
 local function teleport(ctx, destination)
